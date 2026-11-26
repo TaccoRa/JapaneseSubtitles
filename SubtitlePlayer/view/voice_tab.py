@@ -27,6 +27,7 @@ logger = logging.getLogger(__name__)
 
 VOICE_CONFIG_KEYS = [
     'CONTROL_KEY_BINDINGS',
+    'CONTROL_GLOBAL_BINDINGS',
     "VOICE_ENABLED",
     "VOICE_LANGUAGE",
     "VOICE_INPUT_DEVICE",
@@ -138,6 +139,10 @@ class VoiceTab:
         self._destroyed = False
         self._combined = False
         self._built = False
+        from model.control_actions import global_shortcut_actions
+        self._global_vars = {key: tk.StringVar(value="") for key in global_shortcut_actions()}
+        self._show_global = tk.BooleanVar(value=False)
+        self._global_widgets = []
         self._binding_vars = {}
         from model.control_actions import action_catalog
         for action in action_catalog():
@@ -184,6 +189,9 @@ class VoiceTab:
             row = int(widgets[0].grid_info()['row'])
             if not getattr(parent, '_control_keyboard_header', False):
                 tk.Label(parent, text='Keyboard', font=('Arial', 9, 'bold')).grid(row=0, column=4, padx=8)
+                header = tk.Label(parent, text='Global', font=('Arial', 9, 'bold'))
+                header.grid(row=0, column=5)
+                self._global_widgets.append(header)
                 parent._control_keyboard_header = True
             if action.parameters:
                 widget = tk.Label(parent, text='Requires spoken parameters', wraplength=135)
@@ -192,27 +200,24 @@ class VoiceTab:
             else:
                 var = self.ui._advanced_vars.get(action.config_key) if action.config_key else self._binding_vars[action.id]
                 widget = tk.Entry(parent, textvariable=var, width=18)
+                widget._binding_search_var = var
             widget.grid(row=row, column=4, sticky='ew', padx=8, pady=2)
             widgets.append(widget)
-        # Preserve mode, enable/disable, mouse, and hold-key options as well.
-        content = self.ui._advanced_scroll_contents.get(self.tab_id)
-        if content is not None:
-            for column in self.ui.adv_settings._advanced_shortcut_columns():
-                for title, specs in column:
-                    self.ui.adv_settings._build_advanced_section(content, title, specs, self.tab_id)
-            self.ui.adv_settings._build_advanced_section(content, 'Playback Automation',
-                self.ui.adv_settings._automation_specs(), self.tab_id)
-            section, info = self._section(content, 'Intro / title target for this series', section_id='intro_target')
-            tk.Label(section, textvariable=self.intro_target_var, anchor='w').pack(fill='x')
-            tk.Label(section, text='Seek to the desired title/start position, then save it here. The website Skip Intro button takes priority.',
-                     wraplength=700, justify='left').pack(anchor='w')
-            buttons = tk.Frame(section)
-            buttons.pack(anchor='w', pady=4)
-            tk.Button(buttons, text='Save current video position', command=lambda: self._intro_target_action('remember')).pack(side='left')
-            tk.Button(buttons, text='Clear saved target', command=lambda: self._intro_target_action('clear')).pack(side='left', padx=6)
-            self._add_filter_row(info, [section], 'intro title skip opening save target current position series one piece')
-            self._intro_target_action('status')
+            if action_id in self._global_vars:
+                field = tk.Entry(parent, textvariable=self._global_vars[action_id], width=18)
+                field.grid(row=row, column=5, padx=8, pady=2)
+                field._binding_search_var = self._global_vars[action_id]
+                field._global_visibility_var = self._show_global
+                widgets.append(field)
+                self._global_widgets.append(field)
+        self._toggle_global_fields()
 
+    def _toggle_global_fields(self):
+        for widget in self._global_widgets:
+            if self._show_global.get() and getattr(widget, "_filter_row_visible", True):
+                widget.grid()
+            else:
+                widget.grid_remove()
     def _intro_target_action(self, action):
         callback = getattr(self.ui, '_on_intro_target', None)
         self.intro_target_var.set(str(callback(action) if callable(callback) else 'Connect a browser video to save an intro/title target.'))
@@ -329,6 +334,9 @@ class VoiceTab:
 
     def _build(self) -> None:
         content = self.ui.adv_settings._create_scrollable_advanced_tab(self.parent)
+        if self._combined:
+            tk.Checkbutton(content, text="Show global bindings", variable=self._show_global,
+                           command=self._toggle_global_fields).pack(anchor="w")
         body = tk.Frame(content)
         body.pack(fill="x", expand=True, anchor="n")
         body.grid_columnconfigure(0, weight=1)
@@ -520,6 +528,8 @@ class VoiceTab:
             )
             row = 1
             for action in group_actions:
+                if action == 'remember_intro_target':
+                    continue  # Preserve old bindings/config without advertising manual episode marking.
                 spec = VOICE_ACTIONS.get(action)
                 if not isinstance(spec, dict):
                     continue
@@ -588,7 +598,8 @@ class VoiceTab:
                 self._advanced_filter_trace_id = None
 
         try:
-            body.update_idletasks()
+            if not self._combined:
+                body.update_idletasks()
             min_width = int(body.winfo_reqwidth())
             content._advanced_min_width = min_width
             self.ui._advanced_tab_min_widths[self.tab_id] = min_width
@@ -609,6 +620,9 @@ class VoiceTab:
 
 
     def load_values(self) -> None:
+        global_values = self.ui.config.get('CONTROL_GLOBAL_BINDINGS') or {}
+        for key, var in self._global_vars.items():
+            var.set(global_values.get(key, ''))
         mapping = self.ui.config.get('CONTROL_KEY_BINDINGS') or {}
         for key, var in self._binding_vars.items():
             var.set(str(mapping.get(key) or '') if isinstance(mapping, dict) else '')
@@ -696,6 +710,7 @@ class VoiceTab:
             "host_api": str(device.get("host_api") or ""),
         }
         values = {
+            'CONTROL_GLOBAL_BINDINGS': {key: var.get().strip() for key, var in self._global_vars.items() if var.get().strip()},
             'CONTROL_KEY_BINDINGS': {key: var.get().strip() for key, var in self._binding_vars.items() if var.get().strip()},
             "VOICE_ENABLED": bool(self.enabled_var.get()),
             "VOICE_LANGUAGE": self._language_code(self.language_var.get()),
@@ -714,6 +729,9 @@ class VoiceTab:
 
     def reset_defaults(self) -> None:
         if self._combined:
+            defaults = self.ui.config.defaults.get('CONTROL_GLOBAL_BINDINGS', {})
+            for key, var in self._global_vars.items():
+                var.set(defaults.get(key, ''))
             for var in self._binding_vars.values():
                 var.set('')
         self.enabled_var.set(False)

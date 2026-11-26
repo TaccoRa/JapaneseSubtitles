@@ -1,6 +1,27 @@
 import json
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
 
 from SubtitlePlayer.model.config_manager import ConfigManager
+
+
+@pytest.fixture(autouse=True)
+def isolate_config_storage(monkeypatch):
+    # Playback migrations add real app settings to these synthetic profiles.
+    monkeypatch.setattr("model.native_settings.migrate", dict)
+
+
+def test_concurrent_updates_and_unchanged_save(tmp_path, monkeypatch):
+    defaults = tmp_path / "config.json"
+    defaults.write_text("{}", encoding="utf-8")
+    config = ConfigManager(str(defaults))
+    with ThreadPoolExecutor(4) as workers:
+        list(workers.map(lambda index: config.set(str(index), index), range(24)))
+    config.reload()
+    assert config.local_config == {str(index): index for index in range(24)}
+    monkeypatch.setattr(config, "_save", lambda: pytest.fail("Unchanged value was saved"))
+    config.set("7", 7)
 
 
 def test_local_config_overrides_defaults_and_writes_local_only(tmp_path):

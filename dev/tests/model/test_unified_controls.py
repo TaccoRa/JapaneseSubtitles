@@ -90,6 +90,9 @@ def test_mark_all_and_copy_all_use_japanese_sentence_and_selection():
     assert copies[-1] == '海賊はな 化かし合いだぜ.'
     hotkeys._dispatch_input_action('voice_highlight_all', source='voice')
     assert renderer.highlighted_subtitle_selection_for_anki()['words'] == ['海賊', 'は', 'な', '化かし合い', 'だ', 'ぜ']
+    renderer._hover_active_mode = None
+    hotkeys._dispatch_input_action('voice_highlight_all', source='voice')
+    assert renderer.highlighted_subtitle_selection_for_anki()['text'] == ''
     renderer.highlight_subtitle_words_for_voice([4])
     hotkeys._dispatch_input_action('voice_copy_all', source='voice')
     assert copies[-1] == '化かし合い'
@@ -159,16 +162,6 @@ def test_disabling_subtitle_keyboard_binding_does_not_disable_its_voice_action()
         object.__setattr__(hotkeys, name, callback)
     hotkeys._dispatch_input_action('toggle_subtitles', source='voice')
     assert toggled == [True]
-
-
-def test_dictionary_results_retain_other_sections():
-    from model.dictionary_feedback import retain_voice_results
-    owner = NS(_hover_active_mode='voice_highlight', _cue_snapshot=object())
-    region = dict(base='化かし合い', char_start=5, char_end=10)
-    retain_voice_results(owner, region, [('translation', 'translation result')])
-    result = dict(retain_voice_results(owner, region, [('dictionary', 'No dictionary entry found')]))
-    assert result['translation'] == 'translation result'
-    assert result['action'] == 'Done'
 
 
 def navigation_browser():
@@ -276,9 +269,11 @@ def test_auto_intro_is_once_per_media_and_respects_recording():
 def test_saved_intro_title_marker_is_per_series_and_fallback_is_verified():
     sync, automation, config = automation_browser()
     sync.snapshot.current_time = 300
+    context = automation.opening_context()
+    config['INTRO_OPENING_INTERVALS'] = {context['key']: dict(start=120, end=300, duration=1400)}
     assert '300.0' in automation.marker('remember')
-    assert config['INTRO_SKIP_TARGETS'] == {'one-piece': 300}
-    sync.snapshot.current_time = 30
+    assert not config.get('INTRO_SKIP_TARGETS')
+    sync.snapshot.current_time = 130
     automation.skip_intro()
     automation.ack(dict(operationId=sync.sent[-1]['operationId'], ok=False))
     assert sync.commands[0][0] == 'seek' and sync.commands[0][1]['time'] == 300
@@ -302,7 +297,10 @@ def test_auto_next_only_on_ended_and_once_per_media():
     sync.navigate_episode = lambda direction, **kwargs: calls.append((direction, kwargs))
     automation.tick('pause'); assert not calls
     automation.tick('ended'); automation.tick('ended')
-    assert calls == [('next', {'autoplay': True})]
+    assert calls == []  # A stale ended event far from the end cannot advance.
+    sync.snapshot.current_time = sync.snapshot.duration
+    automation.tick('ended'); automation.tick('ended')
+    assert calls == [('next', {'autoplay': True, 'source': 'automatic'})]
 
 
 def test_automation_identity_tracks_seamless_netflix_player_changes():
@@ -331,14 +329,17 @@ def test_lazy_settings_views_share_variables_and_preserve_unopened_values(monkey
         ui = SettingsUI(root, ConfigManager('config.json'), 100, start_hidden=True)
         monkeypatch.setattr('view.voice_tab.VoiceTab.refresh_devices', lambda self: None)
         ui.adv_settings._open_advanced_settings_window()
-        voice, controls = ui._voice_views.values()
-        assert not voice._built and not controls._built
-        assert voice._command_vars is controls._command_vars
-        assert voice.enabled_var is controls.enabled_var
-        voice._command_vars['copy_all']['en'].set('copy everything')
+        controls, = ui._voice_views.values()
+        assert not controls._built
+        labels = [ui._advanced_notebook.tab(tab, 'text') for tab in ui._advanced_notebook.tabs()]
+        assert labels == ['General', 'Anki', 'Annotation', 'Controls', 'Keyboard / Modes']
+        columns = ui.adv_settings._advanced_general_columns()
+        assert 'Playback Automation' in [title for title, _ in columns[0]]
+        assert 'Playback Automation' not in [title for title, _ in columns[1]]
+        controls._command_vars['copy_all']['en'].set('copy everything')
         assert controls._command_vars['copy_all']['en'].get() == 'copy everything'
         ui.adv_settings._ensure_advanced_tab_built(ui._controls_tab_id)
-        assert controls._built and not voice._built
+        assert controls._built
         controls._binding_vars['copy_all'].set('ctrl+alt+c')
         controls.enabled_var.set(False)
         collected = ui.adv_settings._collect_advanced_values()
@@ -348,11 +349,25 @@ def test_lazy_settings_views_share_variables_and_preserve_unopened_values(monkey
         assert collected['values']['SHORTCUT_TOGGLE_PLAY'] == 'space'
         assert 'HOVER_DICTIONARY_HOTKEY' in collected['values']
         ui.adv_settings._ensure_advanced_tab_built(ui._voice_tab_id)
-        assert voice._command_vars['copy_all']['en'].get() == 'copy everything'
+        assert controls._command_vars['copy_all']['en'].get() == 'copy everything'
         controls.reset_defaults()
-        assert voice._binding_vars['copy_all'].get() == ''
+        assert controls._binding_vars['copy_all'].get() == ''
         ui.adv_settings._load_advanced_values_into_vars()
-        assert voice._command_vars['copy_all']['en'].get() == 'copy all'
+        assert controls._command_vars['copy_all']['en'].get() == 'copy all'
+        ui._advanced_filter_var.set('microphone')
+        ui.adv_settings._close_advanced_settings()
+        ui.adv_settings._open_advanced_settings_window()
+        assert ui._advanced_filter_var.get() == ''
+        details = dict(series='one-piece',episode=7,duration=1400,key='edition-seven',time=150)
+        ui._on_intro_target = lambda action: details if action == 'details' else ''
+        ui.adv_settings._refresh_opening_settings()
+        for key,value in [('mal','21'),('start','120'),('end','210')]:
+            ui._opening_fields[key].set(value)
+        values = ui.adv_settings._collect_advanced_values()['values']
+        assert values['INTRO_MAL_IDS'] == {'one-piece':21}
+        assert values['INTRO_OPENING_INTERVALS']['edition-seven'] == dict(start=120,end=210,duration=1400)
+        ui._opening_fields['end'].set('1500')
+        assert 'Opening data' in ui.adv_settings._collect_advanced_values()['errors'][0]
     finally:
         root.destroy()
 
@@ -401,3 +416,26 @@ def test_real_controller_startup_binds_intro_callback_before_browser_exists(monk
             player.controller.shutdown(save_state=False)
         elif player.root is not None:
             player.root.destroy()
+
+
+def test_global_episode_binding_only_fires_once_and_requires_the_chord(monkeypatch):
+    from pynput.keyboard import KeyCode
+    from model.config_manager import ConfigManager
+    config = ConfigManager("config.json")
+    handler = HotkeyController(NS(config=config, HOTKEY_DISABLE_KEYS={}))
+    alt = [False]
+    queued = []
+    for name, callback in {
+        "_windows_key_down": lambda vk: alt[0] and vk == 18,
+        "_enqueue_input_action": lambda action, **kw: queued.append((action, kw["source"])),
+        "_modal_input_blocked": lambda: False,
+    }.items():
+        object.__setattr__(handler, name, callback)
+    key = KeyCode.from_vk(ord("M"))
+    assert not handler._queue_global_binding(key)
+    alt[0] = True
+    assert handler._queue_global_binding(key)
+    assert handler._queue_global_binding(key)
+    assert queued == [("episode_inc", "global_keyboard")]
+    config.config["CONTROL_GLOBAL_BINDINGS"] = {}
+    assert not handler._queue_global_binding(KeyCode.from_vk(ord("N")))

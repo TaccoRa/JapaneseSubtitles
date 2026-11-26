@@ -68,6 +68,8 @@ def browser():
     sync.mapping = TimingMap("source", "episode", "reference", ((10, 12), (30, 32)), ((11, 13), (22.784, 24.784)), (True, True))
     sync._capture = None
     sync._trim = 0.0
+    sync._manual_offset = None
+    sync._manual_mapping = None
     sync._operations = {}
     sync._failure_pause = None
     sync._commands = {}

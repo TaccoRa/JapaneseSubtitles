@@ -276,8 +276,23 @@ class HotkeyController(_ControllerProxy):
             self.controller._cached_popup_window_rect = popup_rect
             return hwnds
 
+    def _invalidate_window_geometry(self, event):
+            # Toplevel widgets have a path equal to their toplevel path. Child
+            # layout changes do not change the screen bounds we cache.
+            if getattr(event.widget, "master", None) is None or hasattr(event.widget, "wm_geometry"):
+                self._geometry_refresh_at = 0.0
+
     def _refresh_ui_state_cache(self) -> None:
-            self._refresh_app_window_hwnds()
+            if not getattr(self, "_geometry_watch_started", False):
+                root = getattr(getattr(self.controller, "settings", None), "root", None)
+                if callable(getattr(root, "bind_all", None)):
+                    for sequence in ("<Configure>", "<Map>", "<Unmap>", "<Destroy>"):
+                        root.bind_all(sequence, self._invalidate_window_geometry, add="+")
+                self._geometry_watch_started = True
+            now = time.monotonic()
+            if now >= getattr(self, "_geometry_refresh_at", 0.0):
+                self._refresh_app_window_hwnds()
+                self._geometry_refresh_at = now + 0.5
             self.controller._cached_text_input_focused = self._read_text_input_focused()
             self.controller._cached_popup_open = self._read_popup_open()
             previous = bool(getattr(self.controller, "_cached_modal_input_active", False))
@@ -292,7 +307,7 @@ class HotkeyController(_ControllerProxy):
 
     @staticmethod
     def _is_modal_blocked_source(source: str) -> bool:
-            return str(source or "").strip().lower() in {"physical", "mouse", "voice", "synthetic", "hover_keyboard"}
+            return str(source or "").strip().lower() in {"physical", "mouse", "voice", "synthetic", "hover_keyboard", "global_keyboard"}
 
     def _read_modal_input_active(self) -> bool:
             """Read modal input state only from the Tk-thread input pump."""
@@ -369,7 +384,7 @@ class HotkeyController(_ControllerProxy):
                 return
             timestamp = time.perf_counter() if event_time is None else float(event_time)
             queued_action = _QueuedInputAction(action, source)
-            if pointer is None and source == 'physical' and self._voice_action_uses_lookup_target(action):
+            if pointer is None and source in {'physical', 'global_keyboard'} and self._voice_action_uses_lookup_target(action):
                 try:
                     from ctypes import wintypes
                     point = wintypes.POINT()
@@ -446,6 +461,12 @@ class HotkeyController(_ControllerProxy):
                 selected = popup_target() if callable(popup_target) else {}
             except Exception:
                 selected = {}
+            highlighted = self._highlighted_anki_payload()
+            if (getattr(self, '_mark_all_snapshot', None) is getattr(self.renderer, '_cue_snapshot', None)
+                    and getattr(self, '_mark_all_snapshot', None) is not None
+                    and selected == getattr(self, '_mark_all_popup_target', None)
+                    and str(highlighted.get('text') or '').strip()):
+                return dict(highlighted, ok=True, source='highlight')
             if bool(selected.get("ok")) and str(selected.get("text") or "").strip():
                 return dict(selected)
 
@@ -757,19 +778,21 @@ class HotkeyController(_ControllerProxy):
         *,
         source: str = "ui",
     ) -> None:
+            if source == "global_keyboard" and (self._hotkeys_disabled() or self._hotkey_action_disabled(action)):
+                return
             if source == "hover_keyboard":
                 if (not str(action).startswith("capture_segments:") or self._hotkeys_disabled()
                         or self._hotkey_action_disabled("capture_only") or self._modal_input_blocked()):
-                    return
-                # Resolve on Tk's thread using the pointer frozen at key-down.
-                # Empty overlay/popup space must never record the previous card.
-                if not str(self._recording_word_at_pointer().get("text") or "").strip():
                     return
             if action != "toggle_subtitles" and self._focus_scoped_source(source) and self._global_focus_stamp() is None and not (
                     source == "mouse" and getattr(self, "_accepted_mouse_handoff", False)):
                 return
             if self._modal_input_blocked() and self._is_modal_blocked_source(source):
                 self._discard_frozen_voice_target(action)
+                return
+            if str(action).startswith("keyboard_word_cursor:"):
+                if not self._is_text_input_focused() and not self._hotkeys_disabled():
+                    self.renderer.move_keyboard_word_cursor(str(action).partition(":")[2])
                 return
             if str(action).startswith('hover_toggle:'):
                 layer = str(action).split(':', 1)[1]
@@ -786,8 +809,24 @@ class HotkeyController(_ControllerProxy):
                 self.controller._report_voice_status('listening', message)
                 return
             if action == 'voice_highlight_all':
-                result = self.renderer.highlight_subtitle_words_for_voice(list(range(1, len(self.renderer.subtitle_words_for_anki()) + 1)))
-                self.controller._report_voice_status('listening', 'Marked every word.' if result.get('ok') else 'No subtitle words available.')
+                words = self.renderer.subtitle_words_for_anki()
+                selected = self.renderer._selected_voice_word_regions()
+                region_key = self.renderer._voice_word_region_key
+                all_keys = {region_key(region) for region in self.renderer._subtitle_word_regions_for_anki()}
+                if words and {region_key(region) for _, region in selected} == all_keys:
+                    self.renderer.clear_voice_word_highlights()
+                    message = 'Cleared all word marks.'
+                else:
+                    result = self.renderer.highlight_subtitle_words_for_voice(list(range(1, len(words) + 1)))
+                    message = 'Marked every word.' if result.get('ok') else 'No subtitle words available.'
+                    self._mark_all_snapshot = getattr(self.renderer, '_cue_snapshot', None)
+                    popup = getattr(self.controller, 'popup', None)
+                    target = getattr(popup, 'current_selection_target_for_voice', None)
+                    self._mark_all_popup_target = dict(target() or {}) if callable(target) else {}
+                    automatic_layers = self._voice_highlight_automatic_layers()
+                    if result.get('ok') and automatic_layers:
+                        self._show_voice_highlight_layers(automatic_layers, report=False)
+                self.controller._report_voice_status('listening', message)
                 return
             if action == 'voice_copy_all':
                 text = str(self._highlighted_anki_payload().get('text') or '')
@@ -802,7 +841,7 @@ class HotkeyController(_ControllerProxy):
                 self.controller._report_voice_status('listening', result['message'])
                 return
             action, frozen_target = self._take_frozen_voice_target(str(action))
-            if (frozen_target is None and source == 'physical' and self._voice_action_uses_lookup_target(action)
+            if (frozen_target is None and source in {'physical', 'global_keyboard'} and self._voice_action_uses_lookup_target(action)
                     and getattr(self, '_active_voice_target', None) is None):
                 previous = getattr(self, '_active_voice_target', None)
                 self._active_voice_target = self._freeze_voice_target()
@@ -1449,6 +1488,8 @@ class HotkeyController(_ControllerProxy):
 
     def _copy_voice_target(self) -> bool:
             target = self._active_voice_target if isinstance(self._active_voice_target, dict) else None
+            if target is None and getattr(self, '_mark_all_snapshot', None) is not None:
+                target = self._freeze_voice_target()
             popup_copy = getattr(self.popup, "voice_copy_text", None)
             if str((target or {}).get("source") or "") == "popup" and callable(popup_copy):
                 try:
@@ -2112,19 +2153,15 @@ class HotkeyController(_ControllerProxy):
     ) -> bool:
             renderer = getattr(self, "renderer", None)
             position = getattr(self, "_pointer_action_position", None)
-            popup = getattr(self.popup, "_popup", None)
-            if self._window_exists(popup):
-                point = position or (popup.winfo_pointerx(), popup.winfo_pointery())
-                if (popup.winfo_rootx() <= point[0] < popup.winfo_rootx()+popup.winfo_width()
-                        and popup.winfo_rooty() <= point[1] < popup.winfo_rooty()+popup.winfo_height()):
-                    selected = self.popup._get_selected_text()
-                    if selected:
-                        self.controller._add_selection_to_anki(selected_text=selected,
-                            subtitle_text=self.popup._plain_popup_text(), post_add_capture=post_add_capture,
-                            cue_snapshot=getattr(self.popup, "_cue_snapshot", None),
-                            selection_spans=self.popup._selected_cue_spans(), on_complete=on_complete,
-                            initiator=initiator)
-                        return True
+            add_selected = getattr(self.popup, "add_selected_to_anki_if_pointer_inside", None)
+            # An explicit popup selection wins even if the button press lands
+            # over the subtitle overlay and hits a complete word there.
+            if not subtitle_only and callable(add_selected) and add_selected(
+                post_add_capture=bool(post_add_capture),
+                on_complete=on_complete,
+                initiator=initiator,
+            ):
+                return True
 
             def add_highlighted() -> bool:
                 payload = self._highlighted_anki_payload()
@@ -2171,13 +2208,6 @@ class HotkeyController(_ControllerProxy):
 
             if subtitle_only:
                 return add_highlighted() if not prefer_highlight else False
-            add_selected = getattr(self.popup, "add_selected_to_anki_if_pointer_inside", None)
-            if callable(add_selected):
-                if post_add_capture:
-                    if bool(add_selected(post_add_capture=True, on_complete=on_complete, initiator=initiator)):
-                        return True
-                elif bool(add_selected(on_complete=on_complete, initiator=initiator)):
-                    return True
             return add_highlighted() if not prefer_highlight else False
 
     def _skip_buttons_use_subtitle_segments(self) -> bool:
@@ -2400,6 +2430,11 @@ class HotkeyController(_ControllerProxy):
                 if len(ch) == 1 and ord(ch) < 32:
                     ch = chr(ord(ch) + 96)
                 _add(ch.lower())
+
+            # Windows can report a number-row virtual key without translated text.
+            vk = getattr(key, "vk", None)
+            if isinstance(vk, int) and 0x30 <= vk <= 0x39:
+                _add(chr(vk))
 
             if getattr(key, "is_numpad_enter", False):
                 _add("numpadenter")
@@ -3024,15 +3059,48 @@ class HotkeyController(_ControllerProxy):
                 self._enqueue_input_action(action, source="hover_keyboard", pointer=pointer)
             return True
 
+    def _queue_global_binding(self, key):
+        from model.control_actions import global_shortcut_actions
+        bindings = self.config.get("CONTROL_GLOBAL_BINDINGS")
+        if not bindings or self._modal_input_blocked() or self._hotkeys_disabled():
+            return False
+        if self._modifier_tokens_for_key(key):
+            return False
+        tokens = self._key_tokens(key)
+        vk = getattr(key, 'vk', None)
+        if isinstance(vk, int) and 65 <= vk <= 90:
+            tokens.add(chr(vk).lower())
+        physical_key = vk if vk is not None else key
+        held = getattr(self, '_global_binding_keys', None)
+        if held is None:
+            held = self._global_binding_keys = set()
+        if physical_key in held:
+            return True
+        mods = {name for name, code in (('ctrl', 17), ('alt', 18), ('shift', 16))
+                if self._windows_key_down(code)}
+        for action_id, shortcuts in bindings.items():
+            action = global_shortcut_actions().get(action_id)
+            if not action or self._hotkey_action_disabled(action):
+                continue
+            for shortcut in shortcuts.split(','):
+                required, token = self._split_shortcut(shortcut)
+                if token in tokens and required == mods:
+                    held.add(physical_key)
+                    self._enqueue_input_action(action, source='global_keyboard')
+                    return True
+        return False
+
     def _on_key_press(self, key):
+            # Hover range capture has its own frozen pointer target and must
+            # not depend on whichever app/text field currently owns focus.
+            if self._queue_global_binding(key) or self._queue_unfocused_hover_capture(key):
+                return
             if key == Key.esc and self._global_focus_stamp() is not None:
                 browser = getattr(self.controller, "browser_sync", None)
                 if browser and browser._capture:
                     self._enqueue_input_action("voice_abort", source="physical")
                     return
             if self._global_focus_stamp() is None:
-                if self._queue_unfocused_hover_capture(key):
-                    return
                 modifiers = self._modifier_tokens_for_key(key)
                 if modifiers:
                     self._set_pressed_key_tokens(key, True)
@@ -3129,6 +3197,25 @@ class HotkeyController(_ControllerProxy):
             if self._copy_popup_selection_shortcut(key):
                 return
 
+            if not self._hotkeys_disabled():
+                renderer = getattr(self.controller, "renderer", None)
+                marking = getattr(renderer, "_keyboard_word_cursor", None) is not None
+                defaults = {'toggle': 'm, alt+space', 'left': 'left', 'right': 'right', 'up': 'up', 'down': 'down', 'space': 'space', 'exit': 'esc', 'dictionary': 'd', 'translation': 't'}
+                for command, default in defaults.items():
+                    if command != "toggle" and not marking:
+                        continue
+                    setting = self.config.get("SHORTCUT_MARK_" + command.upper())
+                    if setting is None or setting is False:
+                        setting = default
+                    if any(self._shortcut_matches(binding, key) for binding in self._expand_shortcut_bindings(setting)):
+                        action = f"keyboard_word_cursor:{command}"
+                        key_id = getattr(key, "vk", None) or key
+                        held = self.controller.__dict__.setdefault("_marking_held_keys", set())
+                        if command in ("left", "right", "up", "down") or key_id not in held:
+                            held.add(key_id)
+                            self._enqueue_input_action(action, source="physical")
+                        return
+
             candidate = self._resolve_shortcut_candidates(self._matching_shortcut_candidates(key))
             if candidate is None:
                 return
@@ -3169,6 +3256,12 @@ class HotkeyController(_ControllerProxy):
                 return
 
     def _on_key_release(self, key):
+            getattr(self.controller, "_marking_held_keys", set()).discard(getattr(key, "vk", None) or key)
+            vk = getattr(key, "vk", None)
+            getattr(self, "_global_binding_keys", set()).discard(vk if vk is not None else key)
+            for digit in range(3, 8):
+                if self._shortcut_matches(str(digit), key):
+                    self._single_fire_actions.discard(f'capture_segments:{digit}')
             self._set_pressed_key_tokens(key, False)
             modifiers = self._modifier_tokens_for_key(key)
             if self._global_focus_stamp() is None:

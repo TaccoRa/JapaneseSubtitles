@@ -606,7 +606,7 @@ def test_popup_add_selection_callback_flow():
     fake_popup = SimpleNamespace(after=Root().after)
     popup._add_selection_to_anki_from_popup(fake_popup, "字幕")
 
-    assert calls == [{"selected_text": "選択", "subtitle_text": "字幕", "cue_snapshot": None, "selection_spans": ()}]
+    assert calls == [{"selected_text": "選択", "subtitle_text": "字幕", "cue_snapshot": None, "selection_spans": (), "initiator": "popup"}]
 
 
 def test_popup_hotkey_add_uses_popup_selection_without_window_focus():
@@ -624,7 +624,7 @@ def test_popup_hotkey_add_uses_popup_selection_without_window_focus():
     popup._on_add_anki = lambda **kwargs: calls.append(kwargs)
 
     assert popup.add_selected_to_anki_if_pointer_inside() is True
-    assert calls == [{"selected_text": "\u9078\u629e", "subtitle_text": "\u5b57\u5e55", "cue_snapshot": None, "selection_spans": ()}]
+    assert calls == [{"selected_text": "\u9078\u629e", "subtitle_text": "\u5b57\u5e55", "cue_snapshot": None, "selection_spans": (), "initiator": "popup"}]
 
     popup._pointer_inside_window = lambda _window: False
     assert popup.add_selected_to_anki_if_pointer_inside() is True

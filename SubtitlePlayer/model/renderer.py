@@ -24,10 +24,12 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from model.config_manager import ConfigManager
 from model.cue_snapshot import CueSnapshot
 from model.hover_layers import (
+    cancel_hover_layer_display,
     choose_hover_region,
     clean_hover_translation,
     combine_hover_text,
     hover_layers,
+    schedule_hover_layer_display,
 )
 from view.subtitle_overlay import SubtitleOverlayUI
 from utils import dispatch_to_tk, get_monitor_rects, make_nonactivating_tool_window, show_window_no_activate
@@ -152,6 +154,9 @@ class SubtitleRenderer:
     ) -> None:
         start = time.perf_counter()
         preview = bool(preview)
+        # Preview rendering shares the renderer but must preserve live lookup targets.
+        live_regions = (self._hover_regions, self._word_regions, self._mining_glyphs,
+                        self._cue_snapshot) if preview else None
         if self._timing_enabled:
             self._timing_data["render_count"] += 1
 
@@ -270,6 +275,7 @@ class SubtitleRenderer:
             if not preview:
                 self._draw_mining_feedback()
                 self._restore_voice_word_highlights()
+                self._draw_keyboard_word_cursor()
                 if self._voice_action_indicator_state in ("working", "success"):
                     self._draw_voice_action_indicator()
             if preview and preview_cache_key is not None and preview_tag:
@@ -277,6 +283,9 @@ class SubtitleRenderer:
             self._finish_hover_bindings(preview=preview)
 
         finally:
+            if live_regions is not None:
+                (self._hover_regions, self._word_regions, self._mining_glyphs,
+                 self._cue_snapshot) = live_regions
             if self._timing_enabled:
                 self._timing_data["render_subtitle_time"] += time.perf_counter() - start
 
@@ -1596,6 +1605,8 @@ class SubtitleRenderer:
         self.set_hover_suspended(False)
 
     def _on_hover_motion(self, event) -> None:
+        if getattr(self, "_keyboard_word_cursor", None) is not None:
+            return
         self._handle_hover_motion(event, actual_motion=True)
 
     def _handle_hover_motion(self, event, *, actual_motion: bool) -> None:
@@ -1641,7 +1652,6 @@ class SubtitleRenderer:
         active_key = self._hover_target_key(ruby_hit, layer_hit)
 
         if ruby_hit is None and layer_hit is None:
-            self._cancel_hover_layer_job()
             if self._hover_clear_job is None:
                 self._schedule_hover_clear()
             return
@@ -1683,12 +1693,7 @@ class SubtitleRenderer:
             return 500
 
     def _cancel_hover_layer_job(self) -> None:
-        job, self._hover_layer_job = self._hover_layer_job, None
-        if job is not None:
-            try:
-                self.canvas.after_cancel(job)
-            except Exception:
-                pass
+        cancel_hover_layer_display(self, self.canvas)
 
     def _cancel_hover_clear(self) -> None:
         job, self._hover_clear_job = self._hover_clear_job, None
@@ -1741,6 +1746,10 @@ class SubtitleRenderer:
         return active_key != (None, None) and active_key == self._hover_active_region
 
     def _schedule_hover_clear(self, _event=None, delay_ms: int | None = None) -> None:
+        if getattr(self, "_keyboard_word_cursor", None) is not None:
+            return
+        if self._hover_layer_job is not None:
+            self._cancel_hover_layer_job()
         if _event is not None:
             self._notify_hover_presence(False)
         self._cancel_hover_clear()
@@ -1782,7 +1791,6 @@ class SubtitleRenderer:
         region_key = self._hover_region_key(region)
 
         def show() -> None:
-            self._hover_layer_job = None
             if (
                 self._hover_suspended
                 or cue_generation != self._hover_cue_generation
@@ -1801,11 +1809,7 @@ class SubtitleRenderer:
             self._draw_word_highlight(region)
             self._show_hover_layers(region, layers)
 
-        delay = self._hover_layer_delay_ms()
-        if delay <= 0:
-            show()
-        else:
-            self._hover_layer_job = self.canvas.after(delay, show)
+        schedule_hover_layer_display(self, self.canvas, region, layers, self._hover_layer_delay_ms(), show)
 
     def _on_status_word_click(self, event):
         try:
@@ -2213,8 +2217,6 @@ class SubtitleRenderer:
             if str(value or "").strip()
             not in {"Translating...", "No translation", "No dictionary entry", "Not in database"}
         }
-        from model.dictionary_feedback import retain_voice_results
-        parts = retain_voice_results(self, region, parts)
         text = combine_hover_text(parts)
         if text:
             self._show_hover_text(region, text)
@@ -2383,7 +2385,7 @@ class SubtitleRenderer:
                         entry_start += 1
                     separator_positions = [
                         position
-                        for position in (line.find("—", entry_start), line.find("–", entry_start))
+                        for position in (line.find("—", entry_start), line.find("–", entry_start), line.find(": ", entry_start))
                         if position > entry_start
                     ]
                     hyphen_match = re.search(r"\s-\s", line[entry_start:])
@@ -2449,7 +2451,8 @@ class SubtitleRenderer:
     def _keep_hover_text_visible(self, _event=None) -> None:
         self._notify_hover_presence(True)
         self._cancel_hover_clear()
-        self._cancel_hover_layer_job()
+        if self._hover_layer_job is not None:
+            self._cancel_hover_layer_job()
         self._raise_hover_text_window()
 
     def _raise_hover_text_window(self) -> None:
@@ -2718,6 +2721,7 @@ class SubtitleRenderer:
 
     def show_indexed_subtitle_word_layers_for_voice(self, position: int, layers) -> dict:
         """Show hover information for an indexed subtitle token without persisting a highlight."""
+        self._hover_requires_fresh_motion = False
         result = self._subtitle_word_region_at_position_for_voice(position)
         if not bool(result.get("ok")):
             result.pop("region", None)
@@ -2753,6 +2757,7 @@ class SubtitleRenderer:
 
     def show_hovered_subtitle_layers_for_voice(self, layers) -> dict:
         """Show voice lookup layers for the subtitle token under the pointer."""
+        self._hover_requires_fresh_motion = False
         try:
             x = int(self.canvas.winfo_pointerx() - self.canvas.winfo_rootx())
             y = int(self.canvas.winfo_pointery() - self.canvas.winfo_rooty())
@@ -2812,9 +2817,12 @@ class SubtitleRenderer:
         if not self._voice_selected_word_keys:
             return []
         selected_keys = set(self._voice_selected_word_keys)
+        regions = self._subtitle_word_regions_for_anki()
+        if not regions:
+            return []
         selected = [
             (index, region)
-            for index, region in enumerate(self._subtitle_word_regions_for_anki())
+            for index, region in enumerate(regions)
             if self._voice_word_region_key(region) in selected_keys
         ]
         if len(selected) != len(selected_keys):
@@ -3017,11 +3025,68 @@ class SubtitleRenderer:
         self._hide_hover_text_window()
         self.set_voice_action_indicator("idle")
 
+    def move_keyboard_word_cursor(self, command: str) -> None:
+        regions = self._subtitle_word_regions_for_anki()
+        cursor_key = getattr(self, "_keyboard_word_cursor", None)
+        index = next((i for i, region in enumerate(regions)
+                      if self._voice_word_region_key(region) == cursor_key), None)
+        if command == "exit" or (command == "toggle" and index is not None):
+            self._keyboard_word_cursor = None
+            self._keyboard_word_layers = set()
+            self._clear_hover_ruby()
+            self._notify_hover_presence(False)
+        elif regions:
+            if index is None:
+                index = (len(regions) - 1) // 2
+            if command in ("left", "right"):
+                index = max(0, min(len(regions) - 1, index + (-1 if command == "left" else 1)))
+            elif command in ("up", "down"):
+                left, top, right, _ = regions[index]["bbox"]
+                direction = -1 if command == "up" else 1
+                candidates = [
+                    (abs(box[1] - top), abs((box[0] + box[2]) - (left + right)), other)
+                    for other, region in enumerate(regions)
+                    if (box := region["bbox"]) and (box[1] - top) * direction > 1
+                ]
+                if candidates:
+                    index = min(candidates)[2]
+            elif command == "space":
+                key = self._voice_word_region_key(regions[index])
+                self.modify_subtitle_word_highlights_for_voice(
+                    [index + 1], add=key not in self._voice_selected_word_keys,
+                )
+            self._keyboard_word_cursor = self._voice_word_region_key(regions[index])
+        self._draw_keyboard_word_cursor()
+        if self._keyboard_word_cursor is not None:
+            self._notify_hover_presence(True)
+            layers = vars(self).setdefault("_keyboard_word_layers", set())
+            if command in ("dictionary", "translation"):
+                layers.symmetric_difference_update({command})
+            if layers:
+                self.show_indexed_subtitle_word_layers_for_voice(index + 1, tuple(sorted(layers)))
+            elif command in ("dictionary", "translation"):
+                self._clear_hover_ruby()
+
+    def _draw_keyboard_word_cursor(self) -> None:
+        self.canvas.delete("keyboard_word_cursor")
+        cursor = getattr(self, "_keyboard_word_cursor", None)
+        if cursor is None:
+            return
+        for region in self._subtitle_word_regions_for_anki():
+            if self._voice_word_region_key(region) == cursor:
+                x1, y1, x2, y2 = region["bbox"]
+                self.canvas.create_rectangle(
+                    x1 - 8, y1 - 5, x2 + 8, y2 + 5,
+                    outline="#ffd166", width=4, tags=("keyboard_word_cursor",),
+                )
+                return
+        self._keyboard_word_cursor = None
+        self._keyboard_word_layers = set()
+        self._notify_hover_presence(False)
+
     def _restore_voice_word_highlights(self) -> None:
         try:
             selected = self._selected_voice_word_regions()
-            if not selected:
-                self._voice_selected_word_keys.clear()
             self._draw_voice_word_highlights([region for _index, region in selected])
         except Exception:
             logger.exception("Failed to restore voice subtitle-word highlights")
@@ -3191,6 +3256,9 @@ class SubtitleRenderer:
 
     def show_voice_highlight_layers(self, layers) -> dict:
         """Show requested hover layers for the current voice-highlighted words."""
+        # An explicit command must show feedback even after recording has hidden
+        # mouse tooltips until the pointer moves again.
+        self._hover_requires_fresh_motion = False
         layer_order = ("dictionary", "dictionary_together", "translation", "status")
         requested = tuple(layer for layer in layer_order if layer in set(layers or ()))
         if not requested:
@@ -3233,6 +3301,7 @@ class SubtitleRenderer:
 
     def show_voice_highlight_translations_individually(self, layers=()) -> dict:
         """Show per-word translations, optionally combined with other hover layers."""
+        self._hover_requires_fresh_motion = False
         requested_set = {str(layer or "").strip() for layer in (layers or ())}
         requested_set.discard("translation")
         requested_set.add("translation_each")
@@ -3639,7 +3708,7 @@ class SubtitleRenderer:
     def _notify_hover_presence(self, inside):
         callback = getattr(self, "_hover_presence_callback", None)
         if callable(callback):
-            callback(inside)
+            callback(inside or getattr(self, "_keyboard_word_cursor", None) is not None)
 
     def bind_annotation_provider(self, provider) -> None:
         self._annotation_provider = provider
@@ -3652,6 +3721,9 @@ class SubtitleRenderer:
         self._hover_cue_generation += 1
         self._clear_hover_ruby()
         self._cue_snapshot = None
+        self._keyboard_word_cursor = None
+        self._keyboard_word_layers = set()
+        self._notify_hover_presence(False)
         self._hover_regions = []
         self._word_regions = []
         self._voice_selected_word_keys.clear()

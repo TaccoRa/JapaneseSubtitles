@@ -213,15 +213,18 @@ def test_hotkey_dispatch_adds_popup_selection_to_anki_with_capture():
         popup=SimpleNamespace(
             add_selected_to_anki_if_pointer_inside=lambda **kwargs: (calls.append(kwargs) or True)
         ),
+        renderer=SimpleNamespace(subtitle_target_at_pointer_for_anki=lambda _: calls.append('hovered word')),
         playback=SimpleNamespace(),
         subtitle_navigation=SimpleNamespace(toggle_subtitle_visibility=lambda: None),
         config=SimpleNamespace(get=lambda _key: False),
     )
     hotkeys = HotkeyController(controller)
 
-    hotkeys._dispatch_input_action("popup_add_anki_capture")
+    object.__setattr__(hotkeys, "_pointer_action_position", (100, 200))
+    object.__setattr__(hotkeys, "_accepted_mouse_handoff", True)
+    hotkeys._dispatch_input_action("popup_add_anki_capture", source="mouse")
 
-    assert calls == [{"post_add_capture": True, "on_complete": None}]
+    assert calls == [{"post_add_capture": True, "on_complete": None, "initiator": "mouse"}]
 
 
 def test_repeat_seek_preview_updates_time_display_only():

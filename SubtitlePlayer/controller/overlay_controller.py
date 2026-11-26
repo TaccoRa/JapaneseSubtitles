@@ -84,7 +84,8 @@ class OverlayController(_ControllerProxy):
             return
         if getattr(self, "subtitles_user_hidden", False):
             return
-        self._enter_hover_domain()
+        if self._subtitle_hover_content_visible():
+            self._enter_hover_domain()
         self.overlay.sub_window.attributes("-transparentcolor", "")
         if bool(getattr(self, "control_show_on_subtitle_hover", True)):
             self.settings.control_window.deiconify()
@@ -101,18 +102,30 @@ class OverlayController(_ControllerProxy):
 
     def _pointer_inside_hover_domain(self):
         return bool(getattr(self.popup, "_menu_open", False)) or any(self._pointer_inside_window(win) for win in (
-            self.overlay.sub_window,
+            self.overlay.sub_window if self._subtitle_hover_content_visible() else None,
             getattr(self.popup, "_popup", None),
             getattr(self.renderer, "_hover_text_window", None),
             getattr(self.popup, "_hover_ruby_window", None),
             getattr(self.popup, "_hover_layer_window", None),
         ))
 
+    def _subtitle_hover_content_visible(self):
+        if getattr(self, 'subtitles_user_hidden', False):
+            return False
+        return bool(getattr(self.renderer, '_word_regions', ()) or
+                    getattr(self.renderer, '_hover_regions', ()))
+
     def hover_popup_presence(self, inside):
         if not self._windows_alive():
             return
         if inside and getattr(self, "subtitles_user_hidden", False):
             return
+        marking = getattr(self.renderer, "_keyboard_word_cursor", None) is not None
+        if marking or getattr(self, "_marking_background_active", False):
+            window = self.overlay.sub_window
+            opaque = marking or self._pointer_inside_window(window)
+            window.attributes("-transparentcolor", "" if opaque else "grey")
+            self._marking_background_active = marking
         if inside:
             self._enter_hover_domain()
         else:
@@ -151,7 +164,8 @@ class OverlayController(_ControllerProxy):
         if getattr(self, "subtitles_user_hidden", False):
             return
         self._schedule_hover_playback()
-        self.overlay.sub_window.attributes("-transparentcolor", "grey")
+        if getattr(self.renderer, "_keyboard_word_cursor", None) is None:
+            self.overlay.sub_window.attributes("-transparentcolor", "grey")
         if not self.settings.default_phone_mode:
             self._hide_controls_after(self.windows_hide_control_ms)
 

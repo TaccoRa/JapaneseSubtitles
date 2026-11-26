@@ -202,6 +202,8 @@ def test_keyboard_interrupt_after_controller_build_still_closes_splash(monkeypat
         def shutdown(self):
             self.shutdown_calls += 1
 
+    from types import SimpleNamespace
+    player.sub_manager = SimpleNamespace(jimaku_radius_migrated=False)
     controller = FakeController()
 
     def interrupt_title_update():
@@ -250,7 +252,7 @@ def test_startup_worker_error_is_reported_and_torn_down(monkeypatch):
         def __init__(self, _config):
             raise RuntimeError("subtitle initialization failed")
 
-    monkeypatch.setattr(app_module, "SubtitleManager", FailingSubtitleManager)
+    monkeypatch.setattr("model.subtitle_manager.SubtitleManager", FailingSubtitleManager)
     monkeypatch.setattr(player, "_show_error_message_once", lambda *args: messages.append(args))
 
     player._startup_worker()
@@ -284,6 +286,8 @@ def test_successful_ui_startup_closes_splash_once_and_starts_updates(monkeypatch
     monkeypatch.setattr(player, "_build_renderer", lambda: calls.append("build-renderer"))
     monkeypatch.setattr(player, "_build_controller", lambda: calls.append("build-controller"))
     monkeypatch.setattr(player, "_update_title", lambda: calls.append("title"))
+    from types import SimpleNamespace
+    player.sub_manager = SimpleNamespace(jimaku_radius_migrated=False)
     player.sub_overlay_ui = FakeSubtitleOverlay()
     player.controller = FakeController()
 
@@ -300,7 +304,6 @@ def test_successful_ui_startup_closes_splash_once_and_starts_updates(monkeypatch
         "build-controller",
         "title",
         "show",
-        "schedule",
     ]
 
 

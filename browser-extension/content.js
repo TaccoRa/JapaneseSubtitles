@@ -5,6 +5,32 @@ if(existing?.version===3&&existing.alive()){existing.publish();return;}
 existing?.dispose?.();
 const videos=new Map(), ids=new WeakMap(), epochs=new WeakMap(), captionSources=new WeakMap(),captionObservations=new WeakMap();
 let netflixMedia=null;
+let navigationId='', returnGuard=null;
+try {
+  navigationId=sessionStorage.getItem('subtitleplayer-navigation')||'';
+  returnGuard=JSON.parse(sessionStorage.getItem('subtitleplayer-return-guard')||'null');
+  if(returnGuard && Date.now()-returnGuard.created>120000) returnGuard=null;
+} catch {}
+function navigationGuard(m){
+  navigationId=m.operationId||navigationId;
+  returnGuard=m.holdPaused ? {id:navigationId,created:Date.now(),rewound:false,position:null} : null;
+  try {
+    sessionStorage.setItem('subtitleplayer-navigation',navigationId);
+    if(returnGuard)sessionStorage.setItem('subtitleplayer-return-guard',JSON.stringify(returnGuard));
+    else sessionStorage.removeItem('subtitleplayer-return-guard');
+  } catch {}
+  for(const v of videos.values())guardPlayback(v,'guard');
+}
+function guardPlayback(video,event){
+  if(!returnGuard)return;
+  if(event==='seeking'&&performance.now()>suppress&&returnGuard.position!==null
+      &&video.currentTime<returnGuard.position-1&&video.currentTime<video.duration-3)returnGuard.rewound=true;
+  if(!returnGuard.rewound&&!video.paused)video.pause();
+  returnGuard.position=video.currentTime;
+  // Cancel only the local player countdown, never account preferences.
+  const cancel=document.querySelector('[data-uia="watch-credits-seamless-button"], [data-uia="postplay-stay-in-watch"], [aria-label="Cancel autoplay" i], [aria-label="Automatische Wiedergabe abbrechen" i]');
+  if(cancel&&cancel.getClientRects().length)cancel.click();
+}
 const pendingScreenshots=new Map();
 const screenshotStyles=new Map();
 const screenshotNodes=new Map(),screenshotVideos=new Map();
@@ -141,7 +167,7 @@ function snapshot(video,id,event='tick'){
     textInput:typeof document.hasFocus==='function'&&document.hasFocus()&&typing(),
     // Full URL is hashed in the worker and never sent to the desktop.
     mediaKey:mediaKey(video),resourceKey:video.currentSrc+'|'+(epochs.get(video)||0),
-    playerKey:netflixMedia?.playerVideoId||'',event};
+    playerKey:netflixMedia?.playerVideoId||'',navigationId,event};
 }
 function discover(){
   const found=new Set();
@@ -151,6 +177,7 @@ function discover(){
     const id=crypto.randomUUID();ids.set(video,id);videos.set(id,video);
     for(const event of ['play','playing','pause','seeking','seeked','waiting','stalled','ratechange','emptied','loadedmetadata','ended'])
       listen(video,event,()=>{
+        guardPlayback(video,event);
         if(event==='emptied'){netflixMedia=null;epochs.set(video,(epochs.get(video)||0)+1);window.postMessage({channel:'SubtitlePlayerCaptionTimingV1',request:'reset'},'*');}
         if(['seeking','emptied'].includes(event)){captionObservations.delete(video);send({type:'CaptionReset',videoId:id,mediaKey:mediaKey(video)});}
         send(snapshot(video,id,event));
@@ -158,6 +185,7 @@ function discover(){
           abort('Playback changed by the user or website');
       });
     publishCaptions(video,id);
+    guardPlayback(video,'discovered');
   }
   for(const [id,v]of videos)if(!found.has(v)){videos.delete(id);if(capture?.id===id)abort('Video replaced');send({type:'VideoRemoved',videoId:id,replacementVideoId:videos.size===1?[...videos.keys()][0]:null});}
 }
@@ -206,6 +234,11 @@ function onMessage(m,sender,respond){
   if(!alive())return;
   const reply=value=>{if(alive())try{respond(value);}catch{dispose();}};
   if(m.type==='InputScope'){shortcutScope=!!m.enabled;reply({ok:true});return;}
+  if(m.type==='NavigationGuard'){navigationGuard(m);reply({ok:true});return;}
+  if(m.type==='NavigationGuardRelease'){
+    if(returnGuard?.id===m.operationId){returnGuard=null;try{sessionStorage.removeItem('subtitleplayer-return-guard');}catch{}}
+    reply({ok:true});return;
+  }
   if(m.type==='SkipIntro'){
     const node=globalThis.subtitlePlayerIntroTarget?.();
     if(!node){reply({ok:false,error:'No website Skip Intro control is available'});return;}
@@ -223,6 +256,7 @@ function onMessage(m,sender,respond){
     (async()=>{
       if(window!==top)throw Error('Episode navigation requires the top page');
       const node=await globalThis.subtitlePlayerFindEpisodeTarget(m.direction);
+      navigationGuard(m);
       reply({ok:true,status:'accepted'});
       setTimeout(()=>node.click(),50);
     })().catch(e=>reply({ok:false,status:/unsupported/i.test(e.message)?'unsupported':'failed',error:e.message}));
@@ -339,6 +373,7 @@ every(()=>{
     }
   }
   discover();for(const [id,v]of videos){
+    guardPlayback(v,'tick');
     send(snapshot(v,id));
     const tracks=[...v.textTracks].filter(t=>!/english\s*\(?2\)?/i.test(t.label||'')&&/english|german|englisch|deutsch|\b(en|eng|de|deu|ger)\b/i.test(t.language+' '+t.label));
     const priority=t=>(/english|\b(en|eng)\b/i.test(t.label+' '+t.language)?(/(?:\(2\)|english\s*2)/i.test(t.label)?10:0):20)-(t.mode==='showing'?1:0);

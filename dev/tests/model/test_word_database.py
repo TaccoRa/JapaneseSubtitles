@@ -68,3 +68,23 @@ def test_search_renyou_form_finds_dictionary_form(tmp_path):
     results = db.search("\u5207\u308a")
 
     assert [entry.surface for entry in results] == ["\u5207\u308b"]
+
+def test_save_retries_windows_replace_denial(tmp_path, monkeypatch):
+    from SubtitlePlayer.model import word_database
+
+    database = WordDatabase(str(tmp_path / "words.json"))
+    original_replace = word_database.os.replace
+    attempts = []
+
+    def replace(source, destination):
+        attempts.append(source)
+        if len(attempts) == 1:
+            error = PermissionError("Temporarily locked")
+            error.winerror = 5
+            raise error
+        original_replace(source, destination)
+
+    monkeypatch.setattr(word_database.os, "replace", replace)
+    database.save()
+    assert len(attempts) == 2
+    assert json.loads((tmp_path / "words.json").read_text(encoding="utf-8"))["words"] == []

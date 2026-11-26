@@ -1,10 +1,11 @@
 """Input-independent action metadata. Legacy settings remain authoritative."""
 from dataclasses import dataclass
+from functools import lru_cache
 
 
 EXTRA_VOICE_ACTIONS = {
     'skip_intro': dict(label='Skip intro / jump to saved title', dispatch='skip_intro', en=['skip intro', 'skip opening', 'skip to title'], de=['intro überspringen', 'vorspann überspringen', 'zum anfangstitel']),
-    'remember_intro_target': dict(label='Remember intro/title target for this series', dispatch='remember_intro_target', en=['remember title start'], de=['anfangstitel merken']),
+    'remember_intro_target': dict(label='Save opening end for this episode (set start in General)', dispatch='remember_intro_target', en=['remember title start'], de=['anfangstitel merken']),
     'highlight_all': dict(label='Mark every word', dispatch='voice_highlight_all', en=['mark all', 'highlight all'], de=['alles markieren']),
     'copy_all': dict(label='Copy marked words or current subtitle', dispatch='voice_copy_all', en=['copy all'], de=['alles kopieren']),
     'submark': dict(label='Select a compound component', dispatch='voice_submark', subindexed=True, en=['submark', 'sub mark'], de=['teil markieren']),
@@ -41,6 +42,20 @@ LEGACY_KEYS = {
 }
 
 
+def new_global_typing_keys(previous, current):
+    def keys(bindings):
+        result = set()
+        for value in (bindings or {}).values():
+            for item in str(value).lower().split(","):
+                key = item.strip()
+                if (len(key) == 1 and key.isprintable() or
+                        key in {"space", "spacebar", "period", "dot", "comma", "minus", "slash"} or
+                        key.startswith(("num", "np")) and key[-1:].isdigit()):
+                    result.add(key)
+        return result
+    return sorted(keys(current) - keys(previous))
+
+
 def binding_conflicts(values):
     """Compare only contexts that can be active together; modes 1/2 are exclusive."""
     seen, conflicts = {}, []
@@ -51,6 +66,7 @@ def binding_conflicts(values):
             for key, value in values.items() if key.startswith('SHORTCUT_') and isinstance(value, str)
             and key not in {'SHORTCUTS_DISABLED'}]
     rows += [(key, value, 'all') for key, value in bindings.items()]
+    rows += [(f'Global {key}', value, 'all') for key, value in (values.get('CONTROL_GLOBAL_BINDINGS') or {}).items()]
     rows += [(f'capture_segments:{digit}', str(digit), 'all') for digit in range(3, 8)]
     aliases = {'control': 'ctrl', 'escape': 'esc', 'return': 'enter', 'arrowleft': 'left',
                'arrowright': 'right', 'spacebar': 'space', '.': 'period', 'dot': 'period', '>': 'period',
@@ -123,3 +139,11 @@ def keyboard_bindings(config):
             if binding.strip():
                 result.append((action.dispatch, binding.strip()))
     return result
+
+@lru_cache(maxsize=1)
+def global_shortcut_actions():
+    """Actions that can be dispatched by a single physical key press."""
+    return {action.id: ('toggle_play' if action.id == 'play' else action.dispatch)
+            for action in action_catalog()
+            if not action.parameters and not action.hold
+            and action.id not in {'popup_deepl_translate', 'popup_google_translate', 'remember_intro_target'}}

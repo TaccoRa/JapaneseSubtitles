@@ -3,6 +3,45 @@ from __future__ import annotations
 import re
 
 HOVER_LAYER_ORDER = ("ruby", "dictionary", "translation", "status")
+_DICTIONARY_WARMUP_DELAY_MS = 80
+
+
+def schedule_hover_layer_display(owner, widget, region, layers, delay_ms, show):
+    if delay_ms <= 0:
+        show()
+        return
+
+    def display():
+        if owner._hover_layer_job == display_job:
+            owner._hover_layer_job = None
+            show()
+
+    display_job = widget.after(delay_ms, display)
+    owner._hover_layer_job = display_job
+    if "dictionary" in layers and delay_ms > _DICTIONARY_WARMUP_DELAY_MS:
+        def warm():
+            if owner._hover_layer_job == display_job:
+                from model.dictionary_feedback import warm_dictionary_lookup
+                owner._dictionary_warmup_job = None
+                warm_dictionary_lookup(owner, region)
+
+        owner._dictionary_warmup_job = widget.after(_DICTIONARY_WARMUP_DELAY_MS, warm)
+
+
+def cancel_hover_layer_display(owner, widget):
+    owner._dictionary_result_target = None
+    display_job = getattr(owner, "_hover_layer_job", None)
+    warmup_job = getattr(owner, "_dictionary_warmup_job", None)
+    owner._hover_layer_job = owner._dictionary_warmup_job = None
+    if display_job is not None:
+        # Re-entering the same word after an interrupted dwell starts a fresh timer.
+        owner._hover_active_region = None
+    for job in (display_job, warmup_job):
+        if job is not None:
+            try:
+                widget.after_cancel(job)
+            except Exception:
+                pass
 
 
 def _hover_region_span(region: dict | None) -> tuple[int, int] | None:

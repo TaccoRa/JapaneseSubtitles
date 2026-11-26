@@ -3,6 +3,7 @@ from types import SimpleNamespace as NS
 
 import pytest
 
+from model import jmdict_lookup
 from model.anki_client import AnkiClient
 from model.anki_ruby import AddonRubyGenerator
 from model.annotation_provider import AnnotationProvider
@@ -35,7 +36,7 @@ def test_loanword_lookup_and_card_identity_exclude_unidic_language_label(client,
     selection = cue.resolve_selection(word, ((0, 0, len(word)),))
     assert selection.preferred_lookup == word
     assert client._card_headword_from_cue_snapshot(cue, selection) == word
-    monkeypatch.setattr(client, '_fetch_jisho_entries', lambda query: [dict(
+    monkeypatch.setattr(jmdict_lookup, 'lookup_entries', lambda query: [dict(
         japanese=[dict(word=word, reading=word)],
         senses=[dict(english_definitions=['loanword definition'])])])
     assert 'loanword definition' in client.lookup_dictionary_entry(token.dictionary_lookup_key)
@@ -60,7 +61,7 @@ def test_castle_interior_uses_written_dictionary_headword(client, monkeypatch):
     selection = cue.resolve_selection('城内', ((0, start, start + 2),))
     assert selection.preferred_lookup == '城内'
     assert client._card_headword_from_cue_snapshot(cue, selection) == '城内'
-    monkeypatch.setattr(client, '_fetch_jisho_entries', lambda query: [dict(
+    monkeypatch.setattr(jmdict_lookup, 'lookup_entries', lambda query: [dict(
         japanese=[dict(word='城内', reading='じょうない')],
         senses=[dict(english_definitions=['inside of a castle'])])])
     assert 'inside of a castle' in client.lookup_dictionary_entry(token.dictionary_lookup_key)

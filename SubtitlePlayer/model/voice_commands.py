@@ -841,6 +841,9 @@ def iter_indexed_word_suffixes(language: str):
         yield "too", 2
     for last_word in last_words:
         yield last_word, -1
+        if language == "en":
+            yield f"{last_word} to", -2
+            yield f"{last_word} too", -2
         for number in range(1, 60):
             for value in _number_variants(language, number):
                 yield normalize_voice_phrase(f"{last_word} {value}"), -number

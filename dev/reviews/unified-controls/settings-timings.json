@@ -1,11 +1,10 @@
 {
-  "first_open_ms": 284.7,
-  "General": 13.7,
-  "Anki": 479.9,
-  "Annotation": 513.3,
-  "Shortcuts": 344.7,
-  "Voice": 563.2,
-  "Controls": 1023.4,
-  "reopen_ms": 6.0,
+  "first_open_ms": 291.1,
+  "General": 13.2,
+  "Anki": 148.8,
+  "Annotation": 255.5,
+  "Controls": 680.6,
+  "Keyboard / Modes": 200.8,
+  "reopen_ms": 13.7,
   "errors": []
 }

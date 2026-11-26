@@ -7,8 +7,9 @@ from model.anki_client import AnkiClient
 
 
 @pytest.mark.parametrize('digit', range(3, 8))
-@pytest.mark.parametrize('numpad', [False, True])
-def test_unfocused_hover_range_keys_freeze_pointer_and_fire_once(monkeypatch, digit, numpad):
+@pytest.mark.parametrize('keyboard', ['row', 'row_vk', 'numpad'])
+@pytest.mark.parametrize('focused', [False, True])
+def test_unfocused_hover_range_keys_freeze_pointer_and_fire_once(monkeypatch, digit, keyboard, focused):
     import ctypes
     from pynput.keyboard import KeyCode
     from controller.hotkey_controller import HotkeyController, _NumpadDigitKey
@@ -20,14 +21,16 @@ def test_unfocused_hover_range_keys_freeze_pointer_and_fire_once(monkeypatch, di
         return 1
     monkeypatch.setattr(ctypes.windll.user32, 'GetCursorPos', cursor)
     for name, callback in {
-        '_global_focus_stamp': lambda: None,
+        '_global_focus_stamp': lambda: 'focused-video' if focused else None,
+        '_is_text_input_focused': lambda: True,
         '_modal_input_blocked': lambda: False,
         '_point_inside_subtitle_window': lambda x, y: (x, y) == (123, 456),
         '_point_inside_popup_window': lambda x, y: False,
         '_enqueue_input_action': lambda action, **kwargs: queued.append((action, kwargs)),
     }.items():
         object.__setattr__(hotkeys, name, callback)
-    key = _NumpadDigitKey(digit) if numpad else KeyCode.from_char(str(digit))
+    key = {"numpad": _NumpadDigitKey(digit), "row_vk": KeyCode.from_vk(0x30 + digit),
+           "row": KeyCode.from_char(str(digit))}[keyboard]
     hotkeys._on_key_press(key)
     hotkeys._on_key_press(key)
     assert queued == [(f'capture_segments:{digit}', dict(source='hover_keyboard', pointer=(123, 456)))]
@@ -40,8 +43,10 @@ def test_unfocused_hover_capture_does_not_fall_back_to_previous_card():
     hotkeys = HotkeyController(NS(config=NS(get=lambda key: False)))
     object.__setattr__(hotkeys, '_modal_input_blocked', lambda: False)
     object.__setattr__(hotkeys, '_recording_word_at_pointer', lambda: {})
-    object.__setattr__(hotkeys, '_trigger_capture_only_hotkey', lambda **kwargs: pytest.fail('No hovered word'))
+    called = []
+    object.__setattr__(hotkeys, '_trigger_capture_only_hotkey', lambda **kwargs: called.append(kwargs))
     hotkeys._dispatch_input_action('capture_segments:5', source='hover_keyboard')
+    assert called == [{'segment_range': (0, 0)}]
 
 
 def source(texts, index):

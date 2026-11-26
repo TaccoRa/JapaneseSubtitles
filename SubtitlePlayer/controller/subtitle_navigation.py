@@ -170,7 +170,7 @@ class SubtitleNavigationController(_ControllerProxy):
         self.update_time_display()
         self._prefetch_ruby_around_time()
         browser = getattr(self.controller, "browser_sync", None)
-        if browser is not None and browser.following:
+        if getattr(self.controller, "_restoring_startup", False) or (browser is not None and browser.following):
             self._update_subtitle_display(allow_auto_ruby=False, schedule_auto_ruby=True)
         else:
             self._update_subtitle_display()
@@ -376,13 +376,14 @@ class SubtitleNavigationController(_ControllerProxy):
         if frozen is None and schedule_auto_ruby and self._subtitle_needs_auto_ruby(idx):
             self._awaited_ruby_key = (id(self.sub_manager.display_data), idx)
             self._schedule_auto_ruby_refresh(idx)
-            # Do not publish a provisional layout and replace it a moment later.
-            if self.last_rendered_index != idx:
-                self.last_rendered_index = None
-                self.last_subtitle_text = ""
-                self._reset_canvas()
-            return
-        self._awaited_ruby_key = None
+            if not getattr(self.controller, "_restoring_startup", False):
+                if self.last_rendered_index != idx:
+                    self.last_rendered_index = None
+                    self.last_subtitle_text = ""
+                    self._reset_canvas()
+                return
+        else:
+            self._awaited_ruby_key = None
         self.last_subtitle_raw = copy_text
 
         if getattr(self, "subtitles_user_hidden", False):

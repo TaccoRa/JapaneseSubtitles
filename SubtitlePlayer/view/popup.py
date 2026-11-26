@@ -15,10 +15,12 @@ from tkinter import font as tkFont
 from typing import Any
 
 from model.hover_layers import (
+    cancel_hover_layer_display,
     choose_hover_region,
     clean_hover_translation,
     combine_hover_text,
     hover_layers,
+    schedule_hover_layer_display,
 )
 from model.cue_snapshot import CueSnapshot
 from utils import (
@@ -199,6 +201,7 @@ class CopyPopup:
 
     def _reset_popup_state(self, *, clear_content: bool = True) -> None:
         self._cancel_hover_clear()
+        self._cancel_hover_layer_job()
         self._pinned = False
         self._menu_open = False
         self._dragging = False
@@ -1134,8 +1137,6 @@ class CopyPopup:
             not in {"Translating...", "No translation", "No dictionary entry", "Not in database"}
         }
 
-        from model.dictionary_feedback import retain_voice_results
-        parts = retain_voice_results(self, region, parts)
         text = combine_hover_text(parts)
         if text:
             self._show_hover_text(
@@ -1203,7 +1204,8 @@ class CopyPopup:
     def _keep_hover_visible(self, _event=None):
         self._cancel_hover_clear()
         self._on_popup_enter()
-        if getattr(_event, "widget", None) in {self._hover_layer_window, self._hover_layer_label}:
+        if (self._hover_layer_job is not None
+                and getattr(_event, "widget", None) in {self._hover_layer_window, self._hover_layer_label}):
             self._cancel_hover_layer_job()
         return None
 
@@ -1218,12 +1220,7 @@ class CopyPopup:
         self._hover_clear_job = None
 
     def _cancel_hover_layer_job(self) -> None:
-        job, self._hover_layer_job = self._hover_layer_job, None
-        if job is not None:
-            try:
-                self.root.after_cancel(job)
-            except Exception:
-                pass
+        cancel_hover_layer_display(self, self.root)
 
     def _hover_layer_delay_ms(self) -> int:
         try:
@@ -1244,19 +1241,16 @@ class CopyPopup:
             return
 
         def show() -> None:
-            self._hover_layer_job = None
             if self._hover_active_mode != mode or not self._same_hover_region(region, self._hover_active_region):
                 return
             self._set_hover_highlight(region)
             self._show_hover_layers(region, layers)
 
-        delay = self._hover_layer_delay_ms()
-        if delay <= 0:
-            show()
-        else:
-            self._hover_layer_job = self.root.after(delay, show)
+        schedule_hover_layer_display(self, self.root, region, layers, self._hover_layer_delay_ms(), show)
 
     def _schedule_hover_clear(self, delay_ms: int | None = None, *, keep_if_inside_popup: bool = False) -> None:
+        if getattr(self, "_hover_layer_job", None) is not None:
+            self._cancel_hover_layer_job()
         self._cancel_hover_clear()
         if self._pinned or self._menu_open or self._dragging:
             return
@@ -1377,13 +1371,13 @@ class CopyPopup:
             else:
                 self._safe_withdraw(self._hover_ruby_window)
 
-        if self._same_hover_region(hit, self._hover_active_region) and mode == self._hover_active_mode:
-            self._cancel_hover_clear()
-            return
-
         if hit is None:
             if self._hover_clear_job is None:
                 self._schedule_hover_clear(keep_if_inside_popup=False)
+            return
+
+        if self._same_hover_region(hit, self._hover_active_region) and mode == self._hover_active_mode:
+            self._cancel_hover_clear()
             return
 
         self._cancel_hover_clear()
@@ -2605,6 +2599,10 @@ class CopyPopup:
 
     def _on_popup_leave(self, _event=None) -> None:
         self._notify_hover_presence(False)
+        if (getattr(self, "_hover_layer_job", None) is not None and _event is not None
+                and getattr(_event, "widget", None) is self._entry_widget
+                and not self._pointer_inside_window(self._hover_ruby_window)):
+            self._cancel_hover_layer_job()
         if self._pinned or self._menu_open or self._dragging:
             return
         try:

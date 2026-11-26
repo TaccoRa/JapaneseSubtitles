@@ -14,7 +14,7 @@ from tkinter import filedialog, messagebox, simpledialog, ttk, font as tkfont
 from typing import Any
 
 from model.anki_activity import RANGE_OPTIONS, build_activity_series, migrate_daily_history
-from view.annotation_tab import AnnotationTab
+from view.annotation_tab import ANNOTATION_SPECS, AnnotationTab
 from view.voice_tab import VoiceTab
 from utils import dispatch_to_tk, get_monitor_rects, show_normal_window_no_activate
 
@@ -147,7 +147,7 @@ class SettingsAdvancedUI(_SettingsUIProxy):
     _SHORTCUT_ENTRY_SECTIONS = {
         "Mode 1 (Arrows)",
         "Mode 2 (Numpad)",
-        "Other Global",
+        "Other shortcuts",
         "Popup Functions",
         "Post-Add Capture",
     }
@@ -292,6 +292,7 @@ class SettingsAdvancedUI(_SettingsUIProxy):
             except Exception:
                 state = ""
             if bool(getattr(self, "_advanced_hidden_by_minimize", False)) or state in {"iconic", "withdrawn"}:
+                self._clear_advanced_filter()
                 if getattr(self, "_advanced_closed", False):
                     baseline = getattr(self, "_advanced_closed_config", {})
                     if any(self.config.get(key) != value for key, value in baseline.items()):
@@ -367,15 +368,13 @@ class SettingsAdvancedUI(_SettingsUIProxy):
         general_tab = tk.Frame(notebook)
         anki_tab = tk.Frame(notebook)
         annotation_tab = tk.Frame(notebook)
-        shortcuts_tab = tk.Frame(notebook)
-        voice_tab = tk.Frame(notebook)
         controls_tab = tk.Frame(notebook)
+        keyboard_tab = tk.Frame(notebook)
         notebook.add(general_tab, text="General")
         notebook.add(anki_tab, text="Anki")
         notebook.add(annotation_tab, text="Annotation")
-        notebook.add(shortcuts_tab, text="Shortcuts")
-        notebook.add(voice_tab, text="Voice")
         notebook.add(controls_tab, text="Controls")
+        notebook.add(keyboard_tab, text="Keyboard / Modes")
         self._performance_tab = None
         if bool(self.config.get("DEBUGGING") or False):
             self._add_performance_tab()
@@ -389,24 +388,25 @@ class SettingsAdvancedUI(_SettingsUIProxy):
         self._advanced_general_min_width = int(getattr(general_content, "_advanced_min_width", 0) or 0)
         # Register all primitive settings before widgets exist. Unopened tabs
         # participate in saving/profiles/reset without triggering construction.
-        for tab, columns in ((anki_tab, self._advanced_anki_columns()), (shortcuts_tab, self._advanced_shortcut_columns())):
+        for tab, columns in ((anki_tab, self._advanced_anki_columns()), (keyboard_tab, self._advanced_shortcut_columns())):
             for column in columns:
                 for title, specs in column:
                     self._build_advanced_section(tab, title, [dict(spec, hidden=True) for spec in specs], str(tab))
+        self._build_advanced_section(annotation_tab, "Annotation",
+                                     [dict(spec, hidden=True) for spec in ANNOTATION_SPECS],
+                                     str(annotation_tab))
         self._annotation_tab_ui = None
-        self._voice_tab_id = str(voice_tab)
-        self._controls_tab_id = str(controls_tab)
-        self._voice_tab_ui = VoiceTab(self.settings_ui, voice_tab, self._voice_tab_id, build=False)
-        voice_view = self._voice_tab_ui
-        controls_view = voice_view.mirror(controls_tab, str(controls_tab), combined=True)
-        self._voice_views = {str(voice_tab): voice_view, str(controls_tab): controls_view}
+        self._controls_tab_id = self._voice_tab_id = str(controls_tab)
+        self._voice_tab_ui = VoiceTab(self.settings_ui, controls_tab, str(controls_tab), build=False)
+        self._voice_tab_ui._combined = True
+        self._voice_views = {str(controls_tab): self._voice_tab_ui}
         self._advanced_lazy_builders = {
             str(anki_tab): lambda: self._build_advanced_tab(anki_tab, self._advanced_anki_columns()),
-            str(shortcuts_tab): lambda: self._build_advanced_tab(shortcuts_tab, self._advanced_shortcut_columns()),
             str(annotation_tab): lambda: setattr(self, '_annotation_tab_ui', AnnotationTab(self.settings_ui, annotation_tab, str(annotation_tab))),
-            str(voice_tab): voice_view.build_view,
-            str(controls_tab): controls_view.build_view,
+            str(controls_tab): self._voice_tab_ui.build_view,
+            str(keyboard_tab): lambda: self._build_advanced_tab(keyboard_tab, self._advanced_shortcut_columns()),
         }
+        self._build_opening_settings(general_content)
 
         self._build_general_actions(general_content)
         self._sync_performance_tab_visibility()
@@ -1449,8 +1449,10 @@ class SettingsAdvancedUI(_SettingsUIProxy):
         if view is not None:
             self._voice_tab_ui = view
             view.set_status(getattr(self.settings_ui, '_voice_status', {}))
-            if view._combined:
-                view._intro_target_action('status')
+        elif selected == str(self._advanced_notebook.tabs()[0]):
+            details = self._opening_context() or {}
+            if details.get('key') != (getattr(self, '_opening_edit_context', None) or {}).get('key'):
+                self._refresh_opening_settings()
         self._apply_advanced_filter()
         self._schedule_advanced_layout()
 
@@ -1459,6 +1461,7 @@ class SettingsAdvancedUI(_SettingsUIProxy):
         if builder is not None:
             start = time.perf_counter()
             builder()
+            self._advanced_layout_signature = None
             self._advanced_filter_applied = None
             logger.info('Advanced Settings built %s in %.1f ms',
                         self._advanced_notebook.tab(tab_id, 'text'), (time.perf_counter() - start) * 1000)
@@ -1490,14 +1493,18 @@ class SettingsAdvancedUI(_SettingsUIProxy):
                 pass
         self._advanced_scroll_refresh[tab_id] = _refresh_region
 
+        wheel = {"delta": 0, "job": None}
+        def flush_wheel():
+            wheel['job'] = None
+            units = int(wheel['delta'] / 120)
+            wheel['delta'] -= units * 120
+            if units and canvas.winfo_exists():
+                canvas.yview_scroll(-units, 'units')
         def _on_mousewheel(event):
-            try:
-                delta = int(-1 * (event.delta / 120))
-            except Exception:
-                delta = 0
-            if delta:
-                canvas.yview_scroll(delta, "units")
-            return "break"
+            wheel['delta'] += int(getattr(event, 'delta', 0) or 0)
+            if wheel['job'] is None:
+                wheel['job'] = canvas.after(16, flush_wheel)
+            return 'break'
 
         def _on_button4(_event):
             canvas.yview_scroll(-1, "units")
@@ -1567,13 +1574,13 @@ class SettingsAdvancedUI(_SettingsUIProxy):
             for tab_id, content in self._advanced_scroll_contents.items():
                 if content.winfo_exists():
                     columns = getattr(content, "_advanced_columns", content)
-                    content._advanced_min_width = int(columns.winfo_reqwidth())
+                    content._advanced_min_width = max(int(columns.winfo_reqwidth()), int(content.winfo_reqwidth()))
                     self._advanced_tab_min_widths[tab_id] = content._advanced_min_width
         self._apply_advanced_selected_tab_width(resize=True)
         self._refresh_advanced_scroll_regions()
         logger.debug('Advanced Settings layout: %.1f ms', (time.perf_counter() - layout_started) * 1000)
 
-    def _build_advanced_tab(self, tab_parent, column_sections):
+    def _build_advanced_tab(self, tab_parent, column_sections, *, content=None):
         from model.native_settings import retired
         column_sections = [[(name, [spec for spec in specs if not retired(spec.get("key", ""))])
             for name, specs in sections if any(not retired(spec.get("key", "")) for spec in specs)]
@@ -1584,7 +1591,8 @@ class SettingsAdvancedUI(_SettingsUIProxy):
         if tab_id not in self._advanced_tab_key_map:
             self._advanced_tab_key_map[tab_id] = []
 
-        content = self._create_scrollable_advanced_tab(tab_parent)
+        if content is None:
+            content = self._create_scrollable_advanced_tab(tab_parent)
         columns_frame = tk.Frame(content)
         content._advanced_columns = columns_frame
         columns_frame.pack(fill="x", expand=True, anchor="n")
@@ -1615,7 +1623,10 @@ class SettingsAdvancedUI(_SettingsUIProxy):
             self._building_anki_entries = None
         try:
             self._align_advanced_label_groups()
-            columns_frame.update_idletasks()
+            # General establishes the initial window width. Lazy tabs wait
+            # for their final layout, including Controls' keyboard column.
+            if str(tab_parent) == str(self._advanced_notebook.tabs()[0]):
+                columns_frame.update_idletasks()
             measured_width = int(columns_frame.winfo_reqwidth())
             content._advanced_min_width = measured_width
             self._advanced_tab_min_widths[str(tab_parent)] = int(content._advanced_min_width)
@@ -1807,16 +1818,17 @@ class SettingsAdvancedUI(_SettingsUIProxy):
                         self._refresh_phone_toggle_button()
                 filter_info["rows"].append({
                     "widgets": [label, entry_frame],
+                    "value": var,
                     "text": f"{section_name} {spec.get('label', '')} {key}".casefold(),
                 })
             row += 1
         if section_name == "Untertitel-Synchronisierung":
-            details = tk.Label(section, textvariable=self.alignment_detail_var,
-                               justify="left", anchor="nw", width=36, height=6, wraplength=265)
-            details.grid(row=row, column=0, columnspan=2, sticky="w", pady=(5, 0))
+            ttk.Button(section, text="ⓘ", width=3, command=lambda: messagebox.showinfo(
+                "Untertitel-Synchronisierung", self.alignment_detail_var.get(), parent=self.advanced_window)).grid(
+                    row=0, column=2, padx=5)
         if section_name == "AniList":
             tk.Label(section, textvariable=getattr(self, "anilist_status_var", None),
-                     justify="left", anchor="nw", width=36, height=3, wraplength=265).grid(row=row, column=0, columnspan=2, sticky="w")
+                     justify="left", anchor="nw", width=36, wraplength=265).grid(row=row, column=0, columnspan=2, sticky="w")
             buttons = ttk.Frame(section)
             buttons.grid(row=row+1, column=0, columnspan=2, sticky="w", pady=4)
             ttk.Button(buttons, text="Mit AniList verbinden", command=lambda: getattr(self, "_on_anilist_connect", lambda: None)()).pack(side="left")
@@ -1952,7 +1964,9 @@ class SettingsAdvancedUI(_SettingsUIProxy):
     def _set_advanced_row_visible(self, row_info: dict, visible: bool) -> None:
         for widget in row_info.get("widgets", []):
             try:
-                if visible:
+                widget._filter_row_visible = visible
+                global_toggle = getattr(widget, "_global_visibility_var", None)
+                if visible and (global_toggle is None or global_toggle.get()):
                     widget.grid()
                 else:
                     widget.grid_remove()
@@ -1998,7 +2012,12 @@ class SettingsAdvancedUI(_SettingsUIProxy):
                 visible_rows = 0
                 for row_info in rows:
                     row_visible = (not terms) or not filter_this_tab or section_match or self._advanced_filter_matches(
-                        str(row_info.get("text") or ""),
+                        " ".join([str(row_info.get("text") or ""), *(
+                            str(var.get()).casefold() for var in (
+                                row_info.get("value"),
+                                *(getattr(widget, "_binding_search_var", None) for widget in row_info["widgets"]),
+                            ) if var is not None
+                        )]),
                         terms,
                     )
                     self._set_advanced_row_visible(row_info, row_visible)
@@ -2189,7 +2208,7 @@ class SettingsAdvancedUI(_SettingsUIProxy):
                  "choices": {"captions": "Website-Untertitel", "audio": "Dialog/Audio"}},
             ]),
         ])
-        right.append(('Playback Automation', self._automation_specs()))
+        left.append(('Playback Automation', self._automation_specs()))
         return [left, right]
 
     def _advanced_anki_columns(self):
@@ -2296,6 +2315,7 @@ class SettingsAdvancedUI(_SettingsUIProxy):
 
     def _open_asb_settings(self):
         dialog = tk.Toplevel(self.advanced_window)
+        dialog.withdraw()
         dialog.title("asbplayer recording settings")
         dialog.transient(self.advanced_window)
         draft = {}
@@ -2323,7 +2343,14 @@ class SettingsAdvancedUI(_SettingsUIProxy):
         buttons.grid(row=5, column=0, columnspan=2, sticky="e", padx=10, pady=10)
         ttk.Button(buttons, text="Cancel", command=dialog.destroy).pack(side="right", padx=4)
         ttk.Button(buttons, text="OK", command=accept).pack(side="right")
-        pass  # Keep the subtitle overlay draggable while this dialog is open.
+        dialog.update_idletasks()
+        parent = self.advanced_window
+        px, py = parent.winfo_rootx(), parent.winfo_rooty()
+        monitors = get_monitor_rects(self.root) or [(px, py, parent.winfo_width(), parent.winfo_height())]
+        cx, cy = px + parent.winfo_width()//2, py + parent.winfo_height()//2
+        mx, my, mw, mh = next((m for m in monitors if m[0] <= cx < m[0]+m[2] and m[1] <= cy < m[1]+m[3]), monitors[0])
+        dialog.geometry(f"+{mx+(mw-dialog.winfo_reqwidth())//2}+{my+(mh-dialog.winfo_reqheight())//2}")
+        dialog.deiconify()
         self._set_modal_input_active(True)
         try:
             dialog.wait_window()
@@ -2353,6 +2380,108 @@ class SettingsAdvancedUI(_SettingsUIProxy):
         # Actions section is now integrated with PHONEMODE_WINDOWS_HIDE_DELAY_MS as a button
         # This method now only exists for compatibility but doesn't create the Actions button
         pass
+
+    def _build_opening_settings(self, content):
+        tab_id = str(self._advanced_notebook.tabs()[0])
+        keys = ('INTRO_OPENING_INTERVALS', 'INTRO_MAL_IDS', 'INTRO_FIXED_SERIES_ENABLED', 'INTRO_SKIP_TARGETS')
+        self._build_advanced_section(content, 'Opening data', [dict(key=key, label=key,
+            type='json', default={}, hidden=True) for key in keys], tab_id)
+        # Keep compatibility state for existing profiles without exposing
+        # technical identifiers or per-episode recording work in the normal UI.
+        self._opening_status = tk.StringVar(value='')
+        self._opening_fields = {key: tk.StringVar(value='') for key in ('mal', 'start', 'end')}
+        self._opening_fixed = tk.BooleanVar(value=False)
+
+    def _opening_context(self):
+        callback = getattr(self.settings_ui, '_on_intro_target', None)
+        details = callback('details') if callable(callback) else None
+        return details if isinstance(details, dict) else None
+
+    def _refresh_opening_settings(self):
+        if not hasattr(self, '_opening_fields'):
+            return
+        details = self._opening_context()
+        self._opening_edit_context = details
+        if not details:
+            self._opening_status.set('Connect a browser video with episode information first.')
+            return
+        maps = {key: json.loads(self._advanced_vars[key].get() or '{}') for key in
+                ('INTRO_OPENING_INTERVALS', 'INTRO_MAL_IDS', 'INTRO_FIXED_SERIES_ENABLED', 'INTRO_SKIP_TARGETS')}
+        saved = maps['INTRO_OPENING_INTERVALS'].get(details['key']) or {}
+        self._opening_fields['mal'].set(str(maps['INTRO_MAL_IDS'].get(details['series']) or ''))
+        for key in ('start', 'end'):
+            self._opening_fields[key].set(str(saved.get(key, '')))
+        self._opening_fixed.set(bool(maps['INTRO_FIXED_SERIES_ENABLED'].get(details['series'])))
+        self._opening_fields_baseline = tuple(var.get() for var in self._opening_fields.values()) + (self._opening_fixed.get(),)
+        legacy = maps['INTRO_SKIP_TARGETS'].get(details['series'])
+        self._opening_status.set(f"{details['series']} · episode {details['episode']} · {details['duration']:.3f} s" +
+                                 (f' · legacy target {legacy} s' if legacy else ''))
+
+    def _edit_opening_settings(self, action):
+        details = self._opening_context()
+        if not details or details.get('key') != (getattr(self, '_opening_edit_context', None) or {}).get('key'):
+            self._refresh_opening_settings()
+            self._opening_status.set('Episode changed. Review its values before saving.')
+            return
+        if action in {'start', 'end'}:
+            self._opening_fields[action].set(f"{details['time']:.3f}")
+            return
+        try:
+            from model.opening_times import validate_opening
+            fields = {key: value.get().strip() for key, value in self._opening_fields.items()}
+            if fields['mal'] and (not fields['mal'].isdigit() or int(fields['mal']) <= 0):
+                raise ValueError('MAL ID must be a positive integer.')
+            saved = json.loads(self._advanced_vars['INTRO_OPENING_INTERVALS'].get() or '{}')
+            if action == 'clear':
+                saved.pop(details['key'], None)
+                self._opening_fields['start'].set('')
+                self._opening_fields['end'].set('')
+            elif fields['start'] or fields['end']:
+                interval = validate_opening(fields['start'], fields['end'], details['duration'], details['duration'])
+                if not interval:
+                    raise ValueError('Enter opening start < end within this video, in seconds.')
+                saved[details['key']] = dict(start=interval[0], end=interval[1], duration=details['duration'])
+            mal = json.loads(self._advanced_vars['INTRO_MAL_IDS'].get() or '{}')
+            mal.pop(details['series'], None)
+            if fields['mal']:
+                mal[details['series']] = int(fields['mal'])
+            fixed = json.loads(self._advanced_vars['INTRO_FIXED_SERIES_ENABLED'].get() or '{}')
+            fixed[details['series']] = self._opening_fixed.get()
+            for key, value in (('INTRO_OPENING_INTERVALS', saved), ('INTRO_MAL_IDS', mal), ('INTRO_FIXED_SERIES_ENABLED', fixed)):
+                self._advanced_vars[key].set(json.dumps(value))
+            self._apply_advanced_settings(persist=True)
+            self._refresh_opening_settings()
+        except ValueError as exc:
+            self._opening_status.set(str(exc))
+
+    def _collect_opening_settings(self, values, errors):
+        fields = getattr(self, '_opening_fields', {})
+        if not fields or not getattr(self, '_opening_edit_context', None):
+            return
+        current = tuple(var.get() for var in fields.values()) + (self._opening_fixed.get(),)
+        if current == getattr(self, '_opening_fields_baseline', current):
+            return
+        details = self._opening_context()
+        if not details or details['key'] != self._opening_edit_context['key']:
+            errors.append('Opening data: episode changed; refresh and review the values.')
+            return
+        from model.opening_times import validate_opening
+        mal, start, end = (fields[key].get().strip() for key in ('mal', 'start', 'end'))
+        if mal and (not mal.isdigit() or int(mal) <= 0):
+            errors.append('Opening data: MAL ID must be a positive integer.')
+            return
+        if start or end:
+            interval = validate_opening(start, end, details['duration'], details['duration'])
+            if not interval:
+                errors.append('Opening data: enter opening start < end within this video, in seconds.')
+                return
+            values['INTRO_OPENING_INTERVALS'][details['key']] = dict(start=interval[0], end=interval[1], duration=details['duration'])
+        else:
+            values['INTRO_OPENING_INTERVALS'].pop(details['key'], None)
+        values['INTRO_MAL_IDS'].pop(details['series'], None)
+        if mal:
+            values['INTRO_MAL_IDS'][details['series']] = int(mal)
+        values['INTRO_FIXED_SERIES_ENABLED'][details['series']] = self._opening_fixed.get()
 
     def _remember_anki_check_defaults(self, btn: tk.Button) -> None:
         if btn is None:
@@ -2440,7 +2569,21 @@ class SettingsAdvancedUI(_SettingsUIProxy):
                 ],
             ),
             (
-                "Other Global",
+                "Keyboard marking",
+                [
+                    {"key": "SHORTCUT_MARK_TOGGLE", "label": "Toggle marking", "type": "str", "default": "m, alt+space", "allow_empty": True},
+                    {"key": "SHORTCUT_MARK_LEFT", "label": "Move left", "type": "str", "default": "left", "allow_empty": True},
+                    {"key": "SHORTCUT_MARK_RIGHT", "label": "Move right", "type": "str", "default": "right", "allow_empty": True},
+                    {"key": "SHORTCUT_MARK_UP", "label": "Move up a line", "type": "str", "default": "up", "allow_empty": True},
+                    {"key": "SHORTCUT_MARK_DOWN", "label": "Move down a line", "type": "str", "default": "down", "allow_empty": True},
+                    {"key": "SHORTCUT_MARK_SPACE", "label": "Add or remove word", "type": "str", "default": "space", "allow_empty": True},
+                    {"key": "SHORTCUT_MARK_EXIT", "label": "Exit marking", "type": "str", "default": "esc", "allow_empty": True},
+                    {"key": "SHORTCUT_MARK_DICTIONARY", "label": "Toggle dictionary", "type": "str", "default": "d", "allow_empty": True},
+                    {"key": "SHORTCUT_MARK_TRANSLATION", "label": "Toggle translation", "type": "str", "default": "t", "allow_empty": True},
+                ],
+            ),
+            (
+                "Other shortcuts",
                 [
                     {"key": "SHORTCUT_BRING_TO_FRONT", "label": "Bring app to front", "type": "str", "default": "alt+x", "allow_empty": True},
                     {"key": "SHORTCUT_EPISODE_INC", "label": "Episode +", "type": "str", "default": "alt+c", "allow_empty": True},
@@ -2577,14 +2720,17 @@ class SettingsAdvancedUI(_SettingsUIProxy):
                 ],
             ),
         ]
+        hover_add = next(section for section in left if section[0] == 'Subtitle Hover Add')
+        left.remove(hover_add)
+        right.insert(1, hover_add)
         return [left, right]
 
     @staticmethod
     def _automation_specs():
         return [
             dict(key='AUTO_NEXT_EPISODE', label='Automatically play the next website episode', type='bool', default=False),
-            dict(key='AUTO_SKIP_INTRO', label='Automatically skip intro / jump to saved title', type='bool', default=False,
-                 tooltip='Uses the website Skip Intro control, or your saved position for this series. Manual Skip Intro works independently.'),
+            dict(key='AUTO_SKIP_INTRO', label='Automatically skip confirmed openings', type='bool', default=False,
+                 tooltip='Uses an actual website Skip Intro control or a confirmed opening interval for this episode and edition.'),
         ]
 
     @staticmethod
@@ -2773,7 +2919,9 @@ class SettingsAdvancedUI(_SettingsUIProxy):
             if cfg_val is None:
                 cfg_val = spec.get("default")
             var = self._advanced_vars[key]
-            if spec["type"] == "bool":
+            if spec["type"] == "json":
+                var.set(json.dumps(cfg_val or {}))
+            elif spec["type"] == "bool":
                 var.set(self._coerce_bool(cfg_val))
             elif spec["type"] == "int":
                 try:
@@ -2824,6 +2972,7 @@ class SettingsAdvancedUI(_SettingsUIProxy):
                 voice_tab.load_values()
             except Exception:
                 logger.debug("Failed to refresh Voice tab after config load", exc_info=True)
+        self._refresh_opening_settings()
         self._remember_advanced_settings_baseline()
         from model.control_actions import binding_conflicts
         baseline = self._collect_advanced_values() or {}
@@ -2847,6 +2996,15 @@ class SettingsAdvancedUI(_SettingsUIProxy):
                 continue
             var = self._advanced_vars.get(key)
             if var is None:
+                continue
+            if spec['type'] == 'json':
+                try:
+                    parsed = json.loads(var.get() or '{}')
+                    if not isinstance(parsed, dict):
+                        raise ValueError('Expected a settings map')
+                    values[key] = parsed
+                except ValueError:
+                    errors.append(f'{key}: invalid saved opening data.')
                 continue
             if spec["type"] == "bool":
                 values[key] = bool(var.get())
@@ -2930,6 +3088,8 @@ class SettingsAdvancedUI(_SettingsUIProxy):
             except Exception as exc:
                 logger.exception("Failed to collect Voice tab settings")
                 errors.append(f"Voice settings ({exc})")
+        if all(key in values for key in ('INTRO_OPENING_INTERVALS', 'INTRO_MAL_IDS', 'INTRO_FIXED_SERIES_ENABLED')):
+            self._collect_opening_settings(values, errors)
         if errors:
             return {"errors": errors}
         return {"values": values}
@@ -2989,7 +3149,9 @@ class SettingsAdvancedUI(_SettingsUIProxy):
                 continue
             default = spec.get("default")
             var = self._advanced_vars[key]
-            if spec["type"] == "bool":
+            if spec["type"] == "json":
+                var.set(json.dumps(default or {}))
+            elif spec["type"] == "bool":
                 var.set(bool(default))
             elif spec["type"] == "int":
                 try:
@@ -3005,6 +3167,8 @@ class SettingsAdvancedUI(_SettingsUIProxy):
                     var.set("0")
             else:
                 var.set(spec.get("choices", {}).get(default, str(default or "")))
+        if any(key.startswith('INTRO_') for key in target_keys):
+            self._refresh_opening_settings()
 
     @staticmethod
     def _normalize_hotkey_token(token: str) -> str:
@@ -3183,6 +3347,8 @@ class SettingsAdvancedUI(_SettingsUIProxy):
         if "errors" in result:
             if hasattr(self, "_advanced_status_var"):
                 self._advanced_status_var.set("Invalid values: " + ", ".join(result["errors"]))
+            if any(str(error).startswith(('Opening data', 'INTRO_')) for error in result['errors']):
+                self._advanced_notebook.select(self._advanced_notebook.tabs()[0])
             if any(str(error).startswith("Voice") for error in result["errors"]):
                 voice_tab = getattr(self, "_voice_tab_id", None)
                 if voice_tab:
@@ -3209,6 +3375,17 @@ class SettingsAdvancedUI(_SettingsUIProxy):
             return False
 
         values = result["values"]
+        from model.control_actions import new_global_typing_keys
+        if "CONTROL_GLOBAL_BINDINGS" in values:
+            key = "CONTROL_GLOBAL_BINDINGS"
+            previous = getattr(self, "_advanced_settings_baseline", {}).get(key, self.config.get(key))
+            keys = new_global_typing_keys(previous, values[key])
+            if keys and not messagebox.askyesno(
+                "Use global typing keys?",
+                f"{', '.join(keys)} will trigger shortcuts even while you type in other apps. Continue?",
+                parent=self.advanced_window, default="no",
+            ):
+                return False
         mode_var = self._advanced_vars.get("ALIGNMENT_MODE_RUNTIME")
         mode = {"Website-Untertitel": "captions", "Dialog/Audio": "audio"}.get(mode_var.get()) if mode_var is not None else None
         if mode is not None and mode_var.get() != getattr(self, "_advanced_mode_baseline", None):

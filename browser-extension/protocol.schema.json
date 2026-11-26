@@ -78,6 +78,9 @@
         },
         "playerFingerprint": {
           "type": "string"
+        },
+        "navigationId": {
+          "type": "string"
         }
       }
     },
@@ -346,6 +349,15 @@
             "next",
             "previous"
           ]
+        },
+        "source": {
+          "enum": [
+            "manual",
+            "automatic"
+          ]
+        },
+        "holdPaused": {
+          "type": "boolean"
         }
       }
     },
@@ -423,6 +435,25 @@
           "type": "string"
         }
       }
+    },
+    "NavigationGuardRelease": {
+      "type": "object",
+      "required": [
+        "type",
+        "identity",
+        "operationId"
+      ],
+      "properties": {
+        "type": {
+          "const": "NavigationGuardRelease"
+        },
+        "identity": {
+          "$ref": "#/$defs/MediaIdentity"
+        },
+        "operationId": {
+          "type": "string"
+        }
+      }
     }
   },
   "oneOf": [
@@ -467,6 +498,9 @@
     },
     {
       "$ref": "#/$defs/SkipIntroAck"
+    },
+    {
+      "$ref": "#/$defs/NavigationGuardRelease"
     }
   ]
 }

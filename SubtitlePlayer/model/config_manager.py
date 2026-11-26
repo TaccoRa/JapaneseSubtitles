@@ -7,11 +7,14 @@ JSON-backed configuration wrapper.
 
 import json
 import os
+import threading
+import time
 from collections import OrderedDict
 
 
 class ConfigManager:
     def __init__(self, path="config.json", local_path=None):
+        self._lock = threading.RLock()
         self.path = path
         self.local_path = local_path or self._default_local_path(path)
         self.defaults = {}
@@ -58,7 +61,6 @@ class ConfigManager:
                 merged[key] = self.defaults[key]
         for key, value in self.local_config.items():
             merged[key] = value
-        self.config = merged
         from model.native_settings import retired
         self.config = OrderedDict((key, value) for key, value in merged.items() if not retired(key))
         self._key_order = list(merged.keys())
@@ -67,38 +69,40 @@ class ConfigManager:
         return self.config.get(key)
 
     def set(self, key, value):
-        if key not in self.local_config:
-            self._local_key_order.append(key)
-        self.local_config[key] = value
-        self._rebuild_merged_config()
-        self._save()
+        self.set_many({key: value})
 
     def set_many(self, updates):
         if not isinstance(updates, dict) or not updates:
             return
-        changed = False
-        for key, value in updates.items():
-            if key not in self.local_config:
-                self._local_key_order.append(key)
-            if self.local_config.get(key) != value:
-                self.local_config[key] = value
-                changed = True
-        if changed:
-            self._rebuild_merged_config()
+        with self._lock:
+            updated = self.local_config.copy()
+            updated.update(updates)
+            self._replace_if_changed(updated)
+
+    def _replace_if_changed(self, updated):
+        if updated == self.local_config:
+            return
+        previous = self.local_config
+        self.local_config = updated
+        self._local_key_order = list(updated)
+        try:
             self._save()
+        except Exception:
+            self.local_config = previous
+            self._local_key_order = list(previous)
+            raise
+        self._rebuild_merged_config()
 
     def replace_local_config(self, data):
         if not isinstance(data, dict):
             raise ValueError("Local config replacement must be a JSON object.")
-        self.local_config = OrderedDict((str(key), value) for key, value in data.items())
         from model.native_settings import migrate
-        self.local_config = OrderedDict(migrate(self.local_config))
-        self._local_key_order = list(self.local_config.keys())
-        self._rebuild_merged_config()
-        self._save()
+        with self._lock:
+            self._replace_if_changed(OrderedDict(migrate({str(k): v for k, v in data.items()})))
 
     def reload(self):
-        self._load()
+        with self._lock:
+            self._load()
 
     def _save(self):
         ordered = OrderedDict()
@@ -117,4 +121,11 @@ class ConfigManager:
         tmp_path = f"{self.local_path}.tmp"
         with open(tmp_path, "w", encoding="utf-8") as f:
             json.dump(self.local_config, f, indent=4, ensure_ascii=False)
-        os.replace(tmp_path, self.local_path)
+        for attempt in range(4):
+            try:
+                os.replace(tmp_path, self.local_path)
+                break
+            except PermissionError:
+                if os.name != "nt" or attempt == 3:
+                    raise
+                time.sleep(0.01 * (attempt + 1))

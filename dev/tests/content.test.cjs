@@ -34,7 +34,7 @@ test('capture digits and numpad playback suppress player defaults without claimi
   assert.equal(press('4','Numpad4'),true);
 });
 
-function environment(href="https://video.test/episode"){
+function environment(href="https://video.test/episode",storage=new Map()){
   let now=0,id=0,listener;
   const timers=new Map(),sent=[],windowEvents=new Map();
   const schedule=(fn,delay,repeat)=>{timers.set(++id,{fn,at:now+delay,repeat});return id;};
@@ -49,11 +49,12 @@ function environment(href="https://video.test/episode"){
   }
   const video=new Video();
   const documentEvents=new Map();
-  const document={querySelectorAll:selector=>selector==='video'?[video]:[],addEventListener:(name,fn)=>documentEvents.set(name,fn),removeEventListener:name=>documentEvents.delete(name)};
+  const document={querySelector:()=>null,querySelectorAll:selector=>selector==='video'?[video]:[],addEventListener:(name,fn)=>documentEvents.set(name,fn),removeEventListener:name=>documentEvents.delete(name)};
   const window={addEventListener:(name,fn)=>windowEvents.set(name,fn),removeEventListener:name=>windowEvents.delete(name),postMessage(data){windowEvents.get('message')?.({data,source:window});}};
   const runtime={id:'test-extension',sendMessage:async m=>{sent.push(m);},onMessage:{addListener:fn=>{listener=fn;},removeListener:()=>{listener=null;}}};
   const scope=vm.createContext({document,window,top:window,parent:window,location:{href},innerWidth:800,innerHeight:450,
     performance:{now:()=>now},crypto,console,URL,
+    sessionStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},
     chrome:{runtime},
     setInterval:(fn,delay)=>schedule(fn,delay,delay),setTimeout:(fn,delay)=>schedule(fn,delay,0),
     clearInterval:key=>timers.delete(key),clearTimeout:key=>timers.delete(key)});
@@ -71,6 +72,26 @@ function environment(href="https://video.test/episode"){
     return new Promise(resolve=>listener({type:'PlayerCommand',identity:{videoId},action,time},{},resolve));
   }};
 }
+
+test('manual return guard survives page replacement, pauses autoplay and allows deliberate rewind',async()=>{
+  const storage=new Map();
+  const old=environment('https://www.miruro.tv/watch/series?ep=8',storage);
+  await old.message({type:'NavigationGuard',operationId:'return-seven',holdPaused:true});
+  assert.equal(old.video.paused,true);
+  const env=environment('https://www.miruro.tv/watch/series?ep=7',storage);
+  assert.equal(env.video.paused,true);
+  env.video._time=1000;env.video.dispatchEvent(new Event('loadedmetadata'));
+  await env.message({type:'NavigationGuardRelease',operationId:'old-operation'});
+  await env.video.play();env.video.dispatchEvent(new Event('playing'));
+  assert.equal(env.video.paused,true);
+  env.video._time=100;env.video.dispatchEvent(new Event('seeking'));
+  await env.video.play();env.video.dispatchEvent(new Event('playing'));
+  assert.equal(env.video.paused,false);
+  env.advance(200);
+  assert.equal(env.sent.filter(m=>m.type==='PlaybackSnapshot').at(-1).navigationId,'return-seven');
+  await env.message({type:'NavigationGuardRelease',operationId:'return-seven'});
+  assert.equal(storage.has('subtitleplayer-return-guard'),false);
+});
 
 test('Netflix metadata reaches automatic episode selection without visible player controls',()=>{
   const env=environment('https://www.netflix.com/watch/80045950');

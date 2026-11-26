@@ -234,7 +234,7 @@ class SubtitleManager:
                 logger.info("Saved episode map unavailable; no startup search performed")
         if local_srt_path and os.path.isfile(local_srt_path):
             try:
-                self._load_local_and_process(local_srt_path)
+                self._load_local_and_process(local_srt_path, allow_eager_auto=False)
             except Exception:
                 logger.exception("Saved subtitles could not be loaded; opening source selection after startup")
                 self.srt_file = None
@@ -413,7 +413,7 @@ class SubtitleManager:
             self.config.set("LAST_GITHUB_URL", remote_url)
             
 #region --------------------------------local handling-----------------------------------
-    def _load_local_and_process(self, local_srt_path: str) -> bool:
+    def _load_local_and_process(self, local_srt_path: str, *, allow_eager_auto: bool = True) -> bool:
         if not (local_srt_path and os.path.isfile(local_srt_path)):
             logger.error("Local SRT path not found: \n%s\n -> Manual selection", local_srt_path)
             local_srt_path = self._choose_new_file_on_tk_thread()
@@ -423,7 +423,7 @@ class SubtitleManager:
         # can always parse the active filename.
         self.srt_file = local_srt_path
         self._extract_and_set_local_episode_metadata(local_srt_path)
-        self.set_subtitle_display_data(local_srt_path)
+        self.set_subtitle_display_data(local_srt_path, allow_eager_auto=allow_eager_auto)
         self.startup_needs_source = False
         descriptor = self.jimaku.descriptor_for_path(local_srt_path, self.config.get("JIMAKU_SOURCES"))
         if descriptor:
@@ -595,8 +595,9 @@ class SubtitleManager:
     def _build_subtitle_display_payload(self, local_path: str, allow_eager_auto: bool = True) -> dict:
         from hashlib import sha256
         identity = self._subtitle_file_identity_for_path(local_path)
-        source_hash = sha256(Path(local_path).read_bytes()).hexdigest()
-        subtitles = self.load_subtitles(local_path)
+        raw = Path(local_path).read_bytes()
+        source_hash = sha256(raw).hexdigest()
+        subtitles = self.load_subtitles(local_path, raw=raw)
 
         auto_ruby_enabled = self._auto_ruby_enabled()
         # Cache repeated line parses inside one file load.
@@ -631,8 +632,9 @@ class SubtitleManager:
 
         episode_start = time.time()
 
+        speaker_inputs = self._join_split_speaker_labels(subtitles)
         for idx, sub in enumerate(subtitles):
-            clean = self._clean_text(sub.content)
+            clean = self._clean_text(speaker_inputs.get(idx, sub.content))
             if not clean.strip():
                 continue
             start_times = sub.start.total_seconds()
@@ -706,16 +708,16 @@ class SubtitleManager:
                 end_times.append(values.pop(0))
         return end_times
 
-    def set_subtitle_display_data(self, local_path):
+    def set_subtitle_display_data(self, local_path, *, allow_eager_auto=True):
         local_path = self._ensure_subtitle_file_available(local_path)
         payload = self._take_prepared_episode_payload(local_path)
         if payload is None:
-            payload = self._build_subtitle_display_payload(local_path, allow_eager_auto=True)
+            payload = self._build_subtitle_display_payload(local_path, allow_eager_auto=allow_eager_auto)
             self._store_prepared_episode_payload(local_path, payload, self._prepared_episode_key(local_path))
         self._apply_subtitle_display_payload(payload)
 
-    def load_subtitles(self, local_path: str) -> List[srt.Subtitle]:
-        return parse_subtitle_file(local_path, self._parse_ass_subtitles)
+    def load_subtitles(self, local_path: str, *, raw=None) -> List[srt.Subtitle]:
+        return parse_subtitle_file(local_path, self._parse_ass_subtitles, raw=raw)
 
     def _ensure_subtitle_file_available(self, local_path: str) -> str:
         if not local_path or os.path.isfile(local_path):
@@ -849,6 +851,11 @@ class SubtitleManager:
         text = re.sub(r"\\+h", " ", text)
         cleaned = self.CLEAN_PATTERN.sub('', text)
         cleaned = normalize_ruby_spacing(self._clean_html_tags(cleaned))
+        # Speaker labels can wrap before their closing bracket. Preserve the
+        # following dialogue line breaks, joining only the leading label.
+        prefix = re.match(r'^\s*([（(])([^（）()]{1,160})[）)]', cleaned)
+        if prefix and '\n' in prefix.group(2) and self._looks_like_speaker_name(prefix.group(2)):
+            cleaned = '(' + re.sub(r'\s+', ' ', prefix.group(2)).strip() + ')' + cleaned[prefix.end():]
 
         speaker_mode = str(self.config.get("SUBTITLE_SPEAKER_MODE") or "").strip().lower()
         if not speaker_mode:
@@ -894,6 +901,35 @@ class SubtitleManager:
         cleaned = "\n".join(out_lines)
         cleaned = cleaned.replace('«', '(').replace('»', ')')
         return cleaned.replace('&lrm;', '').replace('\u200e', '').strip()
+
+    def _join_split_speaker_labels(self, subtitles):
+        """Repair bounded, explicitly opened labels spanning adjacent cues."""
+        replacements = {}
+        for index, subtitle in enumerate(subtitles):
+            if index in replacements:
+                continue
+            text = re.sub(r'\\+[Nn]', '\n', subtitle.content or '').lstrip()
+            if not text.startswith(('（', '(')) or re.search(r'[）)]', text):
+                continue
+            name = text[1:]
+            for following in range(index+1, min(index+4, len(subtitles))):
+                cue = subtitles[following]
+                if (cue.start-subtitles[following-1].end).total_seconds() > 2 or len(name) > 100:
+                    break
+                content = re.sub(r'\\+[Nn]', '\n', cue.content or '')
+                if re.search(r'[（(]', content):
+                    break
+                closing = re.search(r'[）)]', content)
+                if not closing:
+                    name += ' ' + content
+                    continue
+                name += ' ' + content[:closing.start()]
+                if self._looks_like_speaker_name(name):
+                    for empty in range(index, following):
+                        replacements[empty] = ''
+                    replacements[following] = '(' + re.sub(r'\s+', ' ', name).strip() + ')' + content[closing.end():]
+                break
+        return replacements
 
     def _strip_parenthetical_notes(self, line: str, keep_ruby: bool) -> str:
         if not line:
@@ -993,7 +1029,7 @@ class SubtitleManager:
         if not normalized:
             return False
 
-        if len(normalized) > 30:
+        if len(normalized) > (64 if normalized.count('と') >= 2 or '・' in normalized else 30):
             return False
 
         lower = normalized.lower()

@@ -17,6 +17,7 @@ from typing import Dict, List, Optional
 
 import requests
 
+from model import jmdict_lookup
 from model.cue_snapshot import CueSelection, CueSnapshot
 from model.text_spacing import normalize_ruby_spacing
 from model.word_database import godan_base_from_potential_form
@@ -2532,8 +2533,7 @@ class AnkiClient:
 
     def _lookup_dictionary_entry(self, text: str, allow_translation_fallback: bool = False) -> str:
         """
-        Return a compact, readable Jisho-style dictionary entry for hover tooltips.
-        Reuses the same Jisho lookup and definition extraction path used by card creation.
+        Find a local JMdict definition for hover, falling back to Jisho on a miss.
         """
         query = (text or "").strip()
         if not query:
@@ -2543,13 +2543,15 @@ class AnkiClient:
         if cached is not None:
             return cached
 
-        for lookup_query in self._dictionary_lookup_queries(query):
-            entries = self._fetch_jisho_entries(lookup_query)
-            definitions = self._extract_jisho_translation(lookup_query, entries)
-            if definitions:
-                result = self._format_jisho_hover_entry(lookup_query, entries, definitions)
-                self._cache_dictionary_hover_result(cache_key, result)
-                return result
+        queries = self._dictionary_lookup_queries(query)
+        for find_entries in (jmdict_lookup.lookup_entries, self._fetch_jisho_entries):
+            for lookup_query in queries:
+                entries = find_entries(lookup_query)
+                definitions = self._extract_jisho_translation(lookup_query, entries)
+                if definitions:
+                    result = self._format_jisho_hover_entry(lookup_query, entries, definitions)
+                    self._cache_dictionary_hover_result(cache_key, result)
+                    return result
 
         if allow_translation_fallback:
             translated = self._translate_sentence(query)
@@ -2734,7 +2736,7 @@ class AnkiClient:
         source: str,
         spans: List[Dict[str, object]],
     ) -> List[Dict[str, object]]:
-        compounds = self._lexical_adjective_expression_spans(source, spans)
+        compounds = self._lexical_adjective_expression_spans(source, spans) + self._lexical_idiom_spans(source, spans)
         existing = {
             (int(span.get("start") or 0), int(span.get("end") or 0), str(span.get("lookup") or ""))
             for span in spans
@@ -2802,6 +2804,28 @@ class AnkiClient:
             ),
         )
         return compounds + base_spans
+
+    def _lexical_idiom_spans(self, source, spans):
+        # Explicit lexical evidence, matched against morphological lemmas.
+        # Tail particles belong to the inflected expression; the following
+        # independent predicate (e.g. 死守するぞ) remains separately selectable.
+        lexicon = {('命', 'を', '懸ける'): '命を懸ける', ('命', 'を', '掛ける'): '命を懸ける'}
+        result = []
+        for index in range(len(spans)-2):
+            parts = spans[index:index+3]
+            lookup = lexicon.get(tuple(part.get('lookup') for part in parts))
+            if not lookup or any(a['end'] != b['start'] for a, b in zip(parts, parts[1:])):
+                continue
+            end = parts[-1]['end']
+            for tail in spans[index+3:]:
+                if tail['start'] != end or tail.get('surface') not in {'て', 'も'} or tail.get('pos1') != '助詞':
+                    break
+                parts.append(tail)
+                end = tail['end']
+            result.append(dict(surface=source[parts[0]['start']:end], lookup=lookup,
+                reading=''.join(part.get('reading', '') for part in parts), start=parts[0]['start'], end=end,
+                compound=True, lexical_compound=True, components=tuple(dict(part) for part in parts)))
+        return result
 
     def _lexical_adjective_expression_spans(self, source, spans):
         result = []
@@ -2883,8 +2907,11 @@ class AnkiClient:
                 # A kana spelling can differ from the kanji lemma without
                 # being a potential form: ぬれる / 濡れる must not become ぬる.
                 lemma_reading = self._katakana_to_hiragana(str(getattr(feature, "lForm", "") or ""))
+                kana_base = self._katakana_to_hiragana(str(getattr(feature, "kanaBase", "") or ""))
                 agrees_with_lemma = potential_base == lemma or (
                     lemma_reading and self._katakana_to_hiragana(potential_base) == lemma_reading
+                ) or (
+                    lemma_reading and godan_base_from_potential_form(kana_base) == lemma_reading
                 )
                 if potential_base and agrees_with_lemma and self._contains_japanese(potential_base):
                     return potential_base

@@ -8,6 +8,12 @@ Minimal entry point for launching the SubtitlePlayer app.
 
 import ctypes
 import sys
+import os
+from pathlib import Path
+
+# Desktop shortcuts and VS Code must share the same config, database and assets.
+if __name__ == "__main__":
+    os.chdir(Path(__file__).resolve().parent.parent)
 
 if "--subtitleplayer-alignment-worker" in sys.argv:
     from model.alignment_worker import run
@@ -51,7 +57,6 @@ def _enable_windows_dpi_awareness() -> None:
 
 _enable_windows_dpi_awareness()
 
-from app import SubtitlePlayerApp
 
 if __name__ == "__main__":
     from pathlib import Path
@@ -59,6 +64,7 @@ if __name__ == "__main__":
     instance = SingleInstance(Path(__file__).resolve().parent.parent / "logs/subtitleplayer.instance")
     if instance.acquire():
         try:
+            from app import SubtitlePlayerApp
             app = SubtitlePlayerApp()
             app.run()
         finally:

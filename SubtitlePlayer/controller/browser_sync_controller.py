@@ -50,7 +50,7 @@ class BrowserSyncController:
         self._preference_context = None
         self._offset_region = None
         self._auto_offset = None
-        self.status = "Chrome disconnected"
+        self.status = "Waiting for a Chrome video" if getattr(controller.sub_manager, "startup_needs_source", False) else "Chrome disconnected"
         self._source_key = None
         self._source_hash = ""
         self._source_intervals = ()
@@ -1405,6 +1405,9 @@ class BrowserSyncController:
             self.controller.playing = False
             self._set_status("Legacy controls · Chrome disconnected")
         elif kind == "PlaybackSnapshot":
+            guard = getattr(getattr(self, 'episode_automation', None), 'return_guard', None)
+            if guard and event.get('navigationId') and event['navigationId'] != guard['operation']:
+                return
             snapshot = PlaybackSnapshot.read(event, now=event.get("_received_monotonic"))
             if snapshot.identity != self.identity:
                 return
@@ -1549,7 +1552,7 @@ class BrowserSyncController:
         elif kind == 'EpisodeNavigationAck':
             navigation = getattr(self, '_episode_navigation', None)
             if navigation and event.get('operationId') == navigation['operation'] and not event.get('ok'):
-                self._episode_navigation = None
+                self._cancel_episode_navigation(navigation['operation'])
                 self.report_error('Episode navigation failed: ' + str(event.get('error') or event.get('status') or 'Unknown error'))
         elif kind == "CommandAck":
             self._commands.pop(event.get("operationId"), None)
@@ -1946,7 +1949,6 @@ class BrowserSyncController:
         self._restore_serial += 1
         self.jimaku_navigation.token += 1
         self._close_source_search_overlay()
-        self.controller.sub_manager._startup_source_choice_handled = True
 
     def end_manual_source_selection(self):
         self._manual_source_open = False
@@ -2197,7 +2199,7 @@ class BrowserSyncController:
         except queue.Empty:
             pass
 
-    def navigate_episode(self, direction, *, autoplay=False):
+    def navigate_episode(self, direction, *, autoplay=False, source='manual'):
         """The website owns navigation while following; subtitles await confirmation."""
         if self._capture:
             self.report_error('Wait for recording to finish before changing episodes')
@@ -2219,22 +2221,43 @@ class BrowserSyncController:
         self._episode_navigation = dict(operation=operation, direction=direction, before=before,
             identity=self.identity, fingerprint=self.snapshot.fingerprint,
             resource=getattr(self.snapshot, 'resource_fingerprint', ''),
-            player=getattr(self.snapshot, 'player_fingerprint', ''), context=None, autoplay=bool(autoplay))
+            player=getattr(self.snapshot, 'player_fingerprint', ''), context=None, autoplay=bool(autoplay), source=source)
+        hold = direction == 'previous' and source == 'manual'
+        automation = getattr(self, 'episode_automation', None)
+        if hold and automation:
+            automation.begin_return(operation)
         try:
+            if not hold and automation and automation.return_guard:
+                previous = automation.return_guard
+                automation.return_guard = None
+                self.bridge.send(dict(type='NavigationGuardRelease', operationId=previous['operation'], identity=self.identity.wire()))
+            if hold and automation:
+                self.command('pause')
             self.bridge.send(dict(type='EpisodeNavigate', operationId=operation,
-                                  identity=self.identity.wire(), direction=direction))
+                                  identity=self.identity.wire(), direction=direction, source=source, holdPaused=hold))
         except Exception as exc:
-            self._episode_navigation = None
+            self._cancel_episode_navigation(operation)
             self.report_error('Episode navigation failed: ' + str(exc))
             return False
         self.controller.settings.root.after(15000, lambda: self._episode_navigation_timeout(operation))
         self._set_status('Changing website episode…')
         return True
 
+    def _cancel_episode_navigation(self, operation):
+        self._episode_navigation = None
+        automation = getattr(self, 'episode_automation', None)
+        guard = getattr(automation, 'return_guard', None)
+        if guard and guard['operation'] == operation:
+            automation.return_guard = None
+            try:
+                self.bridge.send(dict(type='NavigationGuardRelease', operationId=operation, identity=self.identity.wire()))
+            except Exception:
+                logger.debug('Could not release cancelled episode guard', exc_info=True)
+
     def _episode_navigation_timeout(self, operation):
         pending = getattr(self, '_episode_navigation', None)
         if pending and pending['operation'] == operation:
-            self._episode_navigation = None
+            self._cancel_episode_navigation(operation)
             self.report_error('Episode change was not confirmed within 15 seconds; subtitles unchanged')
 
     def _episode_navigation_confirmed(self, event):
@@ -2263,7 +2286,10 @@ class BrowserSyncController:
             return False
         self._episode_navigation = None
         self._set_status('Website episode changed; loading matching subtitles')
-        if pending.get('autoplay') and not self._capture:
+        automation = getattr(self, 'episode_automation', None)
+        if pending['direction'] == 'previous' and pending.get('source', 'manual') == 'manual' and automation:
+            automation.confirm_return(event)
+        elif pending.get('autoplay') and not self._capture:
             try:
                 self.command('play')
             except ConnectionError:

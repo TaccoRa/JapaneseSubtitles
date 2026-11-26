@@ -1,4 +1,5 @@
 const observed=new Map();
+const navigationGuards=new Map();
 // Runs only in the selected Netflix document's MAIN world. This private player
 // interface can change: reject safely instead of assigning video.currentTime.
 function seekNetflixPlayer(request){
@@ -323,11 +324,22 @@ async function openSocket(token){
       if(m.type==='EpisodeNavigate'){
         if(key(m.identity)!==key(selected))throw Error('Stale video identity');
         if(recording||finishing.size)throw Error('Wait for recording to finish before changing episodes');
-        let result=await chrome.tabs.sendMessage(selected.tabId,{type:'EpisodeNavigate',direction:m.direction},{frameId:0});
+        if(m.holdPaused)navigationGuards.set(selected.tabId,{operationId:m.operationId,frames:new Set()});
+        else navigationGuards.delete(selected.tabId);
+        if(selected.frameId!==0&&m.holdPaused)await toFrame('NavigationGuard',{operationId:m.operationId,holdPaused:true});
+        let result=await chrome.tabs.sendMessage(selected.tabId,{type:'EpisodeNavigate',direction:m.direction,
+          operationId:m.operationId,source:m.source,holdPaused:!!m.holdPaused},{frameId:0});
         if(!result?.ok&&result?.status==='failed'&&selected.frameId!==0){
           result=await toFrame('EpisodeNavigateEmbedded',{direction:m.direction});
         }
         send({type:'EpisodeNavigationAck',operationId:m.operationId,...result});
+        return;
+      }
+      if(m.type==='NavigationGuardRelease'){
+        if(key(m.identity)!==key(selected))throw Error('Stale video identity');
+        if(navigationGuards.get(selected.tabId)?.operationId===m.operationId)navigationGuards.delete(selected.tabId);
+        await chrome.tabs.sendMessage(selected.tabId,{type:m.type,operationId:m.operationId},{frameId:0});
+        if(selected.frameId!==0)await toFrame(m.type,{operationId:m.operationId});
         return;
       }
       if(m.type==='SkipIntro'){
@@ -469,6 +481,11 @@ chrome.runtime.onMessage.addListener((m,sender,reply)=>{
         }
       }
       if(key(identity)===key(selected)){
+        const guard=navigationGuards.get(identity.tabId);
+        if(guard&&!guard.frames.has(key(identity))){
+          guard.frames.add(key(identity));
+          try{await toFrame('NavigationGuard',{operationId:guard.operationId,holdPaused:true},identity);}catch{}
+        }
         followFullscreen(m.fullscreen,sender);
         if(bindingLost){bindingLost=false;publishBinding();}
         send(value);

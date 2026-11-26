@@ -8,16 +8,10 @@ import threading
 import time
 from tkinter import messagebox
 
-from view.settings_ui import SettingsUI
-from view.subtitle_overlay import SubtitleOverlayUI
-from view.popup import CopyPopup
 from view.overlays import LoadingOverlay, set_startup_overlay
 
 from model.config_manager import ConfigManager
-from model.subtitle_manager import SubtitleManager
-from model.renderer import SubtitleRenderer
 
-from controller.controller import SubtitleController
 from logging_setup import setup_logging
 from utils import TkMainThreadDispatcher, dispatch_to_tk
 
@@ -32,6 +26,7 @@ class SubtitlePlayerApp:
         self.config = None
         self.log_path = ""
 
+        self._startup_lock = threading.Lock()
         self._startup_done = threading.Event()
         self._startup_error = self._startup_result = self._startup_thread = self._startup_overlay = None
         self._startup_error_info = None
@@ -205,25 +200,28 @@ class SubtitlePlayerApp:
         self._startup_thread.start()
 
     def _startup_worker(self):
+        sub_manager = None
         try:
+            from model.subtitle_manager import SubtitleManager
+
             sub_manager = SubtitleManager(self.config)
             total_duration = sub_manager.get_total_duration()
-            if self._closing:
-                try:
-                    shutdown = getattr(sub_manager, "shutdown", None)
-                    if callable(shutdown):
-                        shutdown()
-                except Exception:
-                    pass
-                return
-            self._startup_result = (sub_manager, total_duration)
+            with self._startup_lock:
+                if self._closing:
+                    return
+                self._startup_result = (sub_manager, total_duration)
+                sub_manager = None
             logger.info("Startup data preparation completed")
         except Exception as exc:
             self._startup_error = exc
             self._startup_error_info = sys.exc_info()
             logger.error("Startup data preparation failed: %s", exc, exc_info=self._startup_error_info)
         finally:
-            self._startup_done.set()
+            try:
+                if sub_manager is not None:
+                    sub_manager.shutdown()
+            finally:
+                self._startup_done.set()
 
     def _check_startup_worker(self):
         if self._closing:
@@ -243,6 +241,7 @@ class SubtitlePlayerApp:
             return
 
         self.sub_manager, self.total_duration = self._startup_result
+        self._startup_result = None
         self.root.after(0, self._finish_startup_ui)
 
     def _finish_startup_ui(self):
@@ -259,10 +258,6 @@ class SubtitlePlayerApp:
             self.root.deiconify()
             self._close_startup_overlay()
             self.sub_overlay_ui.show()
-            if self.sub_manager.startup_needs_source:
-                self._startup_browser_deadline = time.monotonic()+15
-                self._startup_browser_identity = None
-                self.root.after(100, self._choose_startup_source)
             if self._previous_run_unclean:
                 self.root.after(
                     250,
@@ -276,33 +271,6 @@ class SubtitlePlayerApp:
             self._on_close()
         except Exception as exc:
             self._abort_startup(exc, exc_info=sys.exc_info())
-
-    def _choose_startup_source(self):
-        if (self._closing or not self.sub_manager.startup_needs_source or
-                getattr(self.sub_manager, "_startup_source_choice_handled", False) or
-                self.sub_manager.is_search_dialog_active()):
-            return
-        browser = self.controller.browser_sync
-        context = browser._media_context or {}
-        event = browser._last_episode_context or {}
-        now = time.monotonic()
-        has_video = bool(browser.identity and browser.following and getattr(browser, "_connected", False))
-        if has_video and browser.identity != getattr(self, "_startup_browser_identity", None):
-            self._startup_browser_identity = browser.identity
-            # Connection and title/episode detection complete independently.
-            self._startup_browser_deadline = max(getattr(self, "_startup_browser_deadline", 0), now+10)
-        if has_video and (getattr(browser, "_source_selection_request", None) is not None
-                          or context.get("episode") or event.get("episode")):
-            # The normal source pipeline resolves maps/downloads and opens its
-            # specific fallback on failure. Do not stack a generic chooser.
-            if browser._source_selection_request is None:
-                browser.resolve_browser_source()
-            self.root.after(250, self._choose_startup_source)
-            return
-        if now < getattr(self, "_startup_browser_deadline", 0):
-            self.root.after(150, self._choose_startup_source)
-            return
-        self.controller.episode_controller.on_open_srt()
 
     def _abort_startup(self, error: BaseException, exc_info=None) -> None:
         """Report a failed startup and tear down any partially built UI."""
@@ -332,9 +300,15 @@ class SubtitlePlayerApp:
     # Build components
     # =========================
     def _build_ui(self):
+        from view.settings_ui import SettingsUI
+        from view.subtitle_overlay import SubtitleOverlayUI
+        from view.popup import CopyPopup
+
         self.popup = CopyPopup(root=self.root, config=self.config)
 
-        overlay_geometry = self.sub_manager.calculate_geometry()
+        # The renderer grows the overlay to fit each visible cue. Avoid measuring
+        # off-screen cues on the Tk thread before the first subtitle is shown.
+        overlay_geometry = self.sub_manager.calculate_geometry_for_display_lines()
         cleaned_subs = [item[0] for item in self.sub_manager.display_data]
 
         self.sub_overlay_ui = SubtitleOverlayUI(
@@ -353,12 +327,16 @@ class SubtitlePlayerApp:
         )
 
     def _build_renderer(self):
+        from model.renderer import SubtitleRenderer
+
         self.renderer = SubtitleRenderer(
             config=self.config,
             canvas=self.sub_overlay_ui.subtitle_canvas,
         )
 
     def _build_controller(self):
+        from controller.controller import SubtitleController
+
         self.controller = SubtitleController(
             manager=self.sub_manager,
             renderer=self.renderer,
@@ -428,7 +406,11 @@ class SubtitlePlayerApp:
         if advanced is not None and advanced.winfo_exists():
             if not settings.adv_settings._apply_advanced_settings(persist=True):
                 return
-        self._closing = True
+        with self._startup_lock:
+            self._closing = True
+            if self._startup_result is not None:
+                self.sub_manager, self.total_duration = self._startup_result
+                self._startup_result = None
         logger.info("SubtitlePlayer shutdown requested")
         if self._startup_check_job is not None:
             try:

@@ -519,6 +519,9 @@ class CueSnapshotBuilder:
         bottom_segments,
         annotation_provider=None,
     ) -> CueSnapshot:
+        ensure_current = getattr(annotation_provider, 'ensure_current', None)
+        if callable(ensure_current):
+            ensure_current()
         try:
             annotation_version = int(getattr(annotation_provider, "version", 0) or 0)
             annotation_enabled = bool(annotation_provider is not None and annotation_provider.enabled())
@@ -570,6 +573,10 @@ class CueSnapshotBuilder:
                         annotated_legacy,
                         source_tokens=raw_tokens,
                     )
+                    names = [token for token in _analysis_tokens if token.get('honorific_name')]
+                    for token in raw_tokens:
+                        if any(name['start'] <= token['start'] and token['end'] <= name['end'] for name in names):
+                            token['honorific_name'] = True
                 except Exception:
                     annotated_legacy = [segment.as_legacy() for segment in source_segments]
                     intervals = []

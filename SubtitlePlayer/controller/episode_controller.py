@@ -36,6 +36,7 @@ class EpisodeController(_ControllerProxy):
             """
             browser = getattr(self.controller, "browser_sync", None)
             media = getattr(browser, "_media_context", None) if browser and browser.following else None
+            self.settings.set_playback_ready(not getattr(self.sub_manager, "startup_needs_source", False))
             if getattr(self.sub_manager, "startup_needs_source", False):
                 self.settings.set_episode_nav_state(can_dec=False, can_inc=False, is_movie=False)
                 self.settings.set_episode_values([])
@@ -73,6 +74,7 @@ class EpisodeController(_ControllerProxy):
         name = getter() if callable(getter) else self.sub_manager.get_anime_name()
         is_browser_movie = bool(media and media.get("kind") == "movie" and self.sub_manager.get_current_episode() is None)
         if is_browser_movie:
+            self.settings.set_playback_ready(True)
             title = str(name or media.get("title") or "SubtitlePlayer")
             self.settings.episode_var.set("Movie")
             self.settings.set_episode_nav_state(can_dec=False, can_inc=False, is_movie=True)
@@ -636,6 +638,9 @@ class EpisodeController(_ControllerProxy):
             if idx is None or idx < 0:
                 # nothing to draw
                 self.current_cue_snapshot = None
+                clear_snapshot = getattr(self.renderer, 'clear_cue_snapshot', None)
+                if callable(clear_snapshot):
+                    clear_snapshot()
                 self.renderer.canvas.delete("all")
                 return
 

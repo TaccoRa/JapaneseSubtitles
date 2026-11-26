@@ -118,6 +118,7 @@ class SubtitleController:
         self.total_duration = total_duration
 
 
+        self._restoring_startup = True
         self._init_runtime_state()
         self._create_services_and_controllers()
         self._bind_ui_events()
@@ -129,14 +130,15 @@ class SubtitleController:
         self.episode_controller.restore_startup_time_and_mode()
         self.episode_controller.remember_current_anime_episode()
 
-        self.playback.set_current_time(float(self.current_time or 0.0))
         self.update_episode_nav_controls()
+        self.playback.set_current_time(float(self.current_time or 0.0))
         try:
             self.sub_manager.schedule_episode_preload_around_current()
         except Exception:
             pass
         if self._startup_resume_play: self.playback.toggle_play()
         self.browser_sync = BrowserSyncController(self)
+        self._restoring_startup = False
 
     def _init_runtime_state(self) -> None:
         self.default_start_time = self.current_time = self.config.get("DEFAULT_START_TIME")
@@ -751,8 +753,11 @@ class SubtitleController:
                 cfg[key] = value
 
     def _ensure_annotation_services(self):
-        if self.word_database is None:
-            self.word_database = WordDatabase(self._annotation_database_path())
+        path = self._annotation_database_path()
+        if self.word_database is None or os.path.abspath(self.word_database.path) != os.path.abspath(path):
+            self.word_database = WordDatabase(path)
+            self.annotation_provider = None
+            logger.info('Annotation word database: %s (%d entries)', path, len(self.word_database.list_entries()))
         if self.annotation_provider is None:
             self.annotation_provider = AnnotationProvider(self.config, self.word_database)
         return self.word_database, self.annotation_provider

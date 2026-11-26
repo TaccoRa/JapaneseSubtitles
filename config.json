@@ -299,6 +299,7 @@
     "CAPTURE_SCREENSHOT_POSITION": "500 ms",
     "AUDIO_ALIGNMENT_MODEL_PATH": "",
     "CONTROL_KEY_BINDINGS": {},
+    "CONTROL_GLOBAL_BINDINGS": {"next_episode": "alt+m", "previous_episode": "alt+n"},
     "AUTO_NEXT_EPISODE": false,
     "AUTO_SKIP_INTRO": false,
     "INTRO_SKIP_TARGETS": {}

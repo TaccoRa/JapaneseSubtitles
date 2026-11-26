@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 import time
 import unicodedata
@@ -172,6 +173,10 @@ class AnnotationProvider:
         self.refresh()
 
     def refresh(self) -> None:
+        try:
+            self._database_stamp = os.stat(self.database.path).st_mtime_ns
+        except OSError:
+            self._database_stamp = None
         if not self.enabled():
             self._index = {}
             self._phrase_entries = []
@@ -202,6 +207,20 @@ class AnnotationProvider:
             len(index),
             self.last_build_ms,
         )
+
+    def ensure_current(self):
+        now = time.monotonic()
+        if now - getattr(self, '_database_check_at', 0) < .5:
+            return
+        self._database_check_at = now
+        try:
+            stamp = os.stat(self.database.path).st_mtime_ns
+        except OSError:
+            return
+        if stamp != getattr(self, '_database_stamp', None):
+            self.database.load()
+            self.refresh()
+            logger.info('Reloaded annotation database: %s (%d entries)', self.database.path, len(self.database.list_entries()))
 
     def _entry_keys(self, entry: WordEntry) -> Iterable[str]:
         seen = set()
@@ -922,7 +941,9 @@ class AnnotationProvider:
         if not tokens or not _config_bool(self.config, "ANNOTATION_RECOGNIZE_HONORIFIC_NAMES", True):
             return tokens
 
-        proper_names = [token for token in tokens if self._is_proper_name_token(token)]
+        proper_names = [token for token in tokens if self._is_proper_name_token(token)
+                        or (token.get('pos1') == '名詞' and token.get('pos2') == '普通名詞'
+                            and re.fullmatch(r'[ァ-ヶー]+', str(token.get('surface') or '')))]
         suffixes = [
             token
             for token in tokens
@@ -1268,7 +1289,9 @@ class AnnotationProvider:
         }
         if any(value in SURU_BASES or value in SURU_SURFACES for value in values):
             return True
-        return any(value.endswith("\u3059\u308b") for value in values)
+        # A contextual noun lemma such as 量産する is not the following
+        # independent する token. Treating it as one consumes the object noun.
+        return False
 
     @staticmethod
     def _is_suru_tail_token(token: dict[str, Any]) -> bool:
@@ -1377,6 +1400,8 @@ class AnnotationProvider:
         for token in tokens:
             surface = str(token.get("surface") or "").strip()
             start, end = int(token.get("start") or 0), int(token.get("end") or 0)
+            if token.get('honorific_name'):
+                continue
             if end <= start or len(surface) < 2 or not (cls._contains_cjk(surface) or token.get("compound")):
                 continue
             if token.get("ruby_segment"):
@@ -1410,6 +1435,15 @@ class AnnotationProvider:
             match = self.match_token(token)
             if match is None:
                 continue
+            if token.get('honorific_name') and match.source not in {'annotation'} and match.status != 'ignored':
+                # Keep the collected base word's colour and mark the honorific
+                # as a name separately, so neither piece hides the other.
+                suffix = next((part for part in tokens if part.get('surface') in HONORIFIC_NAME_SUFFIXES
+                               and int(part.get('end') or 0) == end), None)
+                if suffix:
+                    candidates.append((int(suffix['start']), end, AnnotationMatch(status='name', source='annotation',
+                        surface=str(suffix['surface']), normalized=normalize_word(suffix['surface']), match_reason='honorific_name'), 0))
+                    continue
             if end > start:
                 candidates.append((start, end, match, 1))
 

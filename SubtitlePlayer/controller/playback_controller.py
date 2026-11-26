@@ -128,7 +128,7 @@ class PlaybackController:
         state = (button, self._playback_is_unpaused())
         if state != getattr(self, "_last_play_button_state", None):
             text, color = ("Stop", "red") if state[1] else ("Play", "green")
-            button.config(text=text, bg=color, activebackground=color)
+            button.config(text=text, bg=color if getattr(self.controller.settings, "playback_ready", True) else "#c8ccca", activebackground=color)
             self._last_play_button_state = state
 
     def toggle_fast_forward(self, event_time: float | None = None) -> None:

@@ -181,3 +181,11 @@ def test_language_switch_and_high_position_homophones_are_in_the_voice_grammar()
     assert phrase_map["subtitles highlight too"] == "voice_highlight_index:2"
     assert phrase_map["subtitles add highlight fourteen"] == "voice_highlight_add_index:14"
     assert phrase_map["subtitles remove highlight fifteen"] == "voice_highlight_remove_index:15"
+
+
+def test_end_relative_two_accepts_recognizer_homophones():
+    from model.voice_commands import iter_indexed_word_suffixes
+    suffixes = dict(iter_indexed_word_suffixes("en"))
+    for word in ("last", "end"):
+        assert suffixes[f"{word} to"] == suffixes[f"{word} too"] == suffixes[f"{word} two"] == -2
+    assert "last to" not in dict(iter_indexed_word_suffixes("de"))

@@ -91,6 +91,17 @@ class SettingsUI:
         self.adv_settings = SettingsAdvancedUI(self)
         self._build_settings_frame()
         self._build_control_window()
+        self._transport_widgets = (self.back_button, self.play_pause_btn, self.forward_button,
+                                   self.slider, self.time_entry, self.fast_forward_btn,
+                                   self.setto_entry, self.offset_entry, self.alignment_retry_button,
+                                   self.episode_entry, self.episode_dec_btn, self.episode_inc_btn)
+        self._transport_colors = {w: w.cget("background") for w in self._transport_widgets
+                                  if "background" in w.keys()}
+        # Widget-specific mouse bindings still run on disabled Tk controls.
+        for sequence in ("<ButtonPress>", "<ButtonRelease>", "<B1-Motion>", "<MouseWheel>",
+                         "<KeyPress>", "<FocusIn>", "<FocusOut>"):
+            self.root.bind_class("UnavailablePlaybackControl", sequence, lambda event: "break")
+        self.set_playback_ready(False)
         # make_nonactivating_window(self.root)
         # self.root.after(0, lambda: make_nonactivating_window(self.root))
         if self._start_hidden:
@@ -1372,6 +1383,38 @@ class SettingsUI:
         self._on_ep_inc          = on_inc
         self._on_ep_dec          = on_dec
 
+    def set_playback_ready(self, ready: bool) -> None:
+        if getattr(self, "playback_ready", None) == ready:
+            return
+        self.playback_ready = ready
+        if ready:
+            self.play_pause_btn.configure(text=self.play_pause_btn.cget("text").lstrip("◐◓◑◒ "))
+        else:
+            self._animate_play_loading(0)
+        for widget in self._transport_widgets:
+            tags = tuple(tag for tag in widget.bindtags() if tag != "UnavailablePlaybackControl")
+            widget.bindtags(tags if ready else ("UnavailablePlaybackControl", *tags))
+            widget.configure(state=tk.NORMAL if ready else tk.DISABLED)
+            if widget in self._transport_colors:
+                color = self._transport_colors[widget]
+                if widget is self.play_pause_btn and ready:
+                    color = widget.cget("activebackground")
+                if not ready:
+                    color = "#dedede"
+                    if widget in (self.back_button, self.forward_button):
+                        color = "#d2d6da"
+                    elif widget is self.play_pause_btn:
+                        color = "#c8ccca"
+                widget.configure(background=color)
+            if "disabledbackground" in widget.keys():
+                widget.configure(disabledbackground="#dedede")
+
+    def _animate_play_loading(self, frame: int) -> None:
+        if self.playback_ready:
+            return
+        self.play_pause_btn.configure(text=f"{'◐◓◑◒'[frame % 4]} Play")
+        self.play_pause_btn.after(125, self._animate_play_loading, frame + 1)
+
     def set_episode_nav_state(self, can_dec: bool, can_inc: bool, is_movie: bool = False) -> None:
         self._episode_is_movie = bool(is_movie)
         if is_movie:
@@ -1381,7 +1424,7 @@ class SettingsUI:
             self.episode_type_label.configure(text="Movie" if is_movie else "Episode")
         self.episode_dec_btn.configure(state=(tk.NORMAL if can_dec else tk.DISABLED))
         self.episode_inc_btn.configure(state=(tk.NORMAL if can_inc else tk.DISABLED))
-        self.episode_entry.configure(state=(tk.DISABLED if is_movie else tk.NORMAL))
+        self.episode_entry.configure(state=(tk.DISABLED if is_movie or not self.playback_ready else tk.NORMAL))
 
     def set_episode_values(self, values) -> None:
         """

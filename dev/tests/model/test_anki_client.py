@@ -1054,6 +1054,7 @@ def test_word_spans_add_noun_compound_before_parts():
 
 def test_lookup_dictionary_entry_falls_back_to_translation_only_when_requested(monkeypatch):
     client = AnkiClient(ConfigManager("config.json"))
+    monkeypatch.setattr(anki_client_module.jmdict_lookup, "lookup_entries", lambda _query: [])
     monkeypatch.setattr(client, "_fetch_jisho_entries", lambda _query: [])
     monkeypatch.setattr(client, "_translate_sentence", lambda _query: "mental structure")
 
@@ -1069,6 +1070,7 @@ def test_lookup_dictionary_entry_falls_back_to_translation_only_when_requested(m
 
 def test_lookup_dictionary_entry_caches_hover_result(monkeypatch):
     client = AnkiClient(ConfigManager("config.json"))
+    monkeypatch.setattr(anki_client_module.jmdict_lookup, "lookup_entries", lambda _query: [])
     calls = {"count": 0}
     fake_entries = [
         {
@@ -1086,6 +1088,43 @@ def test_lookup_dictionary_entry_caches_hover_result(monkeypatch):
     assert client.lookup_dictionary_entry("\u8a66\u9a13") == "\u8a66\u9a13 [\u3057\u3051\u3093] \u2014 test, exam"
     assert client.lookup_dictionary_entry("\u8a66\u9a13") == "\u8a66\u9a13 [\u3057\u3051\u3093] \u2014 test, exam"
     assert calls["count"] == 1
+
+
+def test_new_hover_words_use_local_entries_before_network(monkeypatch):
+    local_entries = {
+        "試験": [{
+            "japanese": [{"word": "試験", "reading": "しけん"}],
+            "senses": [{"english_definitions": ["test", "exam"]}],
+        }],
+        "勉強する": [{
+            "japanese": [{"word": "勉強", "reading": "べんきょう"}],
+            "senses": [{"english_definitions": ["study"], "parts_of_speech": ["Suru verb"]}],
+        }],
+    }
+    queries = []
+
+    def find_local(query):
+        queries.append(query)
+        return local_entries.get(query, [])
+
+    def unexpected_network(*args, **kwargs):
+        pytest.fail("A first hover on a local headword should not require a network request")
+
+    with AnkiClient(ConfigManager("config.json")) as client:
+        monkeypatch.setattr(anki_client_module.jmdict_lookup, "lookup_entries", find_local)
+        monkeypatch.setattr(client, "_request_json", unexpected_network)
+        assert client.lookup_dictionary_entry("試 験") == "試験 [しけん] — test, exam"
+        assert client.lookup_dictionary_entry("勉強する") == "勉強 [べんきょう] — study"
+    assert queries == ["試 験", "試験", "勉強する"]
+
+
+def test_partial_local_entry_falls_back_to_an_exact_online_match(monkeypatch):
+    partial = [{"japanese": [{"word": "試験"}], "senses": [{"english_definitions": ["exam"]}]}]
+    exact = [{"japanese": [{"word": "入学試験"}], "senses": [{"english_definitions": ["entrance exam"]}]}]
+    with AnkiClient(ConfigManager("config.json")) as client:
+        monkeypatch.setattr(anki_client_module.jmdict_lookup, "lookup_entries", lambda query: partial)
+        monkeypatch.setattr(client, "_fetch_jisho_entries", lambda query: exact)
+        assert client.lookup_dictionary_entry("入学試験") == "入学試験 — entrance exam"
 
 
 def test_translate_hover_selection_prefers_deepl(monkeypatch):

@@ -77,10 +77,10 @@ class AniListClient:
         key = str(int(media_id))
         with self.lock:
             saved = deepcopy(self.metadata.get(key))
-        if saved and not refresh and time.time()-saved.get("fetched", 0) < 86400:
+        if saved and 'idMal' in saved.get('value', {}) and not refresh and time.time()-saved.get("fetched", 0) < 86400:
             return saved["value"]
         try:
-            value = self.request("""query($id:Int!){Media(id:$id,type:ANIME){id format episodes status
+            value = self.request("""query($id:Int!){Media(id:$id,type:ANIME){id idMal format episodes status
                 title{romaji english native} startDate{year month day}
                 relations{edges{relationType node{id type format title{romaji english native}}}}}}""", {"id": int(key)})["Media"]
         except AniListError:

@@ -211,7 +211,16 @@ class WordDatabase:
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as f:
                 json.dump(payload, f, ensure_ascii=False, indent=2)
-            os.replace(tmp_path, self.path)
+            for attempt in range(5):
+                try:
+                    os.replace(tmp_path, self.path)
+                    break
+                except PermissionError as exc:
+                    # Windows can briefly deny replacement while another
+                    # process has the destination open without delete sharing.
+                    if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 4:
+                        raise
+                    time.sleep(0.02 * 2**attempt)
         finally:
             if os.path.exists(tmp_path):
                 try:
@@ -240,6 +249,9 @@ class WordDatabase:
                 normalize_word(entry.status),
                 normalize_word(entry.source),
             )
+            if re.fullmatch(r"[a-zA-Z\s'-]+", query.strip()):
+                from model.japanese_search import romaji_reading
+                haystack += (romaji_reading(entry.reading or entry.base or entry.surface),)
             if any(needle in value for needle in needles for value in haystack):
                 results.append(entry)
         return results

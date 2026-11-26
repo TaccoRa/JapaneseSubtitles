@@ -1,4 +1,9 @@
+from types import SimpleNamespace
+
+import pytest
+
 from SubtitlePlayer.model.renderer import SubtitleRenderer
+from SubtitlePlayer.view.popup import CopyPopup
 
 
 class _Config:
@@ -48,6 +53,7 @@ class _Canvas:
         self.bindings = {}
         self.after_jobs = {}
         self.after_history = {}
+        self.after_delays = {}
         self._after_counter = 0
         self.pointer_x = 100
         self.pointer_y = 25
@@ -82,11 +88,14 @@ class _Canvas:
     def unbind(self, sequence):
         self.bindings.pop(sequence, None)
 
-    def after(self, _delay, callback):
+    bind_all = bind
+
+    def after(self, delay, callback):
         self._after_counter += 1
         job = f"after-{self._after_counter}"
         self.after_jobs[job] = callback
         self.after_history[job] = callback
+        self.after_delays[job] = delay
         return job
 
     def after_cancel(self, job):
@@ -312,7 +321,16 @@ def test_renderer_normal_hover_draws_annotation_ruby_even_when_annotation_hover_
     assert dictionary_calls == []
 
 
-def test_renderer_shift_hover_calls_dictionary_only_when_enabled_and_shift_current():
+@pytest.fixture
+def dictionary_workers(monkeypatch):
+    workers = []
+    monkeypatch.setattr("model.dictionary_feedback.threading.Thread",
+                        lambda target, **kwargs: SimpleNamespace(start=lambda: workers.append(target)))
+    monkeypatch.setattr("model.dictionary_feedback.dispatch_to_tk", lambda widget, done: done())
+    return workers
+
+
+def test_renderer_shift_hover_calls_dictionary_only_when_enabled_and_shift_current(dictionary_workers):
     renderer = _renderer(_Config({"SHIFT_HOVER_KANJI_DICTIONARY": True}))
     renderer.hover_ruby_enabled = True
     renderer.bind_shift_state(lambda: True)
@@ -324,11 +342,13 @@ def test_renderer_shift_hover_calls_dictionary_only_when_enabled_and_shift_curre
 
     renderer._on_hover_motion(_Event(state=0x0001))
 
+    assert shown_texts == ["Dictionary: 切る: Looking up…"]
+    dictionary_workers.pop()()
     assert dictionary_calls == ["\u5207\u308b"]
-    assert shown_texts == ["Dictionary: dictionary"]
+    assert shown_texts[-1] == "Dictionary: dictionary"
 
 
-def test_renderer_shift_dictionary_uses_hovered_word_not_full_sentence():
+def test_renderer_shift_dictionary_uses_hovered_word_not_full_sentence(dictionary_workers):
     renderer = _renderer(_Config({"SHIFT_HOVER_KANJI_DICTIONARY": True}))
     renderer.hover_ruby_enabled = True
     renderer.bind_shift_state(lambda: True)
@@ -357,6 +377,7 @@ def test_renderer_shift_dictionary_uses_hovered_word_not_full_sentence():
 
     renderer._on_hover_motion(_Event(x=(x1 + x2) / 2, y=(y1 + y2) / 2, state=0x0001))
 
+    dictionary_workers.pop()()
     assert dictionary_calls == ["\u65e9\u3044"]
 
 
@@ -370,6 +391,63 @@ def _hover_word(base, x1, x2, start):
         "char_start": start,
         "char_end": start + 1,
     }
+
+
+@pytest.mark.parametrize("surface", ["subtitle", "popup"])
+def test_dictionary_lookup_runs_during_dwell_and_cancels_on_leave(surface, monkeypatch):
+    config = _Config({
+        "HOVER_LAYER_DELAY_MS": 500,
+        "HOVER_DEFAULT_RUBY": True,
+        "HOVER_DEFAULT_DICTIONARY": True,
+        "HOVER_POPUP_DEFAULT_RUBY": True,
+        "HOVER_POPUP_DEFAULT_DICTIONARY": True,
+    })
+    word = _hover_word("猫", 0, 20, 0)
+    readings_shown = []
+    if surface == "subtitle":
+        owner = _renderer(config)
+        timer = owner.canvas
+        owner._hover_regions = [word]
+        owner._word_regions = [word]
+        owner._show_hover_ruby_region = lambda region, **kwargs: readings_shown.append(region)
+        owner._draw_word_highlight = lambda region: None
+        move = owner._on_hover_motion
+    else:
+        timer = _Canvas()
+        owner = CopyPopup(timer, config)
+        owner._entry_widget = object()
+        owner._segment_hits = [word]
+        owner._word_hits = [word]
+        owner._region_at_pointer = lambda entry, regions, x, y, **kwargs: regions[0] if regions and x < 20 else None
+        owner._selected_text_region = lambda: None
+        owner._show_hover_ruby = lambda region: readings_shown.append(region)
+        owner._set_hover_highlight = lambda region: None
+        move = owner._on_popup_motion
+
+    calls = []
+    monkeypatch.setattr("model.dictionary_feedback.warm_dictionary_lookup",
+                        lambda view, region: calls.append(("lookup", region)))
+    owner._show_hover_layers = lambda region, layers: calls.append(("show", region))
+    enter = _Event(x=10, y=20)
+    move(enter)
+    assert readings_shown == [word]
+    old_display = owner._hover_layer_job
+    old_warmup = owner._dictionary_warmup_job
+    move(_Event(x=45, y=20))
+    assert old_warmup not in timer.after_jobs and old_display not in timer.after_jobs
+
+    move(enter)
+    display = owner._hover_layer_job
+    warmup = owner._dictionary_warmup_job
+    assert timer.after_delays[warmup] == 80
+    assert timer.after_delays[display] == 500
+    timer.after_history[old_warmup]()
+    timer.after_history[old_display]()
+    assert calls == []
+    timer.run_after(warmup)
+    assert calls == [("lookup", word)]
+    timer.run_after(display)
+    assert calls == [("lookup", word), ("show", word)]
 
 
 def test_voice_highlight_redraw_cannot_show_a_stale_hover_for_another_word():
@@ -455,3 +533,14 @@ def test_overlay_drag_suspends_hover_until_fresh_mouse_motion():
 
     renderer._on_hover_motion(_Event(x=40, y=20))
     assert shown == ["\u4e00", "\u4e8c"]
+
+def test_transient_empty_word_regions_preserve_voice_selection():
+    renderer = _renderer()
+    region = dict(base="罪", sentence_lookup="憧れは罪", char_start=3, char_end=4,
+                  line_position="bottom", bbox=(0, 0, 20, 20))
+    renderer._word_regions = [region]
+    renderer._voice_selected_word_keys = [renderer._voice_word_region_key(region)]
+    renderer._word_regions = []
+    renderer._restore_voice_word_highlights()
+    renderer._word_regions = [region]
+    assert renderer.highlighted_subtitle_selection_for_anki()["words"] == ["罪"]

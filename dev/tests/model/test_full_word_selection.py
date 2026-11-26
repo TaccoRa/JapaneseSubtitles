@@ -4,6 +4,7 @@ from types import SimpleNamespace as NS
 
 import pytest
 
+from model import jmdict_lookup
 from model.anki_client import AnkiClient
 from model.annotation_provider import AnnotationProvider
 from model.config_manager import ConfigManager
@@ -33,6 +34,7 @@ def client(monkeypatch):
             lemma=surface, orthBase=surface, kana=readings.get(surface, surface)))
             for surface in re.findall('ああ|全国|模試|の|結果|ね', text)]
     value._tagger = tokenize
+    monkeypatch.setattr(jmdict_lookup, 'lookup_entries', lambda query: [])
     monkeypatch.setattr(value, '_request_json', lambda *a, **k: pytest.fail('Unexpected external request'))
     monkeypatch.setattr(value, '_fetch_jisho_entries', lambda query: [entry('全国', 'ぜんこく')])
     monkeypatch.setattr(value, '_translate_deepl', lambda *a, **k: pytest.fail('Partial gloss must not be translated'))

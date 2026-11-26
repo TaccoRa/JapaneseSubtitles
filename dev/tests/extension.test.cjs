@@ -85,6 +85,19 @@ test('episode navigation refuses stale binding and recording conflicts',async()=
   assert.match(env.sent.at(-1).error,/recording/);
 });
 
+test('manual previous navigation pauses the bound embedded player before clicking and tags the operation',async()=>{
+  const env=environment();await env.connect();env.frames.length=0;
+  env.chrome.tabs.sendMessage=async(tab,m,target)=>{env.frames.push({tab,m,target});return {ok:true,status:'accepted'};};
+  await env.receive({type:'EpisodeNavigate',operationId:'previous-seven',identity,direction:'previous',source:'manual',holdPaused:true});
+  assert.equal(env.frames[0].m.type,'NavigationGuard');
+  assert.equal(env.frames[0].target.frameId,identity.frameId);
+  const request=env.frames.find(frame=>frame.m.type==='EpisodeNavigate');
+  assert.equal(request.m.operationId,'previous-seven');
+  assert.equal(request.m.holdPaused,true);
+  await env.receive({type:'NavigationGuardRelease',operationId:'previous-seven',identity});
+  assert.ok(env.frames.some(frame=>frame.m.type==='NavigationGuardRelease'));
+});
+
 test('resource identity is hashed independently of page URLs and never forwards the raw resource key',async()=>{
   const env=environment();await env.connect();
   async function snapshot(sequence,mediaKey,resourceKey){
