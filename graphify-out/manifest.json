@@ -1,0 +1,1892 @@
+{
+  ".github/workflows/browser-sync-windows.yml": {
+    "mtime": 1792441183.120365,
+    "seen": 1795709573.919452,
+    "ast_hash": "cbf3b553d01dc07b57cf3ac90d10e963",
+    "semantic_hash": ""
+  },
+  ".github/workflows/python-package-conda.yml": {
+    "mtime": 1782408552.005715,
+    "seen": 1795709573.9194593,
+    "ast_hash": "8f5ca21431e7d8fcf23c4fb0507af3b3",
+    "semantic_hash": ""
+  },
+  ".vscode/settings.json": {
+    "mtime": 1793543929.6443634,
+    "seen": 1795709573.9194627,
+    "ast_hash": "8ba1fa282483496e044e7251d31f15d7",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/app.py": {
+    "mtime": 1795191188.7779922,
+    "seen": 1795709573.9194643,
+    "ast_hash": "8bb47a371e24626554ae4cf6ac58fb2c",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/__init__.py": {
+    "mtime": 1780849158.4983647,
+    "seen": 1795709573.9194665,
+    "ast_hash": "f5eb24b889b3f5d9810f72b664c69d06",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/anilist_controller.py": {
+    "mtime": 1793389277.8803306,
+    "seen": 1795709573.919468,
+    "ast_hash": "ed945d4da805f7a0d8aaf28514c46239",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/anki_controller.py": {
+    "mtime": 1793389732.6991904,
+    "seen": 1795709573.9194696,
+    "ast_hash": "50266a9fc97b23084fccf974abff19ac",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/browser_sync_controller.py": {
+    "mtime": 1795188825.350479,
+    "seen": 1795709573.9194708,
+    "ast_hash": "6be21c85e8082a9a9236d789c10f7970",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/controller.py": {
+    "mtime": 1795190438.8088808,
+    "seen": 1795709573.9194722,
+    "ast_hash": "3ac286bc16772f81b984c90c9628b546",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/episode_automation.py": {
+    "mtime": 1794346499.6889431,
+    "seen": 1795709573.9194734,
+    "ast_hash": "2cdedee1cd2ff0abb7e7f58b97e9515f",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/episode_controller.py": {
+    "mtime": 1795190404.6596045,
+    "seen": 1795709573.9194753,
+    "ast_hash": "4951a89a2d61a352d1cc0303dab7ed93",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/hotkey_controller.py": {
+    "mtime": 1795469762.2647169,
+    "seen": 1795709573.919477,
+    "ast_hash": "e6c97a80d330375952c194f71eab63da",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/jimaku_navigation.py": {
+    "mtime": 1793023130.2318656,
+    "seen": 1795709573.9194782,
+    "ast_hash": "db902b2868b8463b2bd41d2b17ca2c0b",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/mining_group.py": {
+    "mtime": 1792787893.2969816,
+    "seen": 1795709573.9194796,
+    "ast_hash": "f74d24268ef80fd5f9657f9ada261156",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/overlay_controller.py": {
+    "mtime": 1795469656.939453,
+    "seen": 1795709573.919481,
+    "ast_hash": "3fb9e0fa48589e62adb310d3cab620f2",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/playback_controller.py": {
+    "mtime": 1795190671.5960288,
+    "seen": 1795709573.9194825,
+    "ast_hash": "046d328e740d5516b0bda65d5ce6126a",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/controller/subtitle_navigation.py": {
+    "mtime": 1795188709.179188,
+    "seen": 1795709573.9194837,
+    "ast_hash": "47ad767e59dc50a3bb0ac7cdcf0c2686",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/furigana_splitter.py": {
+    "mtime": 1793393244.4509869,
+    "seen": 1795709573.9194849,
+    "ast_hash": "2819cb94449b967398fe3112d37842d4",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Ansatsu_Kyoushitsu.json": {
+    "mtime": 1776523662.9615576,
+    "seen": 1795709573.9194863,
+    "ast_hash": "bed18cec69cdaff2b96237fdee2047df",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_BAKI-DOU_Part_2.json": {
+    "mtime": 1783625976.026473,
+    "seen": 1795709573.9194875,
+    "ast_hash": "ba39cc9f716a18c3bfd0fec5714a2311",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_DEATH_NOTE.json": {
+    "mtime": 1783820751.7133415,
+    "seen": 1795709573.9194887,
+    "ast_hash": "2720b75aee8b707f7d39e4896f04d876",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Daini_no_Shokugyo.json": {
+    "mtime": 1776523662.9635563,
+    "seen": 1795709573.91949,
+    "ast_hash": "8d462ccb25fc613118570bac36026ddf",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Detective_Conan.json": {
+    "mtime": 1776523662.9655564,
+    "seen": 1795709573.9194918,
+    "ast_hash": "d08255e28bb93b8af8d7d01bca84ac4b",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Elfen_Lied.json": {
+    "mtime": 1776523662.9665556,
+    "seen": 1795709573.9194932,
+    "ast_hash": "cf0b5379bf64f2aa6b63b18bc1e55ebe",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Food_Wars.json": {
+    "mtime": 1776950574.2375572,
+    "seen": 1795709573.9194944,
+    "ast_hash": "09ef2f6c4dea2f18f005eba3948127ba",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Food_Wars_.json": {
+    "mtime": 1776523662.9675555,
+    "seen": 1795709573.9194956,
+    "ast_hash": "b6e2a075e79f8391b64eedad80f5a3a5",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Gintama.json": {
+    "mtime": 1776523662.968556,
+    "seen": 1795709573.919497,
+    "ast_hash": "778632f7d5cbfac769a7074ad72d0def",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_HUNTER_HUNTER.json": {
+    "mtime": 1776523662.9695554,
+    "seen": 1795709573.9194982,
+    "ast_hash": "63d8d5a8b3d5efa3f0c2108e904753f3",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Haikyuu.json": {
+    "mtime": 1776523662.9707632,
+    "seen": 1795709573.9194999,
+    "ast_hash": "409ec9b68d721a705441910a845c739a",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_High_School_DxD.json": {
+    "mtime": 1776523662.9718027,
+    "seen": 1795709573.919501,
+    "ast_hash": "1ce5e46754a0dcee9e4fa9c688ec0117",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Hitoribocchi_no_Isekai_Kouryaku.json": {
+    "mtime": 1776523662.9728017,
+    "seen": 1795709573.9195023,
+    "ast_hash": "08ca63bae00c1b162aba4f286e1fdf8b",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Howl_no_Ugoku_Shiro.json": {
+    "mtime": 1776523662.9738014,
+    "seen": 1795709573.9195037,
+    "ast_hash": "7dc30ddd1d6338a637699aecb448e688",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Kimetsu_no_Yaiba.json": {
+    "mtime": 1789410745.9650989,
+    "seen": 1795709573.919505,
+    "ast_hash": "9e677ca7b71348c47fae8c2047e21698",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Kiseijuu._Sei_no_Kakuritsu.json": {
+    "mtime": 1792789594.9477239,
+    "seen": 1795709573.919506,
+    "ast_hash": "e6177e1583e068ef7601bb790f89e831",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Marika-chan_no_Koukando.json": {
+    "mtime": 1783355753.7699575,
+    "seen": 1795709573.9195077,
+    "ast_hash": "f5ba5e10240dcb6dffb0e0abf6b22ee5",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Marika-chan_no_Koukando_wa_Bukkowareteiru.json": {
+    "mtime": 1783357527.424533,
+    "seen": 1795709573.919509,
+    "ast_hash": "1340a6388249ec3293aafc5347ec0dcf",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Mashle.json": {
+    "mtime": 1788508393.5004876,
+    "seen": 1795709573.9195104,
+    "ast_hash": "85794f1036b65b45825f9fdbeec593f8",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Mushoku_Tensei.json": {
+    "mtime": 1776523662.976802,
+    "seen": 1795709573.9195116,
+    "ast_hash": "6cd6ced64bf42f0ee4289684bae45d4a",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_NARUTO_\u30ca\u30eb\u30c8.json": {
+    "mtime": 1787327911.9098885,
+    "seen": 1795709573.9195144,
+    "ast_hash": "0ebba74e928042e0f3ee967ac7a010ab",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_One_Piece.json": {
+    "mtime": 1792790882.9130518,
+    "seen": 1795709573.9195156,
+    "ast_hash": "6aeb87c08e199a3554fe1476af5c33bb",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_SPY_FAMILY.json": {
+    "mtime": 1776523662.9798007,
+    "seen": 1795709573.9195173,
+    "ast_hash": "6399922048bd80b70489f1822844bccb",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Sei_no_kakuritsu.json": {
+    "mtime": 1779997831.7447968,
+    "seen": 1795709573.9195185,
+    "ast_hash": "bca39613acc5087ddf182122e9cb5e11",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Shingeki_no_Kyojin.json": {
+    "mtime": 1792317024.6232252,
+    "seen": 1795709573.91952,
+    "ast_hash": "8adb04d1dae08ce3d8b279c9c25be8b1",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Shokugeki_no_Souma.json": {
+    "mtime": 1788896063.6008513,
+    "seen": 1795709573.9195223,
+    "ast_hash": "52eeb33c25656311e0cd3fb86b80e42f",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Shuumatsu_no_Valkyrie.json": {
+    "mtime": 1776523662.982801,
+    "seen": 1795709573.9195235,
+    "ast_hash": "de7b440ef78a9b4614467344422200d9",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Sword_Art_Online.json": {
+    "mtime": 1776523662.9848013,
+    "seen": 1795709573.919525,
+    "ast_hash": "9dd236619ea69650266cd6b47cf16f1e",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Tokyo_Ghoul.json": {
+    "mtime": 1776523662.9865563,
+    "seen": 1795709573.919526,
+    "ast_hash": "b4d5fb965bf428edcc99d2dfe07c65a1",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_Tsuihou_Sareta_Cheat_Fuyo_Majutsushi_wa_Kimama_na_Second_Life_wo_Ouka_Suru.json": {
+    "mtime": 1792840738.1212804,
+    "seen": 1795709573.9195275,
+    "ast_hash": "f34bfe3bd4a935aa5076b7c54744568e",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_baki-dou.json": {
+    "mtime": 1783625879.4417214,
+    "seen": 1795709573.9195287,
+    "ast_hash": "ea495dda5b7b527d9eee9ecd3378030b",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_sakamoto.json": {
+    "mtime": 1786470198.9772708,
+    "seen": 1795709573.91953,
+    "ast_hash": "6b3b54df5ac470df37744f8a116d3c99",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/github_search/github_search_\u540d\u63a2\u5075\u30b3\u30ca\u30f3.json": {
+    "mtime": 1776523662.9865563,
+    "seen": 1795709573.9195318,
+    "ast_hash": "f45f763e9330769d7fafc5af6f0cca8a",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/logging_setup.py": {
+    "mtime": 1782410816.69769,
+    "seen": 1795709573.919533,
+    "ast_hash": "41be8bef2c6224f5277df87e4c5b1dfa",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/main.py": {
+    "mtime": 1795188646.873345,
+    "seen": 1795709573.9195344,
+    "ast_hash": "487aadb86bd33f43bf250c88c6570284",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/__init__.py": {
+    "mtime": 1776523662.9865563,
+    "seen": 1795709573.9195356,
+    "ast_hash": "af3e3ca8b33bf1469aa325614c8946a6",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/alignment_preferences.py": {
+    "mtime": 1793022301.449088,
+    "seen": 1795709573.9195368,
+    "ast_hash": "ac20b7e17204864aa218904d0de1d81c",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/alignment_worker.py": {
+    "mtime": 1792850325.6088896,
+    "seen": 1795709573.9195383,
+    "ast_hash": "a6e7b545b1fb1bbb7f7d6a464b446d9b",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/anilist.py": {
+    "mtime": 1794343257.1917393,
+    "seen": 1795709573.9195397,
+    "ast_hash": "c1aadcb2b80b2ec2c107d38b57a9e425",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/anilist_auth.py": {
+    "mtime": 1793545369.9017084,
+    "seen": 1795709573.919541,
+    "ast_hash": "3748a3dd934e031adb346f1bb205de66",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/anki_activity.py": {
+    "mtime": 1783864447.208229,
+    "seen": 1795709573.9195423,
+    "ast_hash": "4d0c0029c067720e91acb46e2323a350",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/anki_client.py": {
+    "mtime": 1795190835.8420894,
+    "seen": 1795709573.9195437,
+    "ast_hash": "6fa33cb7767539418800a0d85400153b",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/anki_ruby.py": {
+    "mtime": 1793555385.9308302,
+    "seen": 1795709573.9195452,
+    "ast_hash": "34b17796bd38de60119a01a4a5798ee6",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/anki_word_sync.py": {
+    "mtime": 1784231154.7326384,
+    "seen": 1795709573.9195464,
+    "ast_hash": "1458527551f827784ff8974ce37e75cb",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/annotation_provider.py": {
+    "mtime": 1794346469.8396728,
+    "seen": 1795709573.9195476,
+    "ast_hash": "60cf965dd9f073b78b848da11f4d72e8",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/annotation_styles.py": {
+    "mtime": 1783881452.6401467,
+    "seen": 1795709573.919549,
+    "ast_hash": "8c86bff156bf1714aacc7812f08788c4",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/asbplayer_legacy.py": {
+    "mtime": 1792611185.8094943,
+    "seen": 1795709573.91955,
+    "ast_hash": "ad3311b28e44beb4666ffe1e54e5595f",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/audio_alignment.py": {
+    "mtime": 1792442383.0683553,
+    "seen": 1795709573.9195511,
+    "ast_hash": "f5c489928810b7c4ff6d580cf9fa239f",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/browser_bridge.py": {
+    "mtime": 1792789911.2040198,
+    "seen": 1795709573.9195526,
+    "ast_hash": "e7efa5a0343c86703d86403fa6ee45ba",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/browser_protocol.py": {
+    "mtime": 1794254513.839105,
+    "seen": 1795709573.9195538,
+    "ast_hash": "f54ef390725001b13b69fad27c10d3c5",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/browser_saved_search.py": {
+    "mtime": 1792842446.877767,
+    "seen": 1795709573.9195552,
+    "ast_hash": "d3c5db1056ba7f2314e76e34e5716036",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/browser_sources.py": {
+    "mtime": 1792850188.4707005,
+    "seen": 1795709573.9195564,
+    "ast_hash": "329aae64f12c0434efefd6a15fe0c509",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/browser_titles.py": {
+    "mtime": 1792845030.199818,
+    "seen": 1795709573.9195576,
+    "ast_hash": "0381d094c088a942ca59a4a2a49ed7fe",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/capture_session.py": {
+    "mtime": 1794339462.9789376,
+    "seen": 1795709573.919559,
+    "ast_hash": "2e1a339ec3e5bc2a1e7e85e01f90ae1b",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/config_manager.py": {
+    "mtime": 1795191275.7329376,
+    "seen": 1795709573.9195602,
+    "ast_hash": "9694cbb1748e55a0e08fc9f0c2a91e3c",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/control_actions.py": {
+    "mtime": 1795191188.8329792,
+    "seen": 1795709573.9195614,
+    "ast_hash": "2b05f97999a53501250b7166aa416632",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/cue_snapshot.py": {
+    "mtime": 1794343711.2226808,
+    "seen": 1795709573.9195628,
+    "ast_hash": "0a0834b4c64cf2d0aedd47cde850af13",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/dictionary_feedback.py": {
+    "mtime": 1795469587.9608808,
+    "seen": 1795709573.919564,
+    "ast_hash": "a7e31f86fd0ca1ac4ae949c7c089bdc5",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/hover_layers.py": {
+    "mtime": 1795186390.9383056,
+    "seen": 1795709573.9195652,
+    "ast_hash": "48c7231d87e1f57210e83115b6a81581",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/interval_alignment.py": {
+    "mtime": 1792602271.1498353,
+    "seen": 1795709573.9195666,
+    "ast_hash": "af3cead66e6681fed4a35bbb3ca8d440",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/japanese_search.py": {
+    "mtime": 1794345010.8100214,
+    "seen": 1795709573.9195678,
+    "ast_hash": "b7cb623a1ae9e347cfafb11bc1edaa4a",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/jimaku.py": {
+    "mtime": 1793022614.4906025,
+    "seen": 1795709573.9195695,
+    "ast_hash": "24b9e547d2a23469a02d47515f61ff96",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/jimaku_library.py": {
+    "mtime": 1793029833.6580524,
+    "seen": 1795709573.9195707,
+    "ast_hash": "9775da951fc029457ca9ce0a77a6eaf7",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/jimaku_series.py": {
+    "mtime": 1793030220.7457817,
+    "seen": 1795709573.9195719,
+    "ast_hash": "e773462c6f500604435f782636c8f501",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/jmdict_lookup.py": {
+    "mtime": 1795186710.5499392,
+    "seen": 1795709573.9195733,
+    "ast_hash": "cf507a9d012bbff6152dd834962a066d",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/native_settings.py": {
+    "mtime": 1792691366.8724968,
+    "seen": 1795709573.9195745,
+    "ast_hash": "d897829980266f8710f0328fb5a5db2c",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/opening_times.py": {
+    "mtime": 1794345009.5890718,
+    "seen": 1795709573.9195757,
+    "ast_hash": "8f7da0e5cb53b088bd91cfd9b1fed6de",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/remote_search_cache.py": {
+    "mtime": 1788279902.963132,
+    "seen": 1795709573.9195771,
+    "ast_hash": "75db12de6fdaa0e5dd26b8125618dbe9",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/remote_search_plan.py": {
+    "mtime": 1788279930.2316625,
+    "seen": 1795709573.9195795,
+    "ast_hash": "6d16127188ebae265241f8e254cf448f",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/renderer.py": {
+    "mtime": 1795469587.9598806,
+    "seen": 1795709573.919581,
+    "ast_hash": "c99b01ae1d270d8e3b878a81d13afb85",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/ruby_boundary.py": {
+    "mtime": 1792608876.5216026,
+    "seen": 1795709573.9195821,
+    "ast_hash": "cdfc29b14680368e48fbfc8e77d09230",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/screenshot_position.py": {
+    "mtime": 1792614912.4992194,
+    "seen": 1795709573.9195836,
+    "ast_hash": "db7e8ea1fd09d0e8daf8f7b8359f3024",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/sentence_context.py": {
+    "mtime": 1793393953.8438518,
+    "seen": 1795709573.9195852,
+    "ast_hash": "58e3a1b2f1f9d1766ceaeed96c49f6d9",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/single_instance.py": {
+    "mtime": 1792323448.4270656,
+    "seen": 1795709573.9195867,
+    "ast_hash": "3512d6f9a806f0970c00ef89a64414e5",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/source_worker.py": {
+    "mtime": 1792851006.1546507,
+    "seen": 1795709573.9195879,
+    "ast_hash": "39e2053445dbc25ac119c7d7ae2a8368",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/subtitle_alignment.py": {
+    "mtime": 1793027876.352485,
+    "seen": 1795709573.919589,
+    "ast_hash": "70a05d96c00740d7200b88f0bfdf6dea",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/subtitle_geometry.py": {
+    "mtime": 1782635676.5598667,
+    "seen": 1795709573.9195905,
+    "ast_hash": "eb19bbee2fdaab76d313ed51682218c2",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/subtitle_manager.py": {
+    "mtime": 1795191188.8061204,
+    "seen": 1795709573.9195917,
+    "ast_hash": "591d058d436257a40ce8ab77fcdd2913",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/subtitle_parsing.py": {
+    "mtime": 1795191188.811607,
+    "seen": 1795709573.9195929,
+    "ast_hash": "baf866bd671d87841a61c9e8cd302159",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/text_spacing.py": {
+    "mtime": 1790834858.5417507,
+    "seen": 1795709573.919594,
+    "ast_hash": "aeeecef7d060417b72587adfe6b193cf",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/timing_map.py": {
+    "mtime": 1792850449.2692807,
+    "seen": 1795709573.9195952,
+    "ast_hash": "7df0f46ae822558bd53556e1e9a68796",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/voice_commands.py": {
+    "mtime": 1795193274.2461023,
+    "seen": 1795709573.9195964,
+    "ast_hash": "98828a1ae7941b3f6b91f127cbb04dbf",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/voice_service.py": {
+    "mtime": 1794251844.393565,
+    "seen": 1795709573.9195979,
+    "ast_hash": "dfe96cbdfa4dd6cb087094f83dbb498a",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/wanikani_client.py": {
+    "mtime": 1782673505.5117545,
+    "seen": 1795709573.919599,
+    "ast_hash": "aec902ddd1a72dbdecd2aa9a76a55a4e",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/model/word_database.py": {
+    "mtime": 1795555388.8072562,
+    "seen": 1795709573.9196005,
+    "ast_hash": "3917c4f767d3afd199044e889b888944",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/utils.py": {
+    "mtime": 1792645499.7737012,
+    "seen": 1795709573.919602,
+    "ast_hash": "ed3f45f1ee5bbd3931f7c1baa1117833",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/video_sync_server.py": {
+    "mtime": 1782409066.0821989,
+    "seen": 1795709573.919603,
+    "ast_hash": "26fb1a20f809aa5ef147b66f6a707e61",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/view/__init__.py": {
+    "mtime": 1776523663.0032182,
+    "seen": 1795709573.9196045,
+    "ast_hash": "ef0f5a7c77f3b4143e44d73eb70abca4",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/view/anilist_ui.py": {
+    "mtime": 1793389277.8813322,
+    "seen": 1795709573.9196055,
+    "ast_hash": "b6952bd5ef685bf910dc35fa6f2350b9",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/view/annotation_tab.py": {
+    "mtime": 1784707576.875611,
+    "seen": 1795709573.9196067,
+    "ast_hash": "8e0a82b0f839b0c99c0819408cfa7712",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/view/jimaku_search.py": {
+    "mtime": 1793030924.2832456,
+    "seen": 1795709573.9196084,
+    "ast_hash": "966ab269811fe8abfe4f4d80167ad1d1",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/view/jimaku_series.py": {
+    "mtime": 1793030924.2852454,
+    "seen": 1795709573.9196093,
+    "ast_hash": "7555e88045330d5f685a6cc6f57793e2",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/view/overlays.py": {
+    "mtime": 1793030409.9023688,
+    "seen": 1795709573.9196107,
+    "ast_hash": "0d8f1d90c64b7a6c3688372d2ddbe361",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/view/popup.py": {
+    "mtime": 1795469603.2316687,
+    "seen": 1795709573.919612,
+    "ast_hash": "59e0243d101e6e827f4da915361eb864",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/view/settings_advanced_ui.py": {
+    "mtime": 1795469555.1111488,
+    "seen": 1795709573.9196131,
+    "ast_hash": "5fec894706036f972c629f87852b6242",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/view/settings_ui.py": {
+    "mtime": 1795469555.1468997,
+    "seen": 1795709573.9196146,
+    "ast_hash": "3723a870f447ee6954f44a3c4bf5930b",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/view/subtitle_overlay.py": {
+    "mtime": 1792615450.9655347,
+    "seen": 1795709573.9196157,
+    "ast_hash": "18b8d9a8646020f68ecd5b674f00768d",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/view/voice_tab.py": {
+    "mtime": 1795469555.1131582,
+    "seen": 1795709573.919617,
+    "ast_hash": "eb08d0612d69b6980e478f97a9fc8479",
+    "semantic_hash": ""
+  },
+  "anki_modify/cleanup_japanese_n3.py": {
+    "mtime": 1781732957.2674837,
+    "seen": 1795709573.9196181,
+    "ast_hash": "5f157dca233317356862189fbfeb6dd4",
+    "semantic_hash": ""
+  },
+  "anki_modify/create_listening_deck.py": {
+    "mtime": 1792852259.3567247,
+    "seen": 1795709573.9196193,
+    "ast_hash": "fc1d7cb746c36734c45727331e811075",
+    "semantic_hash": ""
+  },
+  "anki_modify/current_anki_templates/_anki_study_layout_v20261001.js": {
+    "mtime": 1790948542.8616617,
+    "seen": 1795709573.9196205,
+    "ast_hash": "2195c7ff5253346aa08eb39295b23f19",
+    "semantic_hash": ""
+  },
+  "anki_modify/current_anki_templates/_stroke_auto_runtime_v20261001.js": {
+    "mtime": 1790948542.8445988,
+    "seen": 1795709573.919622,
+    "ast_hash": "f50fc79dcf7c3e578d4cb5363cc62ee7",
+    "semantic_hash": ""
+  },
+  "anki_modify/current_anki_templates/templates.json": {
+    "mtime": 1790948499.8492453,
+    "seen": 1795709573.9196231,
+    "ast_hash": "ede047838c74efc721f2671c4da66d95",
+    "semantic_hash": ""
+  },
+  "anki_modify/fix_ruby_format.py": {
+    "mtime": 1781729305.5732129,
+    "seen": 1795709573.9196246,
+    "ast_hash": "f727d0d86230bccc3f520d8760becdf8",
+    "semantic_hash": ""
+  },
+  "anki_modify/fix_sentence_ruby_spacing.py": {
+    "mtime": 1790948497.6138074,
+    "seen": 1795709573.919626,
+    "ast_hash": "3e11cf9ab29d7f38451d1540f04b8c0f",
+    "semantic_hash": ""
+  },
+  "anki_modify/listening_deck/import_20261024_163106_210330.json": {
+    "mtime": 1792852266.2182572,
+    "seen": 1795709573.919627,
+    "ast_hash": "c30c13d059b9f5889fc86417846611e3",
+    "semantic_hash": ""
+  },
+  "anki_modify/listening_deck/import_20261024_163124_820439.json": {
+    "mtime": 1792852296.2135925,
+    "seen": 1795709573.9196284,
+    "ast_hash": "a27b8e841bd3e3d420465d17c848022a",
+    "semantic_hash": ""
+  },
+  "anki_modify/listening_deck/import_20261024_163200_050245.json": {
+    "mtime": 1792852320.077643,
+    "seen": 1795709573.9196298,
+    "ast_hash": "256798d287bc53b6f54d77d401fed16e",
+    "semantic_hash": ""
+  },
+  "anki_modify/modify_anki.py": {
+    "mtime": 1776523662.355233,
+    "seen": 1795709573.919631,
+    "ast_hash": "5d71957439ac743b30f6fed4d656b514",
+    "semantic_hash": ""
+  },
+  "anki_modify/remove_kanji_images.py": {
+    "mtime": 1776523662.355233,
+    "seen": 1795709573.9196324,
+    "ast_hash": "23298947be580ae6637e3e8a60883da2",
+    "semantic_hash": ""
+  },
+  "anki_modify/ruby_fast.py": {
+    "mtime": 1781537313.109193,
+    "seen": 1795709573.9196336,
+    "ast_hash": "21df25c61a960e8360d7d7ada9374fc3",
+    "semantic_hash": ""
+  },
+  "anki_modify/sentence_ruby_spacing_20261002_154141_040757.json": {
+    "mtime": 1790948501.0435748,
+    "seen": 1795709573.919635,
+    "ast_hash": "1b7f15672818dd774675539d7ef07cbe",
+    "semantic_hash": ""
+  },
+  "anki_modify/sentence_ruby_spacing_20261002_163650_948309.json": {
+    "mtime": 1790951810.9515967,
+    "seen": 1795709573.9196365,
+    "ast_hash": "bc806695102a65ad12e025220818f61e",
+    "semantic_hash": ""
+  },
+  "anki_modify/stroke_auto_runtime_backup.js": {
+    "mtime": 1778524437.6402268,
+    "seen": 1795709573.9196377,
+    "ast_hash": "4234917d3fb6db1118251d0c5654cd88",
+    "semantic_hash": ""
+  },
+  "anki_modify/stroke_auto_runtime_backup2.js": {
+    "mtime": 1778524647.5617664,
+    "seen": 1795709573.919639,
+    "ast_hash": "1e537c92e0e09d7f3f449ee54088d1d3",
+    "semantic_hash": ""
+  },
+  "anki_modify/sync_missing_stroke_svgs.py": {
+    "mtime": 1776523662.355233,
+    "seen": 1795709573.9196403,
+    "ast_hash": "8783a2df1479a48f42478eb768bd96b0",
+    "semantic_hash": ""
+  },
+  "anki_modify/sync_missing_stroke_svgs_standalone.py": {
+    "mtime": 1779560754.1427321,
+    "seen": 1795709573.9196415,
+    "ast_hash": "54ca7a6f179d9907420c69d22c24b061",
+    "semantic_hash": ""
+  },
+  "browser-extension/background.js": {
+    "mtime": 1794344510.5399544,
+    "seen": 1795709573.919643,
+    "ast_hash": "aa8fa0a5cbb0b341f8f160ca7ce43252",
+    "semantic_hash": ""
+  },
+  "browser-extension/caption-observer.js": {
+    "mtime": 1794254513.0551536,
+    "seen": 1795709573.9196444,
+    "ast_hash": "2849c34460f0da10f98a736bc47ce79e",
+    "semantic_hash": ""
+  },
+  "browser-extension/content.js": {
+    "mtime": 1794343883.9022741,
+    "seen": 1795709573.9196455,
+    "ast_hash": "276a252b113aa2224da1986d71244119",
+    "semantic_hash": ""
+  },
+  "browser-extension/episode-context.js": {
+    "mtime": 1793221658.2388148,
+    "seen": 1795709573.9196467,
+    "ast_hash": "d486810ebac9a4d1275f77ea8ba2f4ef",
+    "semantic_hash": ""
+  },
+  "browser-extension/episode-navigation.js": {
+    "mtime": 1794253355.7015817,
+    "seen": 1795709573.919648,
+    "ast_hash": "2f116b1737aedb755d577e9cf8e45b3f",
+    "semantic_hash": ""
+  },
+  "browser-extension/manifest.json": {
+    "mtime": 1794345263.6586535,
+    "seen": 1795709573.9196494,
+    "ast_hash": "131f88d59f8cd10baa288239193521cc",
+    "semantic_hash": ""
+  },
+  "browser-extension/offscreen.js": {
+    "mtime": 1794339611.0404477,
+    "seen": 1795709573.9196506,
+    "ast_hash": "417501129d3749e18c321676825472af",
+    "semantic_hash": ""
+  },
+  "browser-extension/pcm-worklet.js": {
+    "mtime": 1792319630.0401697,
+    "seen": 1795709573.9196517,
+    "ast_hash": "e6c4c04a7401d2058ddcb60087c70886",
+    "semantic_hash": ""
+  },
+  "browser-extension/popup.js": {
+    "mtime": 1792341045.0179553,
+    "seen": 1795709573.9196532,
+    "ast_hash": "daa4436cd7f52d3d98006409680acd1e",
+    "semantic_hash": ""
+  },
+  "browser-extension/protocol.schema.json": {
+    "mtime": 1794343531.080503,
+    "seen": 1795709573.9196544,
+    "ast_hash": "7ffdca8839df96b7b4dd5c6b83e2072d",
+    "semantic_hash": ""
+  },
+  "config.json": {
+    "mtime": 1795190168.8761907,
+    "seen": 1795709573.9196556,
+    "ast_hash": "416f8134cf953abb042c3b29784dbe22",
+    "semantic_hash": ""
+  },
+  "dev/.ai_index.json": {
+    "mtime": 1776523662.3532643,
+    "seen": 1795709573.919657,
+    "ast_hash": "2798e7369ab3e4909dbfb4d3464e6150",
+    "semantic_hash": ""
+  },
+  "dev/audit_furigana_srt.py": {
+    "mtime": 1782636319.0266347,
+    "seen": 1795709573.9196582,
+    "ast_hash": "2f9a239a8778b147475a1f4fc2ab0056",
+    "semantic_hash": ""
+  },
+  "dev/audit_word_analysis.py": {
+    "mtime": 1793392978.7386081,
+    "seen": 1795709573.9196596,
+    "ast_hash": "4c12df8e5810c2c004216915cec5d4e6",
+    "semantic_hash": ""
+  },
+  "dev/benchmark_episode_switch.py": {
+    "mtime": 1781033786.6285763,
+    "seen": 1795709573.9196608,
+    "ast_hash": "87dff152203e498343b0eaa5950e6797",
+    "semantic_hash": ""
+  },
+  "dev/benchmark_episode_switch_fixed.py": {
+    "mtime": 1781033609.7209632,
+    "seen": 1795709573.919662,
+    "ast_hash": "e261b445db85163e89d2de9bea916c2d",
+    "semantic_hash": ""
+  },
+  "dev/benchmark_remote_switch.py": {
+    "mtime": 1782231698.7762592,
+    "seen": 1795709573.9196634,
+    "ast_hash": "201a642501c6e6d8242b1bfa782e74ad",
+    "semantic_hash": ""
+  },
+  "dev/benchmark_skip_sync.py": {
+    "mtime": 1782247053.2085855,
+    "seen": 1795709573.9196649,
+    "ast_hash": "0db107f9f6ddc6de037ebdcb73953e7a",
+    "semantic_hash": ""
+  },
+  "dev/benchmark_slider.py": {
+    "mtime": 1782420424.463735,
+    "seen": 1795709573.9196663,
+    "ast_hash": "bd212cdcb2b8f897b4a7e0042a6f9bee",
+    "semantic_hash": ""
+  },
+  "dev/benchmark_spacebar_sync.py": {
+    "mtime": 1782245862.1020448,
+    "seen": 1795709573.9196675,
+    "ast_hash": "1a512551a66be6376f97d6ec5b49c36e",
+    "semantic_hash": ""
+  },
+  "dev/build_hover_dictionary.py": {
+    "mtime": 1795186710.111416,
+    "seen": 1795709573.9196687,
+    "ast_hash": "4b0ef1407095a502864afc9fc6227c6d",
+    "semantic_hash": ""
+  },
+  "dev/experiments/github_search_probe.py": {
+    "mtime": 1776958424.31346,
+    "seen": 1795709573.9196703,
+    "ast_hash": "68acef7caae812db769b4d8c969f8a0f",
+    "semantic_hash": ""
+  },
+  "dev/experiments/hover_renderer/__init__.py": {
+    "mtime": 1776970906.2049198,
+    "seen": 1795709573.9196715,
+    "ast_hash": "d77e2ae0c7955445d7882c5af78511a4",
+    "semantic_hash": ""
+  },
+  "dev/experiments/hover_renderer/demo_app.py": {
+    "mtime": 1777148765.9040236,
+    "seen": 1795709573.9196732,
+    "ast_hash": "9d2407cc463667f6dca2da3d7ead2106",
+    "semantic_hash": ""
+  },
+  "dev/experiments/hover_renderer/font_utils.py": {
+    "mtime": 1776970927.0326133,
+    "seen": 1795709573.9196744,
+    "ast_hash": "dcdc1f83b806d63f7cbd76e82d2b00ca",
+    "semantic_hash": ""
+  },
+  "dev/experiments/hover_renderer/render_backends.py": {
+    "mtime": 1781537311.8230567,
+    "seen": 1795709573.9196754,
+    "ast_hash": "1d095804f4fb82756a05de1e48e57152",
+    "semantic_hash": ""
+  },
+  "dev/experiments/hover_renderer/tokenizer.py": {
+    "mtime": 1776970941.1237023,
+    "seen": 1795709573.919677,
+    "ast_hash": "569fef753f9eec6a002f51cf14d41587",
+    "semantic_hash": ""
+  },
+  "dev/experiments/probe_subtitle_alignment.py": {
+    "mtime": 1792316066.6992176,
+    "seen": 1795709573.9196782,
+    "ast_hash": "0c90c7e72042acb6cb0d939f462c5ed8",
+    "semantic_hash": ""
+  },
+  "dev/experiments/profile_autoruby.py": {
+    "mtime": 1776704183.249231,
+    "seen": 1795709573.9196794,
+    "ast_hash": "4ffe9c42c8b4a3ef8a641a856e572e53",
+    "semantic_hash": ""
+  },
+  "dev/experiments/selenium_test.py": {
+    "mtime": 1776523662.370924,
+    "seen": 1795709573.9196808,
+    "ast_hash": "b13e175dc1a38c4427464398dc80fd88",
+    "semantic_hash": ""
+  },
+  "dev/experiments/tmp_inspect_subtitle.py": {
+    "mtime": 1776523663.276232,
+    "seen": 1795709573.9196818,
+    "ast_hash": "3d6c020e116cdf25afd6836101a5ffd7",
+    "semantic_hash": ""
+  },
+  "dev/experiments/tmp_parsed_widths.json": {
+    "mtime": 1776523663.2782333,
+    "seen": 1795709573.919683,
+    "ast_hash": "16a4eacde37be8c166a4415839f75074",
+    "semantic_hash": ""
+  },
+  "dev/experiments/tmp_ruby_debug.json": {
+    "mtime": 1776523663.2792318,
+    "seen": 1795709573.9196844,
+    "ast_hash": "fbea0f101cfabda081a36b189cfd7869",
+    "semantic_hash": ""
+  },
+  "dev/experiments/tmp_ruby_debug_after_fix.json": {
+    "mtime": 1776523663.280231,
+    "seen": 1795709573.9196856,
+    "ast_hash": "f30f8d58910c961dd69b83cf3108b45e",
+    "semantic_hash": ""
+  },
+  "dev/experiments/tmp_wrap_result.json": {
+    "mtime": 1776523663.2812304,
+    "seen": 1795709573.9196868,
+    "ast_hash": "d022f4cc478ff6ae5071c4f8f6e6ee27",
+    "semantic_hash": ""
+  },
+  "dev/experiments/video_sync_extension/content.js": {
+    "mtime": 1776523663.2822309,
+    "seen": 1795709573.9196882,
+    "ast_hash": "ec9ed0e7570b1be2d11b625afba34ab2",
+    "semantic_hash": ""
+  },
+  "dev/experiments/video_sync_extension/manifest.json": {
+    "mtime": 1776523663.2832296,
+    "seen": 1795709573.919691,
+    "ast_hash": "c99a323e98155d04f61e08497e119abc",
+    "semantic_hash": ""
+  },
+  "dev/preview_anki_ruby.py": {
+    "mtime": 1782635749.2317429,
+    "seen": 1795709573.9196925,
+    "ast_hash": "4336805868e1e51f583e05d2dd8bca50",
+    "semantic_hash": ""
+  },
+  "dev/preview_controls.py": {
+    "mtime": 1794252831.2663064,
+    "seen": 1795709573.9196942,
+    "ast_hash": "6e07985aec3e6c5cc6b3ddec3e444ca5",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-18/alignment.json": {
+    "mtime": 1792316459.8008027,
+    "seen": 1795709573.9196954,
+    "ast_hash": "30caf7ccfb82858517517a6c26208fcf",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-18/validation-anchors.json": {
+    "mtime": 1792316131.931839,
+    "seen": 1795709573.9196966,
+    "ast_hash": "cb55e46f12b2e6f73c1ea0cbfae94c45",
+    "semantic_hash": ""
+  },
+  "dev/reviews/unified-controls/baseline-comparison.json": {
+    "mtime": 1794345436.00505,
+    "seen": 1795709573.919698,
+    "ast_hash": "90d54e7eb21df82d9d863d83af5fdb7d",
+    "semantic_hash": ""
+  },
+  "dev/reviews/unified-controls/runtime-automatic-verification.json": {
+    "mtime": 1794345312.9876316,
+    "seen": 1795709573.9196992,
+    "ast_hash": "d0b249f060fe01ec995f97bb4313ab12",
+    "semantic_hash": ""
+  },
+  "dev/reviews/unified-controls/runtime-verification.json": {
+    "mtime": 1794345072.6857915,
+    "seen": 1795709573.9197006,
+    "ast_hash": "81c33f60c6d6569b2aa17171d2826248",
+    "semantic_hash": ""
+  },
+  "dev/reviews/unified-controls/settings-timings.json": {
+    "mtime": 1794346519.5722196,
+    "seen": 1795709573.9197023,
+    "ast_hash": "bcd692ecc39b0b154d3c3b2d4193558a",
+    "semantic_hash": ""
+  },
+  "dev/reviews/word-analysis-2026-10-30-after.json": {
+    "mtime": 1793392812.5118468,
+    "seen": 1795709573.9197035,
+    "ast_hash": "0e3a3fc4e8a570f2eef0fe1853fd2848",
+    "semantic_hash": ""
+  },
+  "dev/reviews/word-analysis-2026-10-30-before.json": {
+    "mtime": 1793392033.4695413,
+    "seen": 1795709573.919705,
+    "ast_hash": "34139b804d510cf06ee2d6e0c60420e8",
+    "semantic_hash": ""
+  },
+  "dev/reviews/word-analysis-2026-10-30-full.json": {
+    "mtime": 1793393402.2124186,
+    "seen": 1795709573.9197063,
+    "ast_hash": "9699df18bb08ae61d750ac24671a4b2d",
+    "semantic_hash": ""
+  },
+  "dev/reviews/word-analysis-2026-10-30-hunter-recheck.json": {
+    "mtime": 1793393526.066264,
+    "seen": 1795709573.9197075,
+    "ast_hash": "07375e0a88ce871cc5f2facc05dfe856",
+    "semantic_hash": ""
+  },
+  "dev/reviews/word-analysis-corpus-inventory.json": {
+    "mtime": 1793392340.4287882,
+    "seen": 1795709573.9197092,
+    "ast_hash": "9f33d0122059e65eb5e2f2366d56ec30",
+    "semantic_hash": ""
+  },
+  "dev/setup_audio_alignment.py": {
+    "mtime": 1792319627.8647842,
+    "seen": 1795709573.9197104,
+    "ast_hash": "f04ffff19745b004beda482f1b294e75",
+    "semantic_hash": ""
+  },
+  "dev/tests/Testing_subtitle/Testing_subtitle_shadow.py": {
+    "mtime": 1752229102.0,
+    "seen": 1795709573.919712,
+    "ast_hash": "e7903780bc575cc04ed90d43cd87c87c",
+    "semantic_hash": ""
+  },
+  "dev/tests/caption-observer.test.cjs": {
+    "mtime": 1794254515.161634,
+    "seen": 1795709573.9197133,
+    "ast_hash": "c59e1e9ce739e690be41209644956eab",
+    "semantic_hash": ""
+  },
+  "dev/tests/conftest.py": {
+    "mtime": 1792319791.8602936,
+    "seen": 1795709573.919715,
+    "ast_hash": "7174228754c9caac577d8650a12cf1be",
+    "semantic_hash": ""
+  },
+  "dev/tests/content.test.cjs": {
+    "mtime": 1794344511.4868052,
+    "seen": 1795709573.9197161,
+    "ast_hash": "a4f0aba667811685cbfd3effd24c5d89",
+    "semantic_hash": ""
+  },
+  "dev/tests/episode-navigation.test.cjs": {
+    "mtime": 1794252868.2842848,
+    "seen": 1795709573.9197173,
+    "ast_hash": "21834912df79a5eed9f45855b2d4901e",
+    "semantic_hash": ""
+  },
+  "dev/tests/experimental/hover_glossary_canvas_prototype.py": {
+    "mtime": 1776523663.2712393,
+    "seen": 1795709573.919719,
+    "ast_hash": "2cd268929939cbf207c746bc8fac388a",
+    "semantic_hash": ""
+  },
+  "dev/tests/experimental/hover_glossary_demo.py": {
+    "mtime": 1776523663.2722301,
+    "seen": 1795709573.9197202,
+    "ast_hash": "ca94ea87b457b2a3e91e0b809e12f55e",
+    "semantic_hash": ""
+  },
+  "dev/tests/experimental/hover_glossary_text_prototype.py": {
+    "mtime": 1776523663.2732308,
+    "seen": 1795709573.9197218,
+    "ast_hash": "8cbfedd1a16a39543e6fa290d8196167",
+    "semantic_hash": ""
+  },
+  "dev/tests/experimental/subtitle_window_demo.py": {
+    "mtime": 1780941904.9625547,
+    "seen": 1795709573.919723,
+    "ast_hash": "4e0a39b10865fe55528dfb7d82620c7b",
+    "semantic_hash": ""
+  },
+  "dev/tests/experimental/testing_morphological_segmentation.py": {
+    "mtime": 1767619136.167388,
+    "seen": 1795709573.9197242,
+    "ast_hash": "ffd217c77a1bfdf76ec12fd9afe2be0c",
+    "semantic_hash": ""
+  },
+  "dev/tests/extension.test.cjs": {
+    "mtime": 1794344512.045009,
+    "seen": 1795709573.919726,
+    "ast_hash": "d096715c8b199bfdfe7d5206cdeaf015",
+    "semantic_hash": ""
+  },
+  "dev/tests/fixtures/kimetsu-s1e7-timing.json": {
+    "mtime": 1792602309.5718367,
+    "seen": 1795709573.919727,
+    "ast_hash": "d12f965b657c9798098acd4c52083699",
+    "semantic_hash": ""
+  },
+  "dev/tests/fixtures/kimetsu-s1e9-timing.json": {
+    "mtime": 1792442454.5763426,
+    "seen": 1795709573.9197283,
+    "ast_hash": "dbe208ccdb3981a8a221b9b99d2602f1",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_advanced_close_performance.py": {
+    "mtime": 1793655123.802268,
+    "seen": 1795709573.91973,
+    "ast_hash": "fde065092c3eac0f2120cf19e03cf27a",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_alignment_modes.py": {
+    "mtime": 1792609131.5823205,
+    "seen": 1795709573.9197311,
+    "ast_hash": "cf91f3628573ef00748208a1a9dd5821",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_anilist_auth.py": {
+    "mtime": 1793545376.957537,
+    "seen": 1795709573.9197328,
+    "ast_hash": "6522bea839883e5ffa41ee185ecc6f55",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_anki_client.py": {
+    "mtime": 1795186557.411515,
+    "seen": 1795709573.9197342,
+    "ast_hash": "e9fd9265eb591dd6c085c5c036d6a509",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_anki_controller.py": {
+    "mtime": 1792356850.0453103,
+    "seen": 1795709573.9197357,
+    "ast_hash": "cf9a78636f13e501d643f0d69bd28173",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_anki_ruby.py": {
+    "mtime": 1782653824.3343668,
+    "seen": 1795709573.9197369,
+    "ast_hash": "6e790a5020a4155ab2fd17799285f80c",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_anki_word_sync.py": {
+    "mtime": 1783261705.4030757,
+    "seen": 1795709573.919738,
+    "ast_hash": "395dcca7ce607a9bd96524a492627c3c",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_annotation_provider.py": {
+    "mtime": 1793391403.1448443,
+    "seen": 1795709573.9197395,
+    "ast_hash": "9f95d79a46ac5877cfe1884d7f61dcd1",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_app_startup.py": {
+    "mtime": 1795188676.7080152,
+    "seen": 1795709573.919741,
+    "ast_hash": "69d69bca9fdb161d2661a17647077102",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_asbplayer_capture.py": {
+    "mtime": 1792609131.5832882,
+    "seen": 1795709573.919742,
+    "ast_hash": "22ad695f4e640b88a261a0a0c43cc80e",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_browser_episode_follow.py": {
+    "mtime": 1792435099.1260028,
+    "seen": 1795709573.9197435,
+    "ast_hash": "e5df361155e362d40dcf6be3ca2b650c",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_browser_sources.py": {
+    "mtime": 1792435564.067851,
+    "seen": 1795709573.919745,
+    "ast_hash": "7efd6122b9020ddbfb02275752b8e359",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_browser_sync.py": {
+    "mtime": 1792340827.7948213,
+    "seen": 1795709573.9197464,
+    "ast_hash": "ccede15319d77252fdaeaeb1888500ca",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_capture_duplicate_media.py": {
+    "mtime": 1794247802.3342001,
+    "seen": 1795709573.9197476,
+    "ast_hash": "a59e84f120d3183505ca95ff915084ff",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_capture_segment_ranges.py": {
+    "mtime": 1795467611.696084,
+    "seen": 1795709573.919749,
+    "ast_hash": "0831e967b8cba254eeee6c943c15f31b",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_config_manager.py": {
+    "mtime": 1795191303.3021402,
+    "seen": 1795709573.9197505,
+    "ast_hash": "f2c7a13a7efa3faedabad63ea56fc4cc",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_controller_fake_tk.py": {
+    "mtime": 1795469789.1924083,
+    "seen": 1795709573.9197516,
+    "ast_hash": "a03fd4d5fb2a49b69597c9285fb85522",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_controller_flags.py": {
+    "mtime": 1792356850.0683184,
+    "seen": 1795709573.919753,
+    "ast_hash": "320db89f76f79b99a9e144b81acd2477",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_controls_followup.py": {
+    "mtime": 1794346499.6889431,
+    "seen": 1795709573.9197545,
+    "ast_hash": "934c3c9133cd9290bda18b1cd4760173",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_counter_ruby_hover.py": {
+    "mtime": 1793390048.3930194,
+    "seen": 1795709573.919756,
+    "ast_hash": "3d8b7e1ba26cff4ae0d54bd3f81499da",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_dictionary_feedback.py": {
+    "mtime": 1795186694.8147247,
+    "seen": 1795709573.9197574,
+    "ast_hash": "462370930d13ec8dda0492bb673d4784",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_episode_alignment_runtime.py": {
+    "mtime": 1792604040.00531,
+    "seen": 1795709573.9197588,
+    "ast_hash": "9bff00a6c37cf6314ec2cadcc6445cad",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_full_word_selection.py": {
+    "mtime": 1795186459.4531431,
+    "seen": 1795709573.9197602,
+    "ast_hash": "dc87210db91c91b390ba8267f5de1c58",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_furigana_splitter.py": {
+    "mtime": 1782653417.1696165,
+    "seen": 1795709573.9197614,
+    "ast_hash": "e5609915f5987e33d4fcb1ac4071b648",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_hover_popup_pause.py": {
+    "mtime": 1793389495.9149244,
+    "seen": 1795709573.9197626,
+    "ast_hash": "8bc6c989f0d02a5509b5a91b0eb6c17f",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_mining_settings.py": {
+    "mtime": 1792609319.5693443,
+    "seen": 1795709573.9197643,
+    "ast_hash": "a1770603969f3db27414edc2c0e60af9",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_native_capture.py": {
+    "mtime": 1794344561.1079943,
+    "seen": 1795709573.9197655,
+    "ast_hash": "64412e8117bba7c9b0a4e538f966dc2e",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_native_playback.py": {
+    "mtime": 1792604500.2828104,
+    "seen": 1795709573.919767,
+    "ast_hash": "2926aff15ab0f02a0ec57c820b8c891b",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_playback_controller.py": {
+    "mtime": 1795469799.46144,
+    "seen": 1795709573.9197683,
+    "ast_hash": "bd075c0f56bd5a8ff86a3e3e3eda001f",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_remote_search_cache.py": {
+    "mtime": 1788511008.8487306,
+    "seen": 1795709573.9197695,
+    "ast_hash": "470ba49628b46849921dd9d762bf179c",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_remote_search_plan.py": {
+    "mtime": 1788280241.1432173,
+    "seen": 1795709573.919771,
+    "ast_hash": "e43e714e8ccdf1924ef313db2e20fcfe",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_renderer_annotations.py": {
+    "mtime": 1795469588.0386577,
+    "seen": 1795709573.919772,
+    "ast_hash": "a52c1e291bf65fbae56797ce0d1d2c9a",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_ruby_spacing.py": {
+    "mtime": 1790834858.542748,
+    "seen": 1795709573.9197733,
+    "ast_hash": "2f6eb8f33afe3f044ed2f014b0919a4a",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_sentence_ruby_repair.py": {
+    "mtime": 1790948539.840457,
+    "seen": 1795709573.9197748,
+    "ast_hash": "e78b099ac5fbba14d45c82bb919b7082",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_settings_profiles.py": {
+    "mtime": 1792439477.1353614,
+    "seen": 1795709573.9197764,
+    "ast_hash": "ba073995d0bd42f4f8bfa8e8e800a040",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_startup_source_choice.py": {
+    "mtime": 1795188825.348461,
+    "seen": 1795709573.9197779,
+    "ast_hash": "c20cacf6ac64787626219029e7ad0e6e",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_subtitle_manager.py": {
+    "mtime": 1793567582.5110903,
+    "seen": 1795709573.9197795,
+    "ast_hash": "e383524ae9848294a3026528703ece21",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_unified_controls.py": {
+    "mtime": 1795469588.036655,
+    "seen": 1795709573.919781,
+    "ast_hash": "adfa1bb9c1c31e6fc8371aec5ca0cb04",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_utils_drag.py": {
+    "mtime": 1788280212.2882235,
+    "seen": 1795709573.9197822,
+    "ast_hash": "1f8efc471b7fa343d213c5f8395e4cb4",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_voice_commands.py": {
+    "mtime": 1795193274.2471037,
+    "seen": 1795709573.9197834,
+    "ast_hash": "245ab14f3ae9e70ec9c95f160d56afe1",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_voice_service.py": {
+    "mtime": 1792356909.3965654,
+    "seen": 1795709573.9197848,
+    "ast_hash": "7949ccff27738f0559a8ae4e9e756c70",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_wanikani_client.py": {
+    "mtime": 1782673581.1067436,
+    "seen": 1795709573.919786,
+    "ast_hash": "ed35d3eadce9ca35aceaa983a4cb491f",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_word_analysis_corpus.py": {
+    "mtime": 1795186460.6888242,
+    "seen": 1795709573.9197874,
+    "ast_hash": "ecb0a41c75c2fea666f4a66770f5f353",
+    "semantic_hash": ""
+  },
+  "dev/tests/model/test_word_database.py": {
+    "mtime": 1795555406.5007527,
+    "seen": 1795709573.9197888,
+    "ast_hash": "28237512c65b3a5387f9274e4365acd2",
+    "semantic_hash": ""
+  },
+  "dev/tests/offscreen.test.cjs": {
+    "mtime": 1794339611.0384493,
+    "seen": 1795709573.91979,
+    "ast_hash": "e300fe141031becc261f3b8e0992ce9b",
+    "semantic_hash": ""
+  },
+  "dev/tests/test_subtitle_alignment_probe.py": {
+    "mtime": 1792316100.7638562,
+    "seen": 1795709573.9197917,
+    "ast_hash": "a3dffdc2b519280a86d6387ef689937d",
+    "semantic_hash": ""
+  },
+  "dev/validate_native_anki.py": {
+    "mtime": 1792337207.170435,
+    "seen": 1795709573.919793,
+    "ast_hash": "b40f74f76541f834701e95a511bd918f",
+    "semantic_hash": ""
+  },
+  "dev/validate_sync_local.py": {
+    "mtime": 1792322104.8721313,
+    "seen": 1795709573.919794,
+    "ast_hash": "5f1f20be9ac67cee133e6d0e5515a350",
+    "semantic_hash": ""
+  },
+  "dev/verify_controls_runtime.py": {
+    "mtime": 1794345309.8303075,
+    "seen": 1795709573.9197955,
+    "ast_hash": "698ee6d2f890e046e1fdd1157fafc644",
+    "semantic_hash": ""
+  },
+  "native/subtitle-align/Cargo.toml": {
+    "mtime": 1792319544.8222723,
+    "seen": 1795709573.919797,
+    "ast_hash": "848b274fa9d33dd8867a9ecfb307992b",
+    "semantic_hash": ""
+  },
+  "native/subtitle-align/src/main.rs": {
+    "mtime": 1792319549.1078775,
+    "seen": 1795709573.9197986,
+    "ast_hash": "2fc9d12fd24b717a802d6e9361a2c5b1",
+    "semantic_hash": ""
+  },
+  "AI_CODEBASE_NOTES.md": {
+    "mtime": 1784219111.9953153,
+    "seen": 1795709573.9197998,
+    "ast_hash": "93d2e7a84c0f7337bec68020ce8012cf",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1794253766.6512246,
+    "seen": 1795709573.9198012,
+    "ast_hash": "43c91690c17f4c86d970058f14abcf82",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/data/EDRDG-licence.html": {
+    "mtime": 1795186718.6587777,
+    "seen": 1795709573.919803,
+    "ast_hash": "24e9743a5a75d9222e00dd511c3a574e",
+    "semantic_hash": ""
+  },
+  "SubtitlePlayer/data/JMdict-LICENSE.txt": {
+    "mtime": 1795186701.4141634,
+    "seen": 1795709573.919804,
+    "ast_hash": "fba3b94d88bfb9b81369b869a1e9a20f",
+    "semantic_hash": ""
+  },
+  "anki_modify/current_anki_templates/1_FRONT_To_BACK_answer.html": {
+    "mtime": 1790948499.8837645,
+    "seen": 1795709573.9198055,
+    "ast_hash": "77bac001b6c73b356a27f618b545fbbb",
+    "semantic_hash": ""
+  },
+  "anki_modify/current_anki_templates/1_FRONT_To_BACK_question.html": {
+    "mtime": 1790948499.8817627,
+    "seen": 1795709573.9198067,
+    "ast_hash": "66e319c6a4d0b7cef0ea906725144f1d",
+    "semantic_hash": ""
+  },
+  "anki_modify/current_anki_templates/2_BACK_To_FRONT_answer.html": {
+    "mtime": 1790948499.8877642,
+    "seen": 1795709573.9198081,
+    "ast_hash": "757c617b5d48b5e744352b28a02f24e0",
+    "semantic_hash": ""
+  },
+  "anki_modify/current_anki_templates/2_BACK_To_FRONT_question.html": {
+    "mtime": 1790948499.8857636,
+    "seen": 1795709573.9198096,
+    "ast_hash": "6c98c1436435942c573db3091ae78ff5",
+    "semantic_hash": ""
+  },
+  "anki_modify/current_anki_templates/README.md": {
+    "mtime": 1790948540.8767524,
+    "seen": 1795709573.919811,
+    "ast_hash": "7abe19c360c0ff8e43d76e23eb1f9182",
+    "semantic_hash": ""
+  },
+  "anki_modify/listening_deck/back.html": {
+    "mtime": 1792852320.0491652,
+    "seen": 1795709573.9198127,
+    "ast_hash": "e33902f58d56ae2ba03f09b4c18b8d25",
+    "semantic_hash": ""
+  },
+  "anki_modify/listening_deck/front.html": {
+    "mtime": 1792852320.0476594,
+    "seen": 1795709573.9198139,
+    "ast_hash": "4ef148e49c09c9724c385fbfafd3e89b",
+    "semantic_hash": ""
+  },
+  "anki_modify/ruby_failures_old.txt": {
+    "mtime": 1777546188.0151653,
+    "seen": 1795709573.919815,
+    "ast_hash": "10bda0e091b6a92bb038da9cb44823f0",
+    "semantic_hash": ""
+  },
+  "browser-extension/offscreen.html": {
+    "mtime": 1792323379.852793,
+    "seen": 1795709573.9198165,
+    "ast_hash": "a49df6f101f3696eab8e3ee40908be09",
+    "semantic_hash": ""
+  },
+  "browser-extension/popup.html": {
+    "mtime": 1792340511.292259,
+    "seen": 1795709573.9198177,
+    "ast_hash": "4fe7b165bd5082cddd158682c46bb70b",
+    "semantic_hash": ""
+  },
+  "dev/analysis/AUTORUBY_ANALYSIS.md": {
+    "mtime": 1776704183.2502313,
+    "seen": 1795709573.919819,
+    "ast_hash": "05d39efb76dd706ac248e6d4943de0cd",
+    "semantic_hash": ""
+  },
+  "dev/analysis/RENDERING_TEST_ANALYSIS.md": {
+    "mtime": 1777486622.31556,
+    "seen": 1795709573.9198205,
+    "ast_hash": "275f626e4df1ee90868cd81c64e92213",
+    "semantic_hash": ""
+  },
+  "dev/analysis/SLIDER_AND_CACHE_ANALYSIS.md": {
+    "mtime": 1776704183.8272898,
+    "seen": 1795709573.9198217,
+    "ast_hash": "9daa489f7ada3dd25bf8d1c814111edd",
+    "semantic_hash": ""
+  },
+  "dev/analysis/ideas.txt": {
+    "mtime": 1776971602.4411602,
+    "seen": 1795709573.9198232,
+    "ast_hash": "83c4399a6d5194581d710880ea759bf6",
+    "semantic_hash": ""
+  },
+  "dev/analysis/repo_notes.txt": {
+    "mtime": 1776523662.3662827,
+    "seen": 1795709573.9198246,
+    "ast_hash": "922f67b4141a786b2c3522bf976d91ad",
+    "semantic_hash": ""
+  },
+  "dev/docs/BROWSER_SYNC.md": {
+    "mtime": 1792440173.4792368,
+    "seen": 1795709573.9198263,
+    "ast_hash": "4525523fec4ee795af1753a4082aecdb",
+    "semantic_hash": ""
+  },
+  "dev/docs/UNIFIED_CONTROLS.md": {
+    "mtime": 1794254785.859173,
+    "seen": 1795709573.9198275,
+    "ast_hash": "f40468327f393661daa0f9b4873b0b07",
+    "semantic_hash": ""
+  },
+  "dev/experiments/hover_renderer/README.md": {
+    "mtime": 1777148765.8792582,
+    "seen": 1795709573.9198287,
+    "ast_hash": "de380f00e01f997bf3292fdf89fcd419",
+    "semantic_hash": ""
+  },
+  "dev/reported_regression_cases.md": {
+    "mtime": 1794339549.252698,
+    "seen": 1795709573.91983,
+    "ast_hash": "26fcb5b9cb235d7df55490fdfea29bc3",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-18/REVIEW.md": {
+    "mtime": 1792316455.7081897,
+    "seen": 1795709573.9198313,
+    "ast_hash": "ba8ed5d2c6420638cecb9a4c70df2586",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-18/pytest-isolated.txt": {
+    "mtime": 1792315488.0091028,
+    "seen": 1795709573.919833,
+    "ast_hash": "418692385eab2b35d140dbf689edbf13",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-21-background-sync.md": {
+    "mtime": 1792604692.287483,
+    "seen": 1795709573.9198341,
+    "ast_hash": "61d29ca871730dc04e12d0a2cc88d1e6",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-21-compact-settings.md": {
+    "mtime": 1792645550.7021527,
+    "seen": 1795709573.9198353,
+    "ast_hash": "9a4603b10c1cbb4ee1cf59603af8e28f",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-22-hover-input.md": {
+    "mtime": 1792645550.700151,
+    "seen": 1795709573.9198368,
+    "ast_hash": "7ded52596110c6e50acf1d87ef396758",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-22-mining-groups.md": {
+    "mtime": 1792691589.2930129,
+    "seen": 1795709573.9198382,
+    "ast_hash": "9e2893043af76b599ef52883f753173f",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-23-browser-saved-search.md": {
+    "mtime": 1792789461.3828118,
+    "seen": 1795709573.9198394,
+    "ast_hash": "7c05076e9128fde4674c601d646167e5",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-23-hover-tooltip.md": {
+    "mtime": 1792787163.7212145,
+    "seen": 1795709573.9198408,
+    "ast_hash": "e1e8d9fdd24de9a17ee2e2ffc416e258",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-23-jimaku.md": {
+    "mtime": 1792791341.947842,
+    "seen": 1795709573.919842,
+    "ast_hash": "42e5da12c46a63e6d295929243169ba4",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-23-map-recovery.md": {
+    "mtime": 1792789981.849537,
+    "seen": 1795709573.9198434,
+    "ast_hash": "6fd0931ca985d29fb260043d9117a734",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-23-sentence-skip-settings.md": {
+    "mtime": 1792788116.0754178,
+    "seen": 1795709573.9198446,
+    "ast_hash": "6a00b59d8c7468c84044edaffd4d90f7",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-24-episode-numbering-hotkeys.md": {
+    "mtime": 1792846954.2817552,
+    "seen": 1795709573.9198458,
+    "ast_hash": "dc0212a6ab2fc667273429308eee1d4b",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-24-jimaku-primary.md": {
+    "mtime": 1792843340.578856,
+    "seen": 1795709573.9198475,
+    "ast_hash": "84f74e0d478eb0beff26a9fc0f729d63",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-24-miruro-cache-cleanup.md": {
+    "mtime": 1792845376.1236305,
+    "seen": 1795709573.9198487,
+    "ast_hash": "c0bf6313ba494e82e6743f50842ffcf1",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-24-settings-navigation.md": {
+    "mtime": 1792840370.9256349,
+    "seen": 1795709573.9198499,
+    "ast_hash": "d6600d7a92fd034f8a614749297766b6",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-24-startup-source.md": {
+    "mtime": 1792838564.376636,
+    "seen": 1795709573.9198513,
+    "ast_hash": "3ca9cc265ffaab5e2d8a278abb7a6e78",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-24-sync-responsiveness-cleanup.md": {
+    "mtime": 1792851045.2061617,
+    "seen": 1795709573.9198527,
+    "ast_hash": "298354c2eef62e54375ed6c987760ef8",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-25-manual-timing.md": {
+    "mtime": 1792950100.3552873,
+    "seen": 1795709573.9198542,
+    "ast_hash": "dc2b792a10a395cb239227e377d49a93",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-26-jimaku-series-anilist.md": {
+    "mtime": 1793023827.7697933,
+    "seen": 1795709573.9198554,
+    "ast_hash": "c90232d4302b6bc0e3f532842ad05ee4",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-28-netflix-sync.md": {
+    "mtime": 1793222206.4544888,
+    "seen": 1795709573.9198565,
+    "ast_hash": "96b1e1ca93f21fcd2b7664c8f4b310f8",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-30-auth-hover-recording-ruby.md": {
+    "mtime": 1793390253.1587973,
+    "seen": 1795709573.9198582,
+    "ast_hash": "5db61cb46a93a5c79ebacf851b86f355",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-30-noun-adjective-ruby.md": {
+    "mtime": 1793393883.9950778,
+    "seen": 1795709573.9198594,
+    "ast_hash": "f43081d2995dad6b63cca1c6400703e6",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-30-seikakuwarui-lookup.md": {
+    "mtime": 1793394551.2404351,
+    "seen": 1795709573.919861,
+    "ast_hash": "6c5e1c2fafa69b3beeb81969f06bf425",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-30-sentence-pause-limit.md": {
+    "mtime": 1793394067.7356517,
+    "seen": 1795709573.9198623,
+    "ast_hash": "c8ca9330c6818d8c813926dfe9fc50be",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-30-startup-discovery.md": {
+    "mtime": 1793390671.4556222,
+    "seen": 1795709573.9198635,
+    "ast_hash": "40f4772afbe3e7deda5f04e64b8b7519",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-30-whole-word-selection.md": {
+    "mtime": 1793391662.8237603,
+    "seen": 1795709573.9198651,
+    "ast_hash": "a9bee69dabccbeaed7da7991675608c3",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-30-word-analysis-corpus.md": {
+    "mtime": 1793393657.7745204,
+    "seen": 1795709573.9198666,
+    "ast_hash": "492d73d4fc0d22abee089369f5f4fea2",
+    "semantic_hash": ""
+  },
+  "dev/reviews/unified-controls/followup-validation.md": {
+    "mtime": 1794345640.2273965,
+    "seen": 1795709573.9198682,
+    "ast_hash": "c2d914a4aab2f0c692afaa579cb075d9",
+    "semantic_hash": ""
+  },
+  "dev/tests/experimental/HOVER_GLOSSARY_NOTES.md": {
+    "mtime": 1776523663.2702296,
+    "seen": 1795709573.9198694,
+    "ast_hash": "890d829a4735ad03a6db98865166648f",
+    "semantic_hash": ""
+  },
+  "ideas.txt": {
+    "mtime": 1788508270.4051583,
+    "seen": 1795709573.9198706,
+    "ast_hash": "249622c1d3aae6518f384f14644cbf71",
+    "semantic_hash": ""
+  },
+  "requirements-alignment.txt": {
+    "mtime": 1792440391.052021,
+    "seen": 1795709573.919872,
+    "ast_hash": "26674be6eaf3498209603567cefcc29e",
+    "semantic_hash": ""
+  },
+  "requirements-dev.txt": {
+    "mtime": 1782408552.0037065,
+    "seen": 1795709573.9198732,
+    "ast_hash": "745c0e27ed905399937abdac29a4670c",
+    "semantic_hash": ""
+  },
+  "requirements.txt": {
+    "mtime": 1792440391.0510206,
+    "seen": 1795709573.919875,
+    "ast_hash": "ce5032a1d75f85d5e946bafc35fafe20",
+    "semantic_hash": ""
+  },
+  "dev/app_icons/JapSubIcon.gif": {
+    "mtime": 1776523662.3618977,
+    "seen": 1795709573.919876,
+    "ast_hash": "b8b848f224548fb87587c9da2b378d99",
+    "semantic_hash": ""
+  },
+  "dev/app_icons/JapSubIcon.png": {
+    "mtime": 1776523662.3618977,
+    "seen": 1795709573.9198775,
+    "ast_hash": "93104d46db31e0ba7f9fa99fb9c67f0b",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-18/midpoint-before-retiming.png": {
+    "mtime": 1792315582.1374762,
+    "seen": 1795709573.919879,
+    "ast_hash": "caa2a6a056f240ff214a4c4adc8865d5",
+    "semantic_hash": ""
+  },
+  "dev/reviews/subtitleplayer-2026-10-18/restored-video.png": {
+    "mtime": 1792316430.7164931,
+    "seen": 1795709573.9198802,
+    "ast_hash": "207dcd3bb856a99720f7307da6377028",
+    "semantic_hash": ""
+  },
+  "dev/reviews/unified-controls/controls.png": {
+    "mtime": 1794253214.8473141,
+    "seen": 1795709573.9198818,
+    "ast_hash": "15e18ea38892322cdc913f21232838d4",
+    "semantic_hash": ""
+  },
+  "dev/reviews/unified-controls/miruro-live.png": {
+    "mtime": 1794252525.3534167,
+    "seen": 1795709573.919883,
+    "ast_hash": "7f860fecf7750de77bff157e1b924c01",
+    "semantic_hash": ""
+  },
+  "dev/reviews/unified-controls/shortcuts.png": {
+    "mtime": 1794253224.4502842,
+    "seen": 1795709573.9198842,
+    "ast_hash": "43aceb0013586327e3ae9a3918fd30a0",
+    "semantic_hash": ""
+  },
+  "dev/reviews/unified-controls/voice.png": {
+    "mtime": 1794253251.754004,
+    "seen": 1795709573.9198859,
+    "ast_hash": "cdb5ef8a109b2870340c26b9f4626669",
+    "semantic_hash": ""
+  },
+  "dev/app_icons/JapSubIcon.mp4": {
+    "mtime": 1776523662.3618977,
+    "seen": 1795709573.919887,
+    "ast_hash": "847a39d23d8b383178014784a53a5f93",
+    "semantic_hash": ""
+  }
+}

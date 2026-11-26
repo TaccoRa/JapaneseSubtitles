@@ -1,0 +1,1766 @@
+{
+    "DEBUGGING_SRT_FILE": "D:/Tobi/Programme/VSCode_projects/JapaneseSubtitles/subs/Record.of.Ragnarok/Record.of.Ragnarok.S02E01.WEBRip.Netflix.ja[cc].srt",
+    "LAST_LOCAL_SRT_FILE": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\ONE PIECE\\Season01\\S10E0015 ワンピース.S10E015.第1014話 マルコの涙！白ひげ海賊団の絆.WEBRip.Amazon.ja-jp[sdh]_b7eb54f9b5.srt",
+    "LAST_GITHUB_URL": "https://github.com/Ajatt-Tools/kitsunekko-mirror/blob/main/subtitles/anime_tv/ONE PIECE/extra/ワンピース.S28E792.WEBRip.Netflix.ja[cc].srt",
+    "LAST_ANIME_NAME": "ONE PIECE",
+    "DEFAULT_START_TIME": 0.0,
+    "LAST_SESSION_TIME_SEC": 238.957527,
+    "LAST_SESSION_PLAY_MODE": false,
+    "DEFAULT_SKIP": 2.0,
+    "AUDIO_PADDING": 125.0,
+    "DOWNLOAD_WINDOW": 2,
+    "DOWNLOAD_MAX_WORKERS": 1,
+    "DOWNLOAD_THROTTLE_MS": 500,
+    "DOWNLOAD_PREFETCH_DELAY_MS": 1000,
+    "EPISODE_PRELOAD_RADIUS": 2,
+    "EPISODE_PRELOAD_THROTTLE_MS": 1000,
+    "SUBTITLE_GEOMETRY_CANDIDATE_LINES": 32,
+    "REMOTE_CACHE_CLEANUP_ON_EXIT": true,
+    "SEASON_PROVIDER_EARLY_STOP_ENABLED": false,
+    "SUBTITLE_FONT": "meiryo.ttc",
+    "SUBTITLE_FONT_SIZE": 60,
+    "SUBTITLE_COLOR": "white",
+    "SUBTITLE_WRAP_LIMIT_PX": 2500,
+    "POPUP_FONT": "Arial",
+    "POPUP_FONT_COLOR": "white",
+    "POPUP_BG_COLOR": "black",
+    "POPUP_FONT_SIZE": 30,
+    "GLOW_RADIUS": 3,
+    "REMOTE_FLAG": false,
+    "DEBUGGING": false,
+    "PHONEMODE_DEFAULT": true,
+    "UPDATE_INTERVAL_MS": 100,
+    "SUBTITLE_TIMEOUT_MS": 4000,
+    "POPUP_CLOSE_TIMER": 2000,
+    "WINDOWS_HIDE_DELAY_MS": 10000,
+    "PHONEMODE_WINDOWS_HIDE_DELAY_MS": 60000,
+    "LAST_SETTINGS_WINDOW_X": 2677,
+    "LAST_SETTINGS_WINDOW_Y": 365,
+    "LAST_CONTROL_WINDOW_X": 2757,
+    "LAST_CONTROL_WINDOW_Y": 564,
+    "LAST_SUB_CENTER_X": 1279.5,
+    "LAST_SUB_CENTER_Y": 924.0,
+    "LAST_SETTINGS_WINDOW_WIDTH": 498,
+    "LAST_SETTINGS_WINDOW_HEIGHT": 138,
+    "LAST_ADV_SETTINGS_WINDOW_X": 2900,
+    "LAST_ADV_SETTINGS_WINDOW_Y": 55,
+    "LAST_ADV_SETTINGS_WINDOW_WIDTH": 1389,
+    "LAST_ADV_SETTINGS_WINDOW_HEIGHT": 1122,
+    "INPUT_MODE_NUMPAD": false,
+    "SEASON_PROVIDER_EARLY_STOP_MIN_FOUND_SEASONS": 1,
+    "GLOW_COLOR": "black",
+    "SUBTITLE_SPEAKER_TEMPLATE": "-({name}) ",
+    "SUBTITLE_STRIP_PAREN_NOTES": true,
+    "ANKI_ENABLED": true,
+    "ANKI_CONNECT_URL": "http://127.0.0.1:8765",
+    "ANKI_HTTP_TIMEOUT_SEC": 4.0,
+    "ANKI_BUSY_CURSOR": "wait",
+    "ANKI_DECK": "Japanese",
+    "ANKI_READING_DECK": "Japanese::Reading",
+    "ANKI_REVERSE_DECK": "Japanese::DE -> JA",
+    "ANKI_MODEL": "Standard (und umgekehrte Karte) Japanese",
+    "ANKI_TAGS": "",
+    "ANKI_WORD_TARGET_LANG": "de",
+    "ANKI_SENTENCE_TARGET_LANG": "de",
+    "ANKI_SPLIT_KANJI_MORAS": false,
+    "ANKI_FIELD_ADD_RUBIES_FRONT": "AddRubiesToFront",
+    "ANKI_FIELD_FRONT": "Front",
+    "ANKI_FIELD_BACK": "Back",
+    "ANKI_FIELD_SENTENCE_JA": "SentenceJA",
+    "ANKI_FIELD_SENTENCE_DE": "SentenceDE",
+    "ANKI_FIELD_SOUND": "Sound",
+    "ANKI_FIELD_IMAGE": "Image",
+    "ANKI_FIELD_ADD_RUBIES_SENTENCE_JA": "AddRubiesToSentenceJA",
+    "ANKI_FIELD_DEFINITION": "Definition",
+    "SHORTCUTS_DISABLED": false,
+    "SHORTCUT_TOGGLE_PLAY": "space",
+    "SHORTCUT_GO_BACK": "left",
+    "SHORTCUT_GO_FORWARD": "right",
+    "SHORTCUT_SUBTITLE_BACK": "ctrl+left",
+    "SHORTCUT_SUBTITLE_FORWARD": "ctrl+right",
+    "SHORTCUT_MODE2_TOGGLE_PLAY": "space",
+    "SHORTCUT_MODE2_GO_BACK": "4",
+    "SHORTCUT_MODE2_GO_FORWARD": "6",
+    "SHORTCUT_MODE2_SUBTITLE_BACK": "shift+left",
+    "SHORTCUT_MODE2_SUBTITLE_FORWARD": "shift+right",
+    "SHORTCUT_BRING_TO_FRONT": "alt+x",
+    "SHORTCUT_EPISODE_INC": "alt+c",
+    "SHORTCUT_EPISODE_DEC": "alt+y",
+    "SHORTCUT_TOGGLE_SUBTITLES": "alt+h",
+    "SHORTCUT_POPUP_DEEPL_TRANSLATE": "y, t, v",
+    "SHORTCUT_POPUP_GOOGLE_TRANSLATE": "g",
+    "INPUT_MODE": 1,
+    "SUBTITLE_AUTO_RUBY": true,
+    "SUBTITLE_HOVER_RUBY": true,
+    "DISABLE_SPACE_HOTKEY": false,
+    "LAST_ACTIVE_INPUT_MODE": 1,
+    "DISABLE_HOTKEY_TOGGLE_PLAY": false,
+    "DISABLE_HOTKEY_GO_BACK": false,
+    "DISABLE_HOTKEY_GO_FORWARD": false,
+    "DISABLE_HOTKEY_SUBTITLE_BACK": false,
+    "DISABLE_HOTKEY_SUBTITLE_FORWARD": false,
+    "DISABLE_HOTKEY_JUMP_SUB_END": false,
+    "DISABLE_HOTKEY_TOGGLE_SUBTITLES": false,
+    "SUBTITLE_SPEAKER_MODE": "hide",
+    "VIDEO_CLICK": false,
+    "SHIFT_HOVER_KANJI_DICTIONARY": false,
+    "SHORTCUT_TOGGLE_DEBUGGING": "ctrl+shift+d",
+    "SHORTCUT_POPUP_ADD_ANKI": "q",
+    "SHORTCUT_JUMP_SUB_END": "ctrl+shift+y, p",
+    "ANNOTATION_ENABLED": false,
+    "ANNOTATION_LOCAL_DB_PATH": "annotation_words.json",
+    "ANNOTATION_MARK_LOCAL": false,
+    "ANNOTATION_COLORIZE_ANKI": false,
+    "ANNOTATION_COLORIZE_WANIKANI": false,
+    "ANNOTATION_INCLUDE_PARTICLES": false,
+    "ANNOTATION_MIN_TOKEN_LENGTH": 1,
+    "ANNOTATION_ONLY_ON_HOVER": false,
+    "ANNOTATION_HIGHLIGHT_ON_HOVER": true,
+    "ANNOTATION_SHOW_RUBY_ON_HOVER": true,
+    "ANNOTATION_RUBY_MODE": "always",
+    "ANNOTATION_USE_ANKI_MATURE_THRESHOLD": true,
+    "ANNOTATION_ANKI_MATURE_INTERVAL_DAYS": 21,
+    "ANNOTATION_ANKI_SUSPENDED_AS": "normal",
+    "ANNOTATION_ANKI_DECKS": "",
+    "ANNOTATION_ANKI_NOTE_TYPE": "",
+    "ANNOTATION_ANKI_WORD_FIELDS": "Front",
+    "ANNOTATION_ANKI_SENTENCE_FIELDS": "",
+    "ANNOTATION_ANKI_READING_FIELDS": "",
+    "ANNOTATION_ANKI_MEANING_FIELDS": "Back",
+    "ANNOTATION_ANKI_INCLUDE_SENTENCE_WORDS": false,
+    "ANNOTATION_WANIKANI_API_TOKEN": "",
+    "ANNOTATION_ANKI_LAST_SYNC": "",
+    "ANNOTATION_ANKI_LAST_COUNT": 0,
+    "ANNOTATION_ANKI_LAST_SKIPPED": 0,
+    "ANNOTATION_ANKI_LAST_FAILED": 0,
+    "ANNOTATION_WANIKANI_LAST_SYNC": "",
+    "ANNOTATION_WANIKANI_VOCAB_COUNT": 0,
+    "ANNOTATION_WANIKANI_KANJI_COUNT": 0,
+    "ANNOTATION_STYLES": {
+        "local_known": {
+            "enabled": true,
+            "text_color": "",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": true,
+            "underline_color": "#54d66a",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "anki_mature": {
+            "enabled": true,
+            "text_color": "#66e07f",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#66e07f",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#66e07f",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "anki_young": {
+            "enabled": true,
+            "text_color": "#ffd166",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#ffd166",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#ffd166",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "anki_graduated": {
+            "enabled": true,
+            "text_color": "#8fd3ff",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#8fd3ff",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#8fd3ff",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "anki_learning": {
+            "enabled": true,
+            "text_color": "#ff9f43",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#ff9f43",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#ff9f43",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "anki_unknown": {
+            "enabled": true,
+            "text_color": "#ff6b6b",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#ff6b6b",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#ff6b6b",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "wanikani_burned": {
+            "enabled": true,
+            "text_color": "#b388ff",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#b388ff",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#b388ff",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "wanikani_enlightened": {
+            "enabled": true,
+            "text_color": "#c77dff",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#c77dff",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#c77dff",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "wanikani_master": {
+            "enabled": true,
+            "text_color": "#7b2cbf",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#7b2cbf",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#7b2cbf",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "wanikani_guru": {
+            "enabled": true,
+            "text_color": "#00b4d8",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#00b4d8",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#00b4d8",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "wanikani_apprentice": {
+            "enabled": true,
+            "text_color": "#ff4d8d",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#ff4d8d",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#ff4d8d",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "wanikani_unlocked": {
+            "enabled": true,
+            "text_color": "",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": true,
+            "underline_color": "#9aa0a6",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "name": {
+            "enabled": true,
+            "text_color": "#a7a7a7",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#d0d0d0",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#d0d0d0",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "uncollected": {
+            "enabled": false,
+            "text_color": "#b0b0b0",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#b0b0b0",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#b0b0b0",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        },
+        "ignored": {
+            "enabled": false,
+            "text_color": "#808080",
+            "background_color": "",
+            "background_alpha": 0.35,
+            "underline": false,
+            "underline_color": "#808080",
+            "underline_thickness": 2,
+            "overline": false,
+            "overline_color": "#808080",
+            "overline_thickness": 2,
+            "outline": false,
+            "outline_color": "",
+            "outline_thickness": 1,
+            "font_weight": "bold",
+            "show_ruby": null
+        }
+    },
+    "EPISODE_TIME_POSITIONS": {
+        "v1|anime=kiseijuu. sei no kakuritsu|s=1|e=7|g=7|remote=subtitles/anime_tv/kiseijuu. sei no kakuritsu/寄生獣.セイの格率.s01e07.stage 7.暗夜行路.webrip.netflix.ja[cc].srt": 1340.023,
+        "v1|anime=kiseijuu. sei no kakuritsu|s=1|e=8|g=8|remote=subtitles/anime_tv/kiseijuu. sei no kakuritsu/寄生獣.セイの格率.s01e08.stage 8.氷点.webrip.netflix.ja[cc].srt": 998.205,
+        "v1|anime=kiseijuu. sei no kakuritsu|s=1|e=15|g=15|remote=subtitles/anime_tv/kiseijuu. sei no kakuritsu/寄生獣.セイの格率.s01e15.stage 15.何かが道をやって来る.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=kiseijuu. sei no kakuritsu|s=1|e=3|g=3|remote=subtitles/anime_tv/kiseijuu. sei no kakuritsu/寄生獣.セイの格率.s01e03.stage 3.饗宴.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=shuumatsu no valkyrie|s=1|e=1|g=1|remote=subtitles/anime_tv/kiseijuu. sei no kakuritsu/寄生獣.セイの格率.s01e07.stage 7.暗夜行路.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=shuumatsu no valkyrie|s=3|e=1|g=28|remote=subtitles/anime_tv/shuumatsu no valkyrie iii/終末のワルキューレ.s03e01.プロローグ：追憶.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=shuumatsu no valkyrie|s=2|e=2|g=14|remote=subtitles/anime_tv/shuumatsu no valkyrie ii/extra/record.of.ragnarok.s02e02.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=kiseijuu. sei no kakuritsu|s=1|e=1|g=1|remote=subtitles/anime_tv/shuumatsu no valkyrie ii/extra/record.of.ragnarok.s02e02.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=mashle|s=1|e=1|g=1|remote=subtitles/anime_tv/kiseijuu. sei no kakuritsu/寄生獣.セイの格率.s01e08.stage 8.氷点.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=mashle|s=1|e=5|g=5|remote=subtitles/anime_tv/mashle/マッシュル.-mashle-.s01e05.マッシュ・バーンデッドとモテない同級生.webrip.netflix.ja[cc].srt": 1414.0,
+        "v1|anime=mashle|s=1|e=6|g=6|remote=subtitles/anime_tv/mashle/マッシュル.-mashle-.s01e06.マッシュ・バーンデッドと鉄の魔法.webrip.netflix.ja[cc].srt": 1338.359,
+        "v1|anime=mashle|s=1|e=7|g=7|remote=subtitles/anime_tv/mashle/マッシュル.-mashle-.s01e07.マッシュ・バーンデッドと人形の魔法使い.webrip.netflix.ja[cc].srt": 40.257,
+        "v1|anime=marika-chan no koukando|s=1|e=1|g=1|remote=subtitles/anime_tv/mashle/マッシュル.-mashle-.s01e07.マッシュ・バーンデッドと人形の魔法使い.webrip.netflix.ja[cc].srt": 205.871,
+        "v1|anime=marika-chan no koukando wa bukkowareteiru|s=1|e=1|g=1|remote=subtitles/anime_tv/marika-chan no koukando wa bukkowareteiru/茉莉花ちゃんの好感度はぶっ壊れている【オンエア版】.s01e01.好感度が見えるようになりました.webrip.abema.ja[cc].srt": 146.0,
+        "v1|anime=marika-chan no koukando wa bukkowareteiru|s=1|e=2|g=2|remote=subtitles/anime_tv/marika-chan no koukando wa bukkowareteiru/extra/茉莉花ちゃんの好感度はぶっ壊れている【オンエア版】.s01e02.webrip.abema.ja[cc].srt": 260.0,
+        "v1|anime=marika-chan no koukando wa bukkowareteiru|s=1|e=3|g=3|remote=subtitles/anime_tv/marika-chan no koukando wa bukkowareteiru/茉莉花ちゃんの好感度はぶっ壊れている【オンエア版】.s01e03.好感度は覚醒する.webrip.abema.ja[cc].srt": 209.0,
+        "v1|anime=kiseijuu. sei no kakuritsu|s=1|e=8|g=8|remote=subtitles/anime_tv/marika-chan no koukando wa bukkowareteiru/茉莉花ちゃんの好感度はぶっ壊れている【オンエア版】.s01e03.好感度は覚醒する.webrip.abema.ja[cc].srt": 0.0,
+        "v1|anime=kiseijuu. sei no kakuritsu|s=1|e=9|g=9|remote=subtitles/anime_tv/kiseijuu. sei no kakuritsu/寄生獣.セイの格率.s01e09.stage 9.善悪の彼岸.webrip.netflix.ja[cc].srt": 808.682,
+        "v1|anime=baki-dou|s=1|e=1|g=1|remote=subtitles/anime_tv/kiseijuu. sei no kakuritsu/寄生獣.セイの格率.s01e08.stage 8.氷点.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=baki-dou|s=1|e=13|g=13|remote=subtitles/anime_tv/baki-dou/刃牙道.s01e13.実戦屋.webrip.netflix.ja[cc].srt": 1343.401,
+        "v1|anime=baki-dou|s=1|e=12|g=12|remote=subtitles/anime_tv/baki-dou/刃牙道.s01e12.強靭(つよ)き肉体(からだ).webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=baki-dou|s=1|e=14|g=14|remote=subtitles/anime_tv/baki-dou part 2/刃牙道.s01e14.ぴくる.webrip.netflix.ja[cc].srt": 256.5,
+        "v1|anime=baki-dou part 2|s=1|e=14|g=14|remote=subtitles/anime_tv/baki-dou part 2/刃牙道.s01e14.ぴくる.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=baki-dou|s=1|e=1|g=1|remote=subtitles/anime_tv/baki-dou part 2/刃牙道.s01e14.ぴくる.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=baki-dou|s=1|e=1|g=1|remote=subtitles/anime_tv/baki-dou/刃牙道.s01e01.止まらぬ欠伸(あくび).webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=hunter hunter|s=1|e=1|g=1|remote=subtitles/anime_tv/baki-dou part 2/刃牙道.s01e14.ぴくる.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=hunter hunter|s=5|e=117|g=117|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e117.ブジョク×ニハ×セツジョク.webrip.netflix.ja[cc].srt": 1413.995,
+        "v1|anime=hunter hunter|s=5|e=118|g=118|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e118.イツワリ×ノ×イカリ.webrip.netflix.ja[cc].srt": 184.114,
+        "v1|anime=hunter hunter|s=5|e=119|g=119|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e119.ツヨ×イカ×ヨワ×イカ.webrip.netflix.ja[cc].srt": 1324.341,
+        "v1|anime=death note|s=1|e=1|g=1|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e119.ツヨ×イカ×ヨワ×イカ.webrip.netflix.ja[cc].srt": 867.73,
+        "v1|anime=death note|s=1|e=1|g=1|remote=subtitles/anime_tv/death note/death.note.-デスノート-.s01e01.story.01「新生」.webrip.netflix.ja[cc].srt": 895.328,
+        "v1|anime=baki-dou|s=1|e=1|g=1|remote=subtitles/anime_tv/death note/death.note.-デスノート-.s01e01.story.01「新生」.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=hunter hunter|s=1|e=1|g=1|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s01e01.タビダチ×ト×ナカマタチ.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=hunter hunter|s=5|e=120|g=120|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e120.ニセモノ×ト×ホンモノ.webrip.netflix.ja[cc].srt": 1328.486,
+        "v1|anime=hunter hunter|s=5|e=121|g=121|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e121.ハイボク×ト×メンボク.webrip.netflix.ja[cc].srt": 1336.817,
+        "v1|anime=hunter hunter|s=5|e=122|g=122|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e122.タテマエ×ト×ナマエ.webrip.netflix.ja[cc].srt": 1331.099,
+        "v1|anime=hunter hunter|s=5|e=123|g=123|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e123.ムカデ×ト×オモイデ.webrip.netflix.ja[cc].srt": 1328.541,
+        "v1|anime=hunter hunter|s=5|e=124|g=124|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e124.ケッカイ×ト×カクセイ.webrip.netflix.ja[cc].srt": 1413.787,
+        "v1|anime=hunter hunter|s=5|e=125|g=125|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e125.ブノツヨミ×ト×ブノキワミ.webrip.netflix.ja[cc].srt": 1390.312,
+        "v1|anime=hunter hunter|s=5|e=126|g=126|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e126.ゼロ×ト×ローズ.webrip.netflix.ja[cc].srt": 1332.048,
+        "v1|anime=hunter hunter|s=5|e=127|g=127|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e127.テキイ×ト×ケツイ.webrip.netflix.ja[cc].srt": 26.431,
+        "v1|anime=hunter hunter|s=5|e=128|g=128|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e128.ムジョウノヨロコビ×ト×ムショウノアイ.webrip.netflix.ja[cc].srt": 0.774,
+        "v1|anime=hunter hunter|s=5|e=129|g=129|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e129.ヒョウテキ×ト×モクテキ.webrip.netflix.ja[cc].srt": 0.977,
+        "v1|anime=sakamoto|s=1|e=16|g=16|remote=subtitles/anime_tv/hunter×hunter (2011)/hunter×hunter.s05e127.テキイ×ト×ケツイ.webrip.netflix.ja[cc].srt": 1324.449,
+        "v1|anime=sakamoto|s=1|e=17|g=17|remote=subtitles/anime_tv/sakamoto days part 2/sakamoto.days.s01e17.have.a.nice.fight.webrip.netflix.ja[cc].srt": 1.774,
+        "v1|anime=naruto shippuden|s=1|e=17|g=17|remote=subtitles/anime_tv/sakamoto days part 2/sakamoto.days.s01e17.have.a.nice.fight.webrip.netflix.ja[cc].srt": 1.774,
+        "v1|anime=naruto|s=1|e=1|g=1|remote=subtitles/anime_tv/sakamoto days part 2/sakamoto.days.s01e17.have.a.nice.fight.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=naruto－ナルト|s=1|e=1|g=1|remote=subtitles/anime_tv/sakamoto days part 2/sakamoto.days.s01e17.have.a.nice.fight.webrip.netflix.ja[cc].srt": 52.31,
+        "v1|anime=naruto－ナルト－.|s=1|e=1|g=1|remote=subtitles/anime_tv/sakamoto days part 2/sakamoto.days.s01e17.have.a.nice.fight.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=naruto－ナルト－.|s=1|e=1|g=1|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s01e01.第001話.帰郷.web-dl.hulu.ja.srt": 116.8,
+        "v1|anime=death note|s=1|e=1|g=1|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s01e01.第001話.帰郷.web-dl.hulu.ja.srt": 0.0,
+        "v1|anime=\"naruto－ナルト－. \"|s=1|e=1|g=1|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s01e01.第001話.帰郷.web-dl.hulu.ja.srt": 1171.94,
+        "v1|anime=naruto－ナルト－.|s=21|e=5|g=418|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s21e05.第418話.碧き猛獣vs六道マダラ.web-dl.hulu.ja.srt": 1259.728,
+        "v1|anime=naruto－ナルト－.|s=21|e=6|g=419|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s21e06.第419話.パパの青春.web-dl.hulu.ja.srt": 0.0,
+        "v1|anime=naruto－ナルト－.|s=21|e=7|g=420|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s21e07.第420話.八門遁甲の陣.web-dl.hulu.ja.srt": 1383.382,
+        "v1|anime=naruto－ナルト－.|s=21|e=8|g=421|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s21e08.第421話.六道仙人.web-dl.hulu.ja.srt": 1270.586,
+        "v1|anime=naruto－ナルト－.|s=21|e=9|g=422|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s21e09.第422話.ナルトのライバル.～受け継がれるもの～「受け継がれるもの」.web-dl.hulu.ja.srt": 20.406,
+        "v1|anime=naruto－ナルト－.|s=21|e=10|g=423|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s21e10.第423話.ナルトのライバル.～受け継がれるもの～「ナルトのライバル」.web-dl.hulu.ja.srt": 24.0,
+        "v1|anime=naruto－ナルト－.|s=21|e=11|g=424|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s21e11.第424話.立つ.web-dl.hulu.ja.srt": 1275.374,
+        "v1|anime=naruto－ナルト－.|s=21|e=12|g=425|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s21e12.第425話.無限の夢.web-dl.hulu.ja.srt": 1316.548,
+        "v1|anime=naruto－ナルト－.|s=21|e=13|g=426|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s21e13.第426話.無限月読.web-dl.hulu.ja.srt": 1161.0,
+        "v1|anime=kimetsu no yaiba|s=1|e=1|g=1|remote=subtitles/anime_tv/naruto. shippuuden/naruto－ナルト－.疾風伝.s21e13.第426話.無限月読.web-dl.hulu.ja.srt": 1285.164,
+        "v1|anime=kimetsu no yaiba|s=1|e=2|g=2|remote=subtitles/anime_tv/kimetsu no yaiba/鬼滅の刃.s01e02.育手・鱗滝左近次.webrip.netflix.ja[cc].srt": 1417.374,
+        "v1|anime=kimetsu no yaiba|s=1|e=3|g=3|remote=subtitles/anime_tv/kimetsu no yaiba/鬼滅の刃.s01e03.錆兎と真菰.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=mashle|s=1|e=1|g=1|remote=subtitles/anime_tv/kimetsu no yaiba/鬼滅の刃.s01e03.錆兎と真菰.webrip.netflix.ja[cc].srt": 417.1,
+        "v1|anime=mashle|s=1|e=1|g=1|remote=subtitles/anime_tv/mashle/マッシュル.-mashle-.s01e01.マッシュ・バーンデッドと鍛えぬかれた筋肉.webrip.netflix.ja[cc].srt": 417.1,
+        "v1|anime=shokugeki no souma|s=1|e=1|g=1|remote=subtitles/anime_tv/mashle/マッシュル.-mashle-.s01e01.マッシュ・バーンデッドと鍛えぬかれた筋肉.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=shokugeki no souma|s=3|e=18|g=55|remote=subtitles/anime_tv/shokugeki no souma. san no sara - tootsuki ressha-hen/食戟のソーマ.s03e18.誰が為に.webrip.netflix.ja[cc].srt": 1448.156,
+        "v1|anime=shokugeki no souma|s=3|e=19|g=56|remote=subtitles/anime_tv/shokugeki no souma. san no sara - tootsuki ressha-hen/食戟のソーマ.s03e19.宣戦布告.webrip.netflix.ja[cc].srt": 1369.227,
+        "v1|anime=kimetsu no yaiba|s=1|e=1|g=1|remote=subtitles/anime_tv/shokugeki no souma. san no sara - tootsuki ressha-hen/食戟のソーマ.s03e19.宣戦布告.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=kimetsu no yaiba|s=1|e=2|g=2|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e02.ja.srt": 0.0,
+        "v1|anime=kimetsu no yaiba|s=1|e=3|g=3|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e03.ja.srt": 967.0,
+        "v1|anime=shokugeki no souma|s=1|e=1|g=1|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e03.ja.srt": 0.0,
+        "v1|anime=shokugeki no souma|s=3|e=20|g=57|remote=subtitles/anime_tv/shokugeki no souma. san no sara - tootsuki ressha-hen/食戟のソーマ.s03e20.えりなの研鑽.webrip.netflix.ja[cc].srt": 1435.0,
+        "v1|anime=kimetsu no yaiba|s=1|e=1|g=1|remote=subtitles/anime_tv/shokugeki no souma. san no sara - tootsuki ressha-hen/食戟のソーマ.s03e20.えりなの研鑽.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=shokugeki no souma|s=3|e=21|g=58|remote=subtitles/anime_tv/shokugeki no souma. san no sara - tootsuki ressha-hen/食戟のソーマ.s03e21.荒野を拓く者.webrip.netflix.ja[cc].srt": 1446.069,
+        "v1|anime=kimetsu no yaiba|s=1|e=1|g=1|remote=subtitles/anime_tv/shokugeki no souma. san no sara - tootsuki ressha-hen/食戟のソーマ.s03e21.荒野を拓く者.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=death note|s=1|e=1|g=1|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e03.ja.srt": 0.0,
+        "v1|anime=shokugeki no souma|s=3|e=21|g=58|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e03.ja.srt": 0.0,
+        "v1|anime=shokugeki no souma|s=3|e=22|g=59|remote=subtitles/anime_tv/shokugeki no souma. san no sara - tootsuki ressha-hen/食戟のソーマ.s03e22.決戦の地へ.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=shokugeki no souma|s=3|e=23|g=60|remote=subtitles/anime_tv/shokugeki no souma. san no sara - tootsuki ressha-hen/食戟のソーマ.s03e23.極星寮を背負って.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=shokugeki no souma|s=3|e=24|g=61|remote=subtitles/anime_tv/shokugeki no souma. san no sara - tootsuki ressha-hen/食戟のソーマ.s03e24.強者たる所以.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=shokugeki no souma|s=4|e=1|g=62|remote=subtitles/anime_tv/shokugeki no souma. shin no sara/食戟のソーマ.s04e01.守りたいもの.webrip.netflix.ja[cc].srt": 1349.442,
+        "v1|anime=shokugeki no souma|s=4|e=2|g=63|remote=subtitles/anime_tv/shokugeki no souma. shin no sara/食戟のソーマ.s04e02.ストロボ、輝く.webrip.netflix.ja[cc].srt": 1404.018,
+        "v1|anime=kimetsu no yaiba|s=1|e=3|g=3|remote=subtitles/anime_tv/shokugeki no souma. shin no sara/食戟のソーマ.s04e02.ストロボ、輝く.webrip.netflix.ja[cc].srt": 478.234,
+        "v1|anime=kimetsu no yaiba|s=1|e=4|g=4|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e04.ja.srt": 1384.507,
+        "v1|anime=kimetsu no yaiba|s=1|e=5|g=5|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e05.ja.srt": 0.0,
+        "v1|anime=shingeki no kyojin|s=1|e=12|g=12|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e05.ja.srt": 331.275,
+        "v1|anime=shingeki no kyojin|s=1|e=12|g=12|remote=subtitles/anime_tv/shingeki no kyojin/進撃の巨人.s01e12.傷～トロスト区攻防戦8～.webrip.netflix.ja[cc].srt": 331.275,
+        "v1|anime=kimetsu no yaiba|s=1|e=5|g=5|remote=subtitles/anime_tv/shingeki no kyojin/進撃の巨人.s01e12.傷～トロスト区攻防戦8～.webrip.netflix.ja[cc].srt": 504.41,
+        "v1|anime=kimetsu no yaiba|s=1|e=6|g=6|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e06.ja.srt": 0.0,
+        "v1|anime=kimetsu no yaiba|s=1|e=6|g=7|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e06.ja.srt": 4.993,
+        "v1|anime=kimetsu no yaiba|s=1|e=7|g=7|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e07.ja.srt": 0.0,
+        "v1|anime=kimetsu no yaiba|g=7|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e07.ja.srt": 5.0,
+        "v1|anime=shrek|g=7|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e07.ja.srt": 1011.478,
+        "v1|anime=shrek|path=c:/users/tobi/downloads/shrek.2001.1080p.bluray.x264.yify-ja.srt": 313.607,
+        "v1|anime=kimetsu no yaiba|s=1|e=7|g=7|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_github/kimetsu no yaiba/season1/[crunchyroll retime] kimetsu no yaiba - s01e07.ja.srt": 303.577,
+        "v1|anime=kimetsu no yaiba|s=1|e=8|g=8|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e08.ja.srt": 808.486,
+        "v1|anime=kimetsu no yaiba|s=1|e=9|g=9|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e09.ja.srt": 600.0,
+        "v1|anime=kimetsu no yaiba|s=1|e=10|g=10|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e10.ja.srt": 0.0,
+        "v1|anime=tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru|s=1|e=1|g=1|remote=subtitles/anime_tv/kimetsu no yaiba/[crunchyroll retime] kimetsu no yaiba - s01e08.ja.srt": 808.486,
+        "v1|anime=tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru|s=1|e=1|g=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_github/tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru/season1/追放された.s01e01.何も上手くいかない時って誰だってあると思うんだけどそんな時俺はどうするかって .決まってるさただひたすらに叫びながら走るんだよおああああッ!.webrip.netflix.ja[cc].srt": 1.128,
+        "v1|anime=追放された|s=1|e=1|g=1|path=c:/users/tobi/downloads/追放された.s01e01.何も上手くいかない時って誰だってあると思うんだけどそんな時俺はどうするかって .決まってるさただひたすらに叫びながら走るんだよおああああッ!.webrip.netflix.ja[cc].srt": 0.546,
+        "v1|anime=tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru (the laid-off cheat-granting mage enjoys a second lease on life)|s=1|e=2|g=2|path=c:/users/tobi/downloads/tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru (the laid-off cheat-granting mage enjoys a second lease on life) - s01e02.srt": 1340.042,
+        "v1|anime=kiseijuu. sei no kakuritsu|s=1|e=1|g=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_github/kiseijuu. sei no kakuritsu/season1/寄生獣.セイの格率.s01e01.stage 1.変身.webrip.netflix.ja[cc].srt": 0.0,
+        "v1|anime=one piece|s=1|e=1|g=1|path=c:/users/tobi/downloads/追放された.s01e01.何も上手くいかない時って誰だってあると思うんだけどそんな時俺はどうするかって .決まってるさただひたすらに叫びながら走るんだよおああああッ!.webrip.netflix.ja[cc].srt": 0.546,
+        "v1|anime=one piece|s=28|e=792|g=1|path=c:/users/tobi/downloads/追放された.s01e01.何も上手くいかない時って誰だってあると思うんだけどそんな時俺はどうするかって .決まってるさただひたすらに叫びながら走るんだよおああああッ!.webrip.netflix.ja[cc].srt": 1.084,
+        "v1|anime=tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru.: ore wa buki dake ja naku, arayuru mono ni \"kyouka point\" wo fuyo dekiru shi, ore no ishi de itsudemo kouka wo kaijo dekiru kedo, nokotta hitotachi daijoubu?|s=1|e=3|g=3|remote=subtitles/anime_tv/tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru.. ore wa buki dake ja naku, arayuru mono ni kyouka point wo fuyo dekiru shi, ore no ishi de itsudemo kouka wo kaijo dekiru kedo, nokotta hitotachi daijoubu？/追放された.s01e03.二年間引きこもってた仲間の謝罪に同行したら.案外うさぎりんご出してくれたからもう許すってことだと思うんだ。.webrip.netflix.ja[cc].srt": 3.19,
+        "v1|anime=tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru.: ore wa buki dake ja naku, arayuru mono ni \"kyouka point\" wo fuyo dekiru shi, ore no ishi de itsudemo kouka wo kaijo dekiru kedo, nokotta hitotachi daijoubu?|s=1|e=2|g=2|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/12711/f46b3058f9f56a76/追放された.s01e02.強化した服を着ていたら痛恨の一撃で破壊されトラウマを抱えたプライベートコーデ女子に渾身の一撃を食らう。.webrip.netflix.ja[cc].srt": 6.132,
+        "v1|anime=tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru.: ore wa buki dake ja naku, arayuru mono ni \"kyouka point\" wo fuyo dekiru shi, ore no ishi de itsudemo kouka wo kaijo dekiru kedo, nokotta hitotachi daijoubu?|s=1|e=3|g=3|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/12711/a78a7cc721c91c76/追放された.s01e03.二年間引きこもってた仲間の謝罪に同行したら.案外うさぎりんご出してくれたからもう許すってことだと思うんだ。.webrip.netflix.ja[cc].srt": 5.073,
+        "v1|anime=tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru.: ore wa buki dake ja naku, arayuru mono ni \"kyouka point\" wo fuyo dekiru shi, ore no ishi de itsudemo kouka wo kaijo dekiru kedo, nokotta hitotachi daijoubu?|s=1|e=1|g=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo/season01/s01e0001 追放された.s01e01.何も上手くいかない時って誰だってあると思うんだけどそんな時俺はどうするかって_.決まってるさただひ_8e0da80ba3.srt": 1336.0,
+        "v1|anime=tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru.: ore wa buki dake ja naku, arayuru mono ni \"kyouka point\" wo fuyo dekiru shi, ore no ishi de itsudemo kouka wo kaijo dekiru kedo, nokotta hitotachi daijoubu?|s=1|e=3|g=3|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo/season01/s01e0003 追放された.s01e03.二年間引きこもってた仲間の謝罪に同行したら.案外うさぎりんご出してくれたからもう許すってことだと思_a78a7cc721.srt": 197.188,
+        "v1|anime=tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru.: ore wa buki dake ja naku, arayuru mono ni \"kyouka point\" wo fuyo dekiru shi, ore no ishi de itsudemo kouka wo kaijo dekiru kedo, nokotta hitotachi daijoubu?|s=1|e=2|g=2|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo/season01/s01e0002 追放された.s01e02.強化した服を着ていたら痛恨の一撃で破壊されトラウマを抱えたプライベートコーデ女子に渾身の一撃を食ら_f46b3058f9.srt": 1336.0,
+        "v1|anime=one piece|s=8|e=10|g=792|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season08/s08e0010 ワンピース.s08e010.第792話 マムの刺客 ルフィと誘惑の森！.webrip.amazon.ja-jp[sdh]_37a36b186a.srt": 194.089,
+        "v1|anime=one piece|s=8|e=9|g=791|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season08/s08e0009 ワンピース.s08e009.第791話 お菓子な森 ルフィvsルフィ!_.webrip.amazon.ja-jp[sdh]_03eb5beb59.srt": 238.0,
+        "v1|anime=shokugeki no souma: shin no sara|s=4|e=7|g=7|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/shokugeki no souma_ shin no sara/season04/s04e0007 食戟のソーマ.s04e07.ふたりの女王.webrip.netflix.ja[cc]_ee1c389ffb.srt": 460.728,
+        "v1|anime=shokugeki no souma: shin no sara|s=4|e=8|g=8|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/shokugeki no souma_ shin no sara/season04/s04e0008 食戟のソーマ.s04e08.君の横顔.webrip.netflix.ja[cc]_87b0868e4b.srt": 1337.016,
+        "v1|anime=shokugeki no souma: shin no sara|s=4|e=9|g=9|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/shokugeki no souma_ shin no sara/season04/s04e0009 食戟のソーマ.s04e09.一席と二席.webrip.netflix.ja[cc]_8f880babae.srt": 0.0,
+        "v1|anime=tensei kizoku, kantei skill de nariagaru 2nd season|s=2|e=12|g=12|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tensei kizoku, kantei skill de nariagaru 2nd season/season02/s02e0012 [nanakoraws] tensei kizoku, kantei skill de nariagaru s2 - 12 end (at-x 192_ddf85b47a7.ass": 0.0,
+        "v1|anime=tensei kizoku, kantei skill de nariagaru 3rd season|s=3|e=1|g=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tensei kizoku, kantei skill de nariagaru 3rd season/season03/s03e0001 [nanakoraws] tensei kizoku, kantei skill de nariagaru s3 - 01 (cbc tv 1080p_de8b62939f.ass": 5.922,
+        "v1|anime=tensei kizoku, kantei skill de nariagaru|s=4|e=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tensei kizoku, kantei skill de nariagaru 3rd season/season03/s03e0001 [nanakoraws] tensei kizoku, kantei skill de nariagaru s3 - 01 (cbc tv 1080p_de8b62939f.ass": 137.991,
+        "v1|anime=tensei kizoku, kantei skill de nariagaru|s=1|e=12|g=12|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tensei kizoku, kantei skill de nariagaru/season01/s01e0012 転生貴族、鑑定スキルで成り上がる.s01e12.誓い.webrip.netflix.ja[cc]_4c9a58a478.srt": 155.306,
+        "v1|anime=tensei kizoku, kantei skill de nariagaru|s=2|e=12|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tensei kizoku, kantei skill de nariagaru 2nd season/season02/s02e0012 [nanakoraws] tensei kizoku, kantei skill de nariagaru s2 - 12 end (at-x 192_ddf85b47a7.ass": 158.567,
+        "v1|anime=tensei kizoku, kantei skill de nariagaru|s=1|e=1|g=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tensei kizoku, kantei skill de nariagaru/season01/s01e0001 転生貴族、鑑定スキルで成り上がる.s01e01.転生と鑑定.webrip.netflix.ja[cc]_504da0c6e0.srt": 0.0,
+        "v1|anime=tensei kizoku, kantei skill de nariagaru|s=3|e=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tensei kizoku, kantei skill de nariagaru 3rd season/season03/s03e0001 [nanakoraws] tensei kizoku, kantei skill de nariagaru s3 - 01 (cbc tv 1080p_de8b62939f.ass": 81.922,
+        "v1|anime=tensei kizoku, kantei skill de nariagaru|s=3|e=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tensei kizoku, kantei skill de nariagaru 3rd season/season03/s03e0001 [nanakoraws] tensei kizoku, kantei skill de nariagaru s3 - 01 (cbc tv 1080p_97f302ab62.srt": 47.351,
+        "v1|anime=tensei kizoku, kantei skill de nariagaru|e=1|g=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tensei kizoku, kantei skill de nariagaru 3rd season/season00/ep0001 [shincaps] tensei kizoku, kantei skill de nariagaru 3rd season - 01 (bs-ntv 1_72e4c74ad8.srt": 54.327,
+        "v1|anime=tensei kizoku, kantei skill de nariagaru|s=3|e=1|g=37|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tensei kizoku, kantei skill de nariagaru 3rd season/season03/s03e0001 [nanakoraws] tensei kizoku, kantei skill de nariagaru s3 - 01 (cbc tv 1080p_de8b62939f.ass": 81.922,
+        "v1|anime=tensei kizoku, kantei skill de nariagaru|s=3|e=1|g=37|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/tensei kizoku, kantei skill de nariagaru 3rd season/season03/s03e0001 [nanakoraws] tensei kizoku, kantei skill de nariagaru s3 - 01 (cbc tv 1080p_97f302ab62.srt": 0.0,
+        "v1|anime=hunter×hunter (2011)|s=5|e=126|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/hunter×hunter (2011)/season05/s05e0126 hunter×hunter.s05e126.ゼロ×ト×ローズ.webrip.netflix.ja[cc]_b791db870d.srt": 1208.737,
+        "v1|anime=one piece|s=1|e=791|g=791|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season08/s08e0009 ワンピース.s08e009.第791話 お菓子な森 ルフィvsルフィ!_.webrip.amazon.ja-jp[sdh]_03eb5beb59.srt": 8.398,
+        "v1|anime=youkoso jitsuryoku shijou shugi no kyoushitsu e|s=2|e=1|g=13|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/youkoso jitsuryoku shijou shugi no kyoushitsu e/season02/s02e0001 youkoso jitsuryoku shijou shugi no kyoushitsu e.s02e01.webrip.netflix.ja[cc]_8b0353411f.srt": 0.0,
+        "v1|anime=one piece|s=1|e=791|g=791|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season01/s08e0009 ワンピース.s08e009.第791話 お菓子な森 ルフィvsルフィ!_.webrip.amazon.ja-jp[sdh]_03eb5beb59.srt": 1208.737,
+        "v1|anime=hunter×hunter (2011)|s=5|e=51|g=126|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/hunter×hunter (2011)/season05/s05e0126 hunter×hunter.s05e126.ゼロ×ト×ローズ.webrip.netflix.ja[cc]_b791db870d.srt": 1221.202,
+        "v1|anime=hunter×hunter (2011)|s=5|e=52|g=127|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/hunter×hunter (2011)/season05/s05e0127 hunter×hunter.s05e127.テキイ×ト×ケツイ.webrip.netflix.ja[cc]_0075d6eb36.srt": 0.0,
+        "v1|anime=kimetsu no yaiba|s=1|e=11|g=11|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/kimetsu no yaiba/season01/s01e0011 [crunchyroll retime] kimetsu no yaiba - s01e11.ja_1c498fccc6.srt": 1.346,
+        "v1|anime=ansatsu kyoushitsu|s=1|e=1|g=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/ansatsu kyoushitsu/season00/ep0001 ansatsu kyoushitsu - e01 - [tv]_da5b65b69b.srt": 1105.793,
+        "v1|anime=ansatsu kyoushitsu|s=1|e=1|g=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/ansatsu kyoushitsu/season01/s01e0001 暗殺教室.s01e01.暗殺の時間.webrip.netflix.ja[cc]_746e22c54d.srt": 1153.597,
+        "v1|anime=ansatsu kyoushitsu|s=1|e=2|g=2|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/ansatsu kyoushitsu/season01/s01e0002 暗殺教室.s01e02.野球の時間.webrip.netflix.ja[cc]_b597083ab7.srt": 0.0,
+        "v1|anime=death note|s=1|e=1|g=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/death note/season01/s01e0001 death.note.-デスノート-.s01e01.story.01「新生」.webrip.netflix.ja[cc]_5c961286bc.srt": 1248.747,
+        "v1|anime=death note|s=1|e=1|g=1|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/death note/season00/ep0001 death note - 01 [re-timed for netflix(us)]_98e2886e86.srt": 507.764,
+        "v1|anime=one piece|s=1|e=1000|g=1000|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season01/s10e0001 ワンピース.s10e001.第1000話 圧倒的戦力！麦わらの一味集結.webrip.amazon.ja-jp[sdh]_117a07bfc9.srt": 1423.569,
+        "v1|anime=one piece|s=1|e=1001|g=1001|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season01/s10e0002 ワンピース.s10e002.第1001話 危険な誘い！クイーン抹殺計画.webrip.amazon.ja-jp[sdh]_bcef5b12b6.srt": 1407.759,
+        "v1|anime=one piece|s=1|e=1002|g=1002|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season01/s10e0003 ワンピース.s10e003.第1002話 新たな因縁！ナミとうるティ！.webrip.amazon.ja-jp[sdh]_484c34502c.srt": 565.673,
+        "v1|anime=one piece|s=1|e=1003|g=1003|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season01/s10e0004 ワンピース.s10e004.第1003話 悲壮の刃！赤鞘vsカイドウ再び.webrip.amazon.ja-jp[sdh]_3b612dd535.srt": 257.69,
+        "v1|anime=one piece|s=1|e=1004|g=1004|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season01/s10e0005 ワンピース.s10e005.第1004話 受け継ぎし技.炸裂おでんの秘剣.webrip.amazon.ja-jp[sdh]_9363b24b99.srt": 217.354,
+        "v1|anime=one piece|s=1|e=1007|g=1007|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season01/s10e0008 ワンピース.s10e008.第1007話 ゾロの追撃！氷鬼in鬼ゴッコ.webrip.amazon.ja-jp[sdh]_30ed7e7134.srt": 400.555,
+        "v1|anime=one piece|s=1|e=1008|g=1008|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season01/s10e0009 ワンピース.s10e009.第1008話 ナミ降伏!_うるティの猛頭突き.webrip.amazon.ja-jp[sdh]_bdf7472e13.srt": 1076.948,
+        "v1|anime=one piece|s=1|e=1010|g=1010|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season01/s10e0011 ワンピース.s10e011.第1010話 氷鬼を破れ.チョッパーの火策！.webrip.amazon.ja-jp[sdh]_56b8dd836f.srt": 1390.996,
+        "v1|anime=one piece|s=1|e=1013|g=1013|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season01/s10e0014 ワンピース.s10e014.第1013話 ヤマトの過去.四皇の首を狙う男.webrip.amazon.ja-jp[sdh]_8508db2755.srt": 770.856,
+        "v1|anime=one piece|s=1|e=1014|g=1014|path=d:/tobi/programme/vscode_projects/japanesesubtitles/subtitleplayer/cache_jimaku/one piece/season01/s10e0015 ワンピース.s10e015.第1014話 マルコの涙！白ひげ海賊団の絆.webrip.amazon.ja-jp[sdh]_b7eb54f9b5.srt": 238.958
+    },
+    "START_EPISODES_AT_DEFAULT_TIME": false,
+    "ANKI_TAG_SURU_VERBS": true,
+    "ANKI_TAG_I_ADJECTIVES": true,
+    "ANKI_TAG_NA_ADJECTIVES": true,
+    "ANNOTATION_SHOW_MEANING_ON_HOVER": false,
+    "ANNOTATION_SHOW_CARD_STATUS_ON_HOVER": false,
+    "ANNOTATION_ANKI_SENTENCE_TRANSLATED_FIELDS": "",
+    "ANNOTATION_WORD_COLUMN_ORDER": [
+        "word",
+        "meaning",
+        "reviews",
+        "note_modified",
+        "sentence",
+        "sentence_translated",
+        "status",
+        "nid",
+        "due_date"
+    ],
+    "SUBTITLE_HOVER_PAUSE_VIDEO": true,
+    "SUBTITLE_CENTER_SNAP_ENABLED": true,
+    "SUBTITLE_CENTER_SNAP_THRESHOLD_PX": 150,
+    "FAST_FORWARD_SPEED": 1.0,
+    "SHORTCUT_TOGGLE_FAST_FORWARD": "k",
+    "DISABLE_HOTKEY_TOGGLE_FAST_FORWARD": false,
+    "ANKI_PREVIEW_BEFORE_ADD": false,
+    "SHORTCUT_FAST_FORWARD_SPEED_UP": "shift+.",
+    "SHORTCUT_FAST_FORWARD_SPEED_DOWN": "shift+comma",
+    "DISABLE_HOTKEY_FAST_FORWARD_SPEED_UP": false,
+    "DISABLE_HOTKEY_FAST_FORWARD_SPEED_DOWN": false,
+    "ACTIVE_SETTINGS_PROFILE": "Tobi",
+    "FAST_FORWARD_DISABLED": true,
+    "HOVER_DICTIONARY_ENABLED": true,
+    "HOVER_DICTIONARY_HOTKEY": "shift+s",
+    "HOVER_STATUS_ENABLED": false,
+    "HOVER_STATUS_HOTKEY": "c",
+    "HOVER_TRANSLATION_ENABLED": false,
+    "HOVER_TRANSLATION_HOTKEY": "shift+e",
+    "ANNOTATION_MATCH_DERIVED_VERB_NOUNS": false,
+    "POPUP_HOVER_CLEAR_DELAY_MS": 1000,
+    "LAST_REMOTE_SEARCH_QUERY": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru",
+    "LAST_DISPLAY_ANIME_NAME": "ONE PIECE",
+    "SHORTCUT_POPUP_ADD_ANKI_CAPTURE": "n",
+    "DISABLE_HOTKEY_POPUP_ADD_ANKI_CAPTURE": false,
+    "CONTROL_SHOW_ON_SUBTITLE_HOVER": true,
+    "PHONEMODE_SUBTITLE_HANDLE_ENABLED": false,
+    "ANNOTATION_RECOGNIZE_HONORIFIC_NAMES": true,
+    "ANKI_ADD_COUNT_DATE": "2026-11-25",
+    "ANKI_ADD_COUNT_TODAY": 11,
+    "ANKI_ADD_HISTORY": {
+        "2026-07-12": 37,
+        "2026-07-15": 13,
+        "2026-07-16": 55,
+        "2026-07-18": 74,
+        "2026-07-19": 26,
+        "2026-07-20": 59,
+        "2026-07-21": 31,
+        "2026-07-22": 76,
+        "2026-07-23": 92,
+        "2026-08-03": 17,
+        "2026-08-04": 37,
+        "2026-08-05": 89,
+        "2026-08-06": 58,
+        "2026-08-11": 46,
+        "2026-08-21": 24,
+        "2026-08-28": 97,
+        "2026-09-08": 8,
+        "2026-09-14": 4,
+        "2026-09-16": 1,
+        "2026-10-01": 10,
+        "2026-10-16": 9,
+        "2026-10-17": 6,
+        "2026-10-18": 28,
+        "2026-10-19": 2,
+        "2026-10-21": 49,
+        "2026-10-22": 35,
+        "2026-10-23": 34,
+        "2026-10-24": 16,
+        "2026-10-25": 9,
+        "2026-10-26": 1,
+        "2026-10-30": 67,
+        "2026-11-01": 23,
+        "2026-11-02": 12,
+        "2026-11-08": 5,
+        "2026-11-09": 39,
+        "2026-11-10": 8,
+        "2026-11-11": 16,
+        "2026-11-20": 47,
+        "2026-11-23": 34,
+        "2026-11-24": 23,
+        "2026-11-25": 11
+    },
+    "HOVER_DEFAULT_RUBY": true,
+    "HOVER_DEFAULT_DICTIONARY": true,
+    "HOVER_DEFAULT_STATUS": false,
+    "HOVER_DEFAULT_TRANSLATION": false,
+    "HOVER_LAYER_DELAY_MS": 500,
+    "HOVER_POPUP_DEFAULT_RUBY": true,
+    "HOVER_POPUP_DEFAULT_DICTIONARY": false,
+    "HOVER_POPUP_DEFAULT_TRANSLATION": true,
+    "HOVER_POPUP_DEFAULT_STATUS": false,
+    "SUBTITLE_HOVER_CLEAR_DELAY_MS": 50,
+    "VOICE_ENABLED": true,
+    "VOICE_LANGUAGE": "en",
+    "VOICE_INPUT_DEVICE": {
+        "name": "",
+        "host_api": ""
+    },
+    "VOICE_WAKE_PREFIXES": {
+        "en": "mimi",
+        "de": "mim"
+    },
+    "VOICE_COMMAND_COOLDOWN_MS": 100,
+    "VOICE_COMMANDS": {
+        "play": {
+            "enabled": true,
+            "en": [
+                "play",
+                "start"
+            ],
+            "de": [
+                "start"
+            ]
+        },
+        "pause": {
+            "enabled": true,
+            "en": [
+                "pause",
+                "wait"
+            ],
+            "de": []
+        },
+        "stop_listening": {
+            "enabled": true,
+            "en": [
+                "stop listening"
+            ],
+            "de": [
+                "zuhören stoppen",
+                "spracherkennung stoppen"
+            ]
+        },
+        "abort": {
+            "enabled": true,
+            "en": [
+                "abort",
+                "cancel",
+                "stop",
+                "cancel command"
+            ],
+            "de": [
+                "abbrechen",
+                "stop",
+                "stopp",
+                "befehl abbrechen"
+            ]
+        },
+        "go_back": {
+            "enabled": true,
+            "en": [
+                "back"
+            ],
+            "de": [
+                "zurück",
+                "zuruck"
+            ]
+        },
+        "go_forward": {
+            "enabled": true,
+            "en": [
+                "forward"
+            ],
+            "de": [
+                "vor"
+            ]
+        },
+        "go_to_time": {
+            "enabled": true,
+            "en": [
+                "go",
+                "jump to"
+            ],
+            "de": [
+                "gehe zu",
+                "springe zu"
+            ]
+        },
+        "subtitle_back": {
+            "enabled": true,
+            "en": [
+                "previous subtitle"
+            ],
+            "de": [
+                "vorheriger untertitel"
+            ]
+        },
+        "subtitle_forward": {
+            "enabled": true,
+            "en": [
+                "next subtitle"
+            ],
+            "de": [
+                "nächster untertitel",
+                "nachster untertitel"
+            ]
+        },
+        "jump_sub_end": {
+            "enabled": true,
+            "en": [
+                "jump"
+            ],
+            "de": [
+                "spring"
+            ]
+        },
+        "show_subtitles": {
+            "enabled": true,
+            "en": [
+                "show"
+            ],
+            "de": [
+                "zeigen"
+            ]
+        },
+        "hide_subtitles": {
+            "enabled": true,
+            "en": [
+                "hide"
+            ],
+            "de": [
+                "ausblenden"
+            ]
+        },
+        "previous_episode": {
+            "enabled": true,
+            "en": [
+                "previous episode"
+            ],
+            "de": [
+                "vorherige folge"
+            ]
+        },
+        "next_episode": {
+            "enabled": true,
+            "en": [
+                "next episode"
+            ],
+            "de": [
+                "nächste folge",
+                "nachste folge"
+            ]
+        },
+        "speed_up": {
+            "enabled": true,
+            "en": [
+                "speed up"
+            ],
+            "de": [
+                "schneller"
+            ]
+        },
+        "speed_down": {
+            "enabled": true,
+            "en": [
+                "slow down"
+            ],
+            "de": [
+                "langsamer"
+            ]
+        },
+        "add": {
+            "enabled": true,
+            "en": [
+                "add"
+            ],
+            "de": [
+                "hinzufügen",
+                "hinzufugen"
+            ]
+        },
+        "add_together": {
+            "enabled": true,
+            "en": [
+                "add together"
+            ],
+            "de": [
+                "zusammen hinzufügen",
+                "zusammen hinzufugen"
+            ]
+        },
+        "capture": {
+            "enabled": true,
+            "en": [
+                "capture"
+            ],
+            "de": [
+                "aufnehmen",
+                "aufnahme"
+            ]
+        },
+        "capture_together": {
+            "enabled": true,
+            "en": [
+                "capture together"
+            ],
+            "de": [
+                "zusammen aufnehmen"
+            ]
+        },
+        "capture_only": {
+            "enabled": true,
+            "en": [
+                "capture only"
+            ],
+            "de": [
+                "nur aufnehmen",
+                "nur aufnahme"
+            ]
+        },
+        "highlight_indexed": {
+            "enabled": true,
+            "en": [
+                "highlight"
+            ],
+            "de": [
+                "markiere",
+                "hervorheben"
+            ]
+        },
+        "highlight_add": {
+            "enabled": true,
+            "en": [
+                "add highlight"
+            ],
+            "de": [
+                "markierung hinzufügen",
+                "markierung hinzufugen"
+            ]
+        },
+        "highlight_remove": {
+            "enabled": true,
+            "en": [
+                "remove highlight"
+            ],
+            "de": [
+                "markierung entfernen"
+            ]
+        },
+        "highlight_clear": {
+            "enabled": true,
+            "en": [
+                "highlight remove",
+                "remove highlight",
+                "clear highlight"
+            ],
+            "de": [
+                "markierung entfernen",
+                "markierung löschen",
+                "markierung loschen"
+            ]
+        },
+        "show_highlighted_dictionary": {
+            "enabled": true,
+            "en": [
+                "dictionary",
+                "show dictionary"
+            ],
+            "de": [
+                "wörterbuch",
+                "woerterbuch",
+                "wörterbuch zeigen",
+                "woerterbuch zeigen"
+            ]
+        },
+        "show_highlighted_dictionary_together": {
+            "enabled": true,
+            "en": [
+                "dictionary together",
+                "show dictionary together"
+            ],
+            "de": [
+                "wörterbuch zusammen",
+                "woerterbuch zusammen",
+                "wörterbuch zusammen zeigen",
+                "woerterbuch zusammen zeigen"
+            ]
+        },
+        "show_highlighted_translation": {
+            "enabled": true,
+            "en": [
+                "translate",
+                "show translation",
+                "translation, translate together"
+            ],
+            "de": [
+                "übersetzen",
+                "uebersetzen",
+                "übersetzung zeigen",
+                "uebersetzung zeigen"
+            ]
+        },
+        "translate_each_highlighted": {
+            "enabled": true,
+            "en": [
+                "translate each"
+            ],
+            "de": [
+                "jedes wort übersetzen",
+                "jedes wort uebersetzen",
+                "einzeln übersetzen",
+                "einzeln uebersetzen"
+            ]
+        },
+        "show_highlighted_status": {
+            "enabled": true,
+            "en": [
+                "status",
+                "show status"
+            ],
+            "de": [
+                "status",
+                "status zeigen"
+            ]
+        },
+        "copy_selection": {
+            "enabled": true,
+            "en": [
+                "copy"
+            ],
+            "de": [
+                "kopieren"
+            ]
+        },
+        "copy_kanji": {
+            "enabled": true,
+            "en": [
+                "copy kanji",
+                "copy highlighted"
+            ],
+            "de": [
+                "kanji kopieren",
+                "markierung kopieren"
+            ]
+        },
+        "copy_kanji_each": {
+            "enabled": true,
+            "en": [
+                "copy kanji each",
+                "copy each kanji"
+            ],
+            "de": [
+                "jedes kanji kopieren",
+                "kanji einzeln kopieren"
+            ]
+        },
+        "copy_dictionary": {
+            "enabled": true,
+            "en": [
+                "copy dictionary",
+                "copy dictionary each"
+            ],
+            "de": [
+                "wörterbuch kopieren",
+                "wörterbuch einzeln kopieren",
+                "woerterbuch kopieren"
+            ]
+        },
+        "copy_dictionary_together": {
+            "enabled": true,
+            "en": [
+                "copy dictionary together"
+            ],
+            "de": [
+                "wörterbuch zusammen kopieren",
+                "woerterbuch zusammen kopieren"
+            ]
+        },
+        "copy_translation": {
+            "enabled": true,
+            "en": [
+                "copy translation",
+                "copy translation together"
+            ],
+            "de": [
+                "übersetzung kopieren",
+                "uebersetzung kopieren",
+                "übersetzung zusammen kopieren"
+            ]
+        },
+        "copy_translation_each": {
+            "enabled": true,
+            "en": [
+                "copy translation each",
+                "copy each translation"
+            ],
+            "de": [
+                "jede übersetzung kopieren",
+                "jede uebersetzung kopieren"
+            ]
+        },
+        "cycle_mode": {
+            "enabled": true,
+            "en": [
+                "mode",
+                "next mode",
+                "switch mode"
+            ],
+            "de": [
+                "modus",
+                "nächster modus",
+                "modus wechseln"
+            ]
+        },
+        "mode_1": {
+            "enabled": true,
+            "en": [
+                "mode 1",
+                "mode one"
+            ],
+            "de": [
+                "modus 1",
+                "modus eins"
+            ]
+        },
+        "mode_2": {
+            "enabled": true,
+            "en": [
+                "mode 2",
+                "mode two"
+            ],
+            "de": [
+                "modus 2",
+                "modus zwei"
+            ]
+        },
+        "mode_3": {
+            "enabled": true,
+            "en": [
+                "mode 3",
+                "mode three"
+            ],
+            "de": [
+                "modus 3",
+                "modus drei"
+            ]
+        },
+        "language_english": {
+            "enabled": true,
+            "en": [
+                "english voice",
+                "switch to english"
+            ],
+            "de": [
+                "englisch",
+                "zu englisch wechseln"
+            ]
+        },
+        "language_german": {
+            "enabled": true,
+            "en": [
+                "german voice",
+                "switch to german"
+            ],
+            "de": [
+                "deutsch",
+                "zu deutsch wechseln"
+            ]
+        },
+        "show_app": {
+            "enabled": true,
+            "en": [
+                "app",
+                "show app"
+            ],
+            "de": [
+                "app",
+                "app zeigen"
+            ]
+        },
+        "toggle_display": {
+            "enabled": true,
+            "en": [
+                "show controls"
+            ],
+            "de": [
+                "anzeigen",
+                "steuerung anzeigen"
+            ]
+        },
+        "show_settings": {
+            "enabled": true,
+            "en": [
+                "settings",
+                "show settings"
+            ],
+            "de": [
+                "einstellungen",
+                "einstellungen zeigen"
+            ]
+        },
+        "open_advanced_settings": {
+            "enabled": true,
+            "en": [
+                "open advanced settings",
+                "advanced settings",
+                "advanced"
+            ],
+            "de": [
+                "erweiterte einstellungen öffnen",
+                "erweiterte einstellungen oeffnen"
+            ]
+        },
+        "close_advanced_settings": {
+            "enabled": true,
+            "en": [
+                "close advanced settings",
+                "close",
+                "close advanced"
+            ],
+            "de": [
+                "erweiterte einstellungen schliessen"
+            ]
+        },
+        "skip_intro": {
+            "enabled": true,
+            "en": [
+                "skip intro",
+                "skip opening",
+                "skip to title"
+            ],
+            "de": [
+                "intro überspringen",
+                "vorspann überspringen",
+                "zum anfangstitel"
+            ]
+        },
+        "remember_intro_target": {
+            "enabled": true,
+            "en": [
+                "remember title start"
+            ],
+            "de": [
+                "anfangstitel merken"
+            ]
+        },
+        "highlight_all": {
+            "enabled": true,
+            "en": [
+                "mark all",
+                "highlight all"
+            ],
+            "de": [
+                "alles markieren"
+            ]
+        },
+        "copy_all": {
+            "enabled": true,
+            "en": [
+                "copy all"
+            ],
+            "de": [
+                "alles kopieren"
+            ]
+        },
+        "submark": {
+            "enabled": true,
+            "en": [
+                "submark",
+                "sub mark"
+            ],
+            "de": [
+                "teil markieren"
+            ]
+        },
+        "toggle_voice_listening": {
+            "enabled": true,
+            "en": [
+                "toggle listening"
+            ],
+            "de": [
+                "zuhören umschalten"
+            ]
+        },
+        "toggle_debugging": {
+            "enabled": true,
+            "en": [
+                "toggle debugging"
+            ],
+            "de": [
+                "debug umschalten"
+            ]
+        },
+        "bring_to_front": {
+            "enabled": true,
+            "en": [
+                "bring app to front"
+            ],
+            "de": [
+                "app nach vorne"
+            ]
+        },
+        "toggle_subtitles": {
+            "enabled": true,
+            "en": [
+                "toggle subtitles"
+            ],
+            "de": [
+                "untertitel umschalten"
+            ]
+        },
+        "capture_segments_3": {
+            "enabled": true,
+            "en": [
+                "record range 3"
+            ],
+            "de": [
+                "bereich 3 aufnehmen"
+            ]
+        },
+        "capture_segments_4": {
+            "enabled": true,
+            "en": [
+                "record range 4"
+            ],
+            "de": [
+                "bereich 4 aufnehmen"
+            ]
+        },
+        "capture_segments_5": {
+            "enabled": true,
+            "en": [
+                "record range 5"
+            ],
+            "de": [
+                "bereich 5 aufnehmen"
+            ]
+        },
+        "capture_segments_6": {
+            "enabled": true,
+            "en": [
+                "record range 6"
+            ],
+            "de": [
+                "bereich 6 aufnehmen"
+            ]
+        },
+        "capture_segments_7": {
+            "enabled": true,
+            "en": [
+                "record range 7"
+            ],
+            "de": [
+                "bereich 7 aufnehmen"
+            ]
+        },
+        "hover_dictionary": {
+            "enabled": true,
+            "en": [
+                "toggle dictionary hover"
+            ],
+            "de": [
+                "wörterbuch hover umschalten"
+            ]
+        },
+        "hover_translation": {
+            "enabled": true,
+            "en": [
+                "toggle translation hover"
+            ],
+            "de": [
+                "übersetzung hover umschalten"
+            ]
+        },
+        "hover_status": {
+            "enabled": true,
+            "en": [
+                "toggle status hover"
+            ],
+            "de": [
+                "status hover umschalten"
+            ]
+        },
+        "popup_deepl_translate": {
+            "enabled": true,
+            "en": [
+                "popup deepl"
+            ],
+            "de": [
+                "popup deepl"
+            ]
+        },
+        "popup_google_translate": {
+            "enabled": true,
+            "en": [
+                "popup google"
+            ],
+            "de": [
+                "popup google"
+            ]
+        },
+        "popup_add_anki": {
+            "enabled": true,
+            "en": [
+                "add hovered word"
+            ],
+            "de": [
+                "wort unter maus hinzufügen"
+            ]
+        },
+        "popup_add_anki_capture": {
+            "enabled": true,
+            "en": [
+                "record hovered word"
+            ],
+            "de": [
+                "wort unter maus aufnehmen"
+            ]
+        },
+        "legacy_capture_only": {
+            "enabled": true,
+            "en": [
+                "record last card"
+            ],
+            "de": [
+                "letzte karte aufnehmen"
+            ]
+        }
+    },
+    "VOICE_REQUIRE_WAKE_PREFIX": false,
+    "SHORTCUT_TOGGLE_VOICE": "shift+l",
+    "ANKI_AUTO_START": true,
+    "ANKI_START_WITH_APP": true,
+    "ANKI_EXECUTABLE_PATH": "G:\\Anki\\anki.exe",
+    "VOICE_HIGHLIGHT_AUTO_DICTIONARY": false,
+    "VOICE_HIGHLIGHT_AUTO_TRANSLATION": false,
+    "VOICE_HIGHLIGHT_AUTO_STATUS": false,
+    "VOICE_VIDEO_PLAYBACK_COLLAPSED": true,
+    "VOICE_COLLAPSED_SECTIONS": {
+        "recognition": true,
+        "highlighted_words": true,
+        "commands_playback": true,
+        "commands_subtitles_episodes": true,
+        "commands_anki_capture": false,
+        "commands_highlight_lookup_copy": false,
+        "commands_voice_app": false,
+        "status": true,
+        "video_playback": true,
+        "commands_subtitles": true,
+        "commands_selection": false,
+        "commands_dictionary_translation": true,
+        "commands_anki_recording": true,
+        "commands_episodes": true,
+        "commands_application": true,
+        "intro_target": false,
+        "commands_additional_controls": false
+    },
+    "VOICE_ACTION_INDICATOR_ENABLED": true,
+    "ANNOTATION_MATCH_CANONICAL_KANA_FORMS": true,
+    "SHORTCUT_CAPTURE_ONLY": "shift+v, z",
+    "DISABLE_HOTKEY_CAPTURE_ONLY": false,
+    "ANIME_EPISODE_PROGRESS": {
+        "shokugeki no souma": {
+            "anime": "Shokugeki no Souma",
+            "season": 4,
+            "episode": 2,
+            "global": 63
+        },
+        "kimetsu no yaiba": {
+            "anime": "Kimetsu no Yaiba",
+            "season": 1,
+            "episode": 11,
+            "global": 11
+        },
+        "death note": {
+            "anime": "DEATH NOTE",
+            "season": 1,
+            "episode": 2,
+            "global": 2
+        },
+        "shingeki no kyojin": {
+            "anime": "shingeki no kyojin",
+            "season": 1,
+            "episode": 12,
+            "global": 12
+        },
+        "shrek": {
+            "anime": "Shrek",
+            "season": null,
+            "episode": null,
+            "global": 7
+        },
+        "追放された": {
+            "anime": "追放された",
+            "season": 1,
+            "episode": 1,
+            "global": 1
+        },
+        "tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru (the laid-off cheat-granting mage enjoys a second lease on life)": {
+            "anime": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru (The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life)",
+            "season": 1,
+            "episode": 2,
+            "global": 2
+        },
+        "kiseijuu. sei no kakuritsu": {
+            "anime": "Kiseijuu. Sei no Kakuritsu",
+            "season": 1,
+            "episode": 9,
+            "global": 9
+        },
+        "one piece": {
+            "anime": "ONE PIECE",
+            "season": 1,
+            "episode": 1054,
+            "global": 1054
+        },
+        "tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru.: ore wa buki dake ja naku, arayuru mono ni \"kyouka point\" wo fuyo dekiru shi, ore no ishi de itsudemo kouka wo kaijo dekiru kedo, nokotta hitotachi daijoubu?": {
+            "anime": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+            "season": 1,
+            "episode": 3,
+            "global": 3
+        },
+        "tsuihou sareta cheat fuyo majutsushi wa kimama na second life wo ouka suru": {
+            "anime": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru",
+            "season": 1,
+            "episode": 3,
+            "global": 3
+        },
+        "kiseijuu: sei no kakuritsu": {
+            "anime": "Kiseijuu: Sei no Kakuritsu",
+            "season": 1,
+            "episode": 8,
+            "global": 8
+        },
+        "shokugeki no souma: shin no sara": {
+            "anime": "Shokugeki no Souma: Shin no Sara",
+            "season": 4,
+            "episode": 9,
+            "global": 9
+        },
+        "tensei kizoku, kantei skill de nariagaru 2nd season": {
+            "anime": "Tensei Kizoku, Kantei Skill de Nariagaru 2nd Season",
+            "season": 2,
+            "episode": 12,
+            "global": 12
+        },
+        "tensei kizoku, kantei skill de nariagaru 3rd season": {
+            "anime": "Tensei Kizoku, Kantei Skill de Nariagaru 3rd Season",
+            "season": 3,
+            "episode": 1,
+            "global": 1
+        },
+        "tensei kizoku, kantei skill de nariagaru": {
+            "anime": "Tensei Kizoku, Kantei Skill de Nariagaru",
+            "season": 3,
+            "episode": 1,
+            "global": 37
+        },
+        "hunter×hunter (2011)": {
+            "anime": "HUNTER×HUNTER (2011)",
+            "season": 5,
+            "episode": 52,
+            "global": 127
+        },
+        "youkoso jitsuryoku shijou shugi no kyoushitsu e": {
+            "anime": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+            "season": 2,
+            "episode": 1,
+            "global": 13
+        },
+        "ansatsu kyoushitsu": {
+            "anime": "Ansatsu Kyoushitsu",
+            "season": 1,
+            "episode": 4,
+            "global": 4
+        }
+    },
+    "POST_CAPTURE_PLAYBACK": "play",
+    "CAPTURE_PADDING_BEFORE_MS": 0.0,
+    "ARCHIVED_PLAYBACK_SETTINGS": {
+        "EXTRA_OFFSET": 0.0,
+        "STARTUP_RESUME_PLAY": false,
+        "VIDEO_SYNC_INTERVAL_MS": 500,
+        "VIDEO_SYNC_THRESHOLD": 0.5,
+        "OCR_ENABLED": true,
+        "OCR_DEBUG": false,
+        "OCR_TESSERACT_CMD": "",
+        "OCR_TESSERACT_PSM": 6,
+        "OCR_TESSERACT_OEM": 3,
+        "OCR_CHAR_WHITELIST": "0123456789:/",
+        "OCR_SCREEN_INDEX": 1,
+        "OCR_REGION_COUNT": 5,
+        "OCR_REGION_X": 224,
+        "OCR_REGION_Y": 1374,
+        "OCR_REGION_W": 177,
+        "OCR_REGION_H": 59,
+        "OCR_REGION2_X": 172,
+        "OCR_REGION2_Y": 1030,
+        "OCR_REGION2_W": 116,
+        "OCR_REGION2_H": 38,
+        "OCR_REGION3_X": 202,
+        "OCR_REGION3_Y": 1052,
+        "OCR_REGION3_W": 163,
+        "OCR_REGION3_H": 27,
+        "OCR_REGION4_X": 210,
+        "OCR_REGION4_Y": 901,
+        "OCR_REGION4_W": 105,
+        "OCR_REGION4_H": 44,
+        "OCR_REGION5_X": 253,
+        "OCR_REGION5_Y": 952,
+        "OCR_REGION5_W": 110,
+        "OCR_REGION5_H": 40,
+        "OCR_REGION6_X": 0,
+        "OCR_REGION6_Y": 0,
+        "OCR_REGION6_W": 0,
+        "OCR_REGION6_H": 0,
+        "OCR_REGION7_X": 0,
+        "OCR_REGION7_Y": 0,
+        "OCR_REGION7_W": 0,
+        "OCR_REGION7_H": 0,
+        "OCR_REGION8_X": 0,
+        "OCR_REGION8_Y": 0,
+        "OCR_REGION8_W": 0,
+        "OCR_REGION8_H": 0,
+        "OCR_SYNC_AFTER_ANKI": false,
+        "OCR_REGION_SCREEN": 1,
+        "OCR_REGION2_SCREEN": 1,
+        "OCR_REGION3_SCREEN": 2,
+        "OCR_REGION4_SCREEN": 1,
+        "OCR_REGION5_SCREEN": 1,
+        "OCR_REGION6_SCREEN": 1,
+        "OCR_REGION7_SCREEN": 1,
+        "OCR_REGION8_SCREEN": 1,
+        "SKIP_BUTTONS_USE_SUBTITLE_SEGMENTS": false,
+        "ANKI_AUTO_JUMP_AFTER_ADD": false,
+        "ANIME_OFFSETS": {
+            "mashle": -1.0,
+            "marika-chan no koukando": 52.0,
+            "marika-chan no koukando wa bukkowareteiru": 0.0,
+            "kiseijuu. sei no kakuritsu": 0.0,
+            "baki-dou": 0.0,
+            "baki-dou part 2": 0.0,
+            "hunter hunter": 0.0,
+            "death note": 0.0,
+            "sakamoto": 0.0,
+            "naruto shippuden": 0.0,
+            "naruto": 0.0,
+            "naruto－ナルト": 0.0,
+            "naruto－ナルト－.": 0.0,
+            "\"naruto－ナルト－. \"": -0.2,
+            "kimetsu no yaiba": 0.0,
+            "shokugeki no souma": 0.0,
+            "shingeki no kyojin": 0.0
+        },
+        "POST_ADD_CAPTURE_TARGET_TITLE": "ABSPlayer, Google Chrome, Chrome",
+        "POST_ADD_CAPTURE_EXTERNAL_HOTKEY": "ctrl+shift+y",
+        "POST_ADD_CAPTURE_DELAY_MS": "0",
+        "POST_ADD_CAPTURE_MEDIA_COPY_DELAY_MS": 250,
+        "POST_ADD_CAPTURE_MOVE_MOUSE_TO_BOTTOM": true,
+        "VOICE_PLAYBACK_TARGET": {
+            "title_filter": "Watch Demon Slayer: Kimetsu no Yaiba · Miruro - Google Chrome",
+            "process": "chrome.exe"
+        },
+        "VOICE_PLAYBACK_HOTKEY": "k",
+        "VOICE_PLAYBACK_BACK_HOTKEY": "left",
+        "VOICE_PLAYBACK_FORWARD_HOTKEY": "right",
+        "POST_ADD_CAPTURE_RESUME_PLAYBACK": true,
+        "VOICE_REPEAT_HOTKEY_INTERVAL_MS": 200,
+        "CAPTURE_ONLY_RESUME_PLAYBACK": false,
+        "CAPTURE_BACKEND": "asbplayer",
+        "ASBPLAYER_RESUME_PLAYBACK": true,
+        "ASBPLAYER_CAPTURE_ONLY_RESUME": false,
+        "CAPTURE_SCREENSHOT_DELAY_MS": 500,
+        "SHORTCUT_CAPTURE_ONLY_BEFORE_Z": "shift+v"
+    },
+    "NATIVE_PLAYBACK_VERSION": 2,
+    "CAPTURE_BACKEND": "native",
+    "ASBPLAYER_BRIDGE_PORT": 8768,
+    "ASBPLAYER_MEDIA_PROXY_PORT": 8769,
+    "ASBPLAYER_MEDIA_PROXY_CONFIGURED": true,
+    "ASBPLAYER_CAPTURE_HOTKEY": "ctrl+shift+y",
+    "ASBPLAYER_TARGET_TITLE": "ABSPlayer, Google Chrome, Chrome",
+    "ASBPLAYER_CAPTURE_DELAY_MS": 0,
+    "ASBPLAYER_MEDIA_POLL_MS": 250,
+    "POST_CAPTURE_ONLY_PLAYBACK": "play",
+    "MINING_PLAYBACK_POLICY_VERSION": 1,
+    "CAPTURE_SCREENSHOT_POSITION": "1/2",
+    "CAPTURE_ONLY_Z_SHORTCUT_VERSION": 1,
+    "SKIP_NAVIGATION_MODE": "time",
+    "JIMAKU_SOURCES": [
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\12711\\fd091827cbc766c9",
+            "title": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+            "entry_id": 12711,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\12711\\a78a7cc721c91c76",
+            "title": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+            "entry_id": 12711,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\12711\\f46b3058f9f56a76",
+            "title": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+            "entry_id": 12711,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\1563\\6dca63041cf0c4d9",
+            "title": "ONE PIECE",
+            "entry_id": 1563,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo\\Season01",
+            "title": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+            "entry_id": 12711,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\Kiseijuu_ Sei no Kakuritsu\\Season01",
+            "title": "Kiseijuu: Sei no Kakuritsu",
+            "entry_id": 1388,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\Shokugeki no Souma_ Shin no Sara\\Season04",
+            "title": "Shokugeki no Souma: Shin no Sara",
+            "entry_id": 3862,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\Tensei Kizoku, Kantei Skill de Nariagaru 2nd Season\\Season02",
+            "title": "Tensei Kizoku, Kantei Skill de Nariagaru",
+            "entry_id": 7610,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\Tensei Kizoku, Kantei Skill de Nariagaru 3rd Season\\Season00",
+            "title": "Tensei Kizoku, Kantei Skill de Nariagaru",
+            "entry_id": 12630,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\Tensei Kizoku, Kantei Skill de Nariagaru 3rd Season\\Season03",
+            "title": "Tensei Kizoku, Kantei Skill de Nariagaru",
+            "entry_id": 12630,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\Tensei Kizoku, Kantei Skill de Nariagaru\\Season03",
+            "title": "Tensei Kizoku, Kantei Skill de Nariagaru",
+            "entry_id": 12630,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\ONE PIECE\\Season08",
+            "title": "ONE PIECE",
+            "entry_id": 1563,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 2nd Season\\Season02",
+            "title": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+            "entry_id": 2267,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\HUNTER×HUNTER (2011)\\Season05",
+            "title": "HUNTER×HUNTER (2011)",
+            "entry_id": 3477,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\Ansatsu Kyoushitsu\\Season00",
+            "title": "Ansatsu Kyoushitsu",
+            "entry_id": 490,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\Ansatsu Kyoushitsu\\Season01",
+            "title": "Ansatsu Kyoushitsu",
+            "entry_id": 490,
+            "movie": false
+        },
+        {
+            "directory": "D:\\Tobi\\Programme\\VSCode_projects\\JapaneseSubtitles\\SubtitlePlayer\\cache_jimaku\\DEATH NOTE\\Season00",
+            "title": "DEATH NOTE",
+            "entry_id": 994,
+            "movie": false
+        }
+    ],
+    "JIMAKU_PRIMARY_MIGRATED": true,
+    "LAST_SUBTITLE_SOURCE_KIND": "jimaku",
+    "LAST_SUBTITLE_SOURCE_DESCRIPTOR": {
+        "series_id": "jimaku-21",
+        "entry_id": 1563,
+        "episode_key": "1563:all:1014",
+        "part_id": "1563:all",
+        "title": "ONE PIECE",
+        "anime": true,
+        "movie": false,
+        "legacy_media": [
+            "c01e7a53ce44fa8935642b67a74cc23ba5db773b2e7a6ab26265a7c0d76e9dfc"
+        ]
+    },
+    "ANILIST_CLIENT_ID": "55668",
+    "BROWSER_EPISODE_POSITIONS": {
+        "510bf1e04a14e997c68546b45bc93b537b6da6e7cf560f1141027e45a27b69cd|None|1014": {
+            "position": 240.295213,
+            "duration": 1430.6889999999992,
+            "finished": false
+        }
+    },
+    "AUTO_SKIP_INTRO": true,
+    "INTRO_FIXED_SERIES_ENABLED": {
+        "510bf1e04a14e997c68546b45bc93b537b6da6e7cf560f1141027e45a27b69cd": false
+    }
+}
