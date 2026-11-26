@@ -1,0 +1,12 @@
+cache/
+subs/
+voice_models/
+settings_profiles/
+pending_capture_media/
+timing_maps/
+logs/
+.venv/
+.agents/
+annotation_words.json
+config.local.json
+graphify-out/

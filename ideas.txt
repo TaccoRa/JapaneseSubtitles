@@ -1,70 +1,257 @@
-To Do:
-some windows like the search button window needs to be autosized 
-changed auto ruby handling check if words like toutou is correct
-the clear OCR area is not needed
-add result if rean now set time not worked
-add warning if anki is not connected
-if ocr works good add that it jumps to the time when collecting anki cards
-Maybe change how the copy window is displayed.
-hovering over kanji --> in line glossary or/and translation
-Have the option to select muliple boxes across multiple screens so box 1 and box 2 on screen 1 and box 3 on screen 2 for example. 
-change second to ms and so on with certain buttons for Skip 
-Add the html tags inside the subtitle files optional
-add profile settings for multiple users
+## AI Ideas
 
-Bugs:
-when advanced settings window is open and the offset or skip entry is changed and then apply now is clicked inside the advanced settings the offset and skip entry jump back to the default values.  When it is written inside the entries it should also be adjusted inside the advanced settings window. 
-when any number on the numpad is pressed it weirdly jumps around or even tough it is mode1 when 4 or 6 is pressed it jumps around almost like it want to write 4 or 6 insinde the time entry. Also when inside any entry the numpad should be usable without hotkeys
-この間 複合した“宿り木の蔦(つた)” was not correctly ruby shown Hitoribochi 7. 4:57
-default skip is not saved
-switches through the tabs in the advanced settings
-Maybe shift of 1 second if offset 0?
+- Split `SubtitleManager` into smaller components for subtitle parsing/cleaning,
+  remote GitHub search, episode caching/downloading, and geometry calculation. It
+  currently owns too many workflows, which makes performance bugs harder to isolate.
+- Add cancellation tokens or generation checks to every background worker path:
+  automatic ruby generation, remote downloads, episode preparation, OCR, and Anki
+  stroke synchronization. Some already have generation checks; make this consistent.
+- Split `requirements.txt` into runtime and development requirements later. The
+  current file mixes app dependencies, benchmarks, Selenium experiments, and pytest.
+- Add versions or schema tags to remote search cache files. This will make it safer
+  to change search heuristics without accidentally reusing stale cached JSON.
+- Consider a lightweight task queue abstraction for background work so throttling
+  and shutdown behavior are handled in one place. This is mainly for maintainability
+  and shutdown safety, not a guaranteed performance improvement.
+- `SubtitleManager` has some extracted helpers/modules, but it still owns parsing,
+  cleaning, remote search, episode maps, downloads, ruby generation, and geometry.
+- Add a small Anki preview/test area in Advanced Settings that shows the effective
+  tags and lookup form for a sample selected word and sentence.
+- Add a `Copy diagnostics bundle` button to the Performance tab. Include the current
+  subtitle file, episode, debug state, cache counts, and queue sizes.
+- Add a local-config cleanup/migration action that removes stale keys from
+  `config.local.json`.
+- Add tests for multiple occurrences in one subtitle sentence, for example selecting
+  `勉強` when only one occurrence is used as `勉強した`.
+- Add a compact Anki failure-details popup showing whether a failure came from
+  AnkiConnect, model fields, translation, duplicates, or media routing.
+- Add a subtitle difficulty heatmap and an episode review queue for unknown words.
 
-Dont do:
-Change subtitle width to fit current subtitle (maybe flashes --> YES)
-
-
-Added:
-Optional ruby detection
-implement season episode search in search bar in settings window
-add filter when searching in cached(saved) searches
-Add listener for spacebar and arrow keys
-add extra function for searching movies
-add settings button to change for example default start time and so on
-remember last used offset, phone mde ...
-Remember also last geometry not only position of settings window
-connect anki
-dropdown menu for episode entry
-right click on opened window(sub) to select copy
-download splash screen or info
-add button to search new anime
-add anime name and sxex in title window
-Added the posibility to download and cache a season from a mirror github srt folder
-Show Kanji written above
-Add button in control window which shows settings window
-When longer than 1 h resize control window and episode entry and change time entry
-Remember last position of windows over to next run
-Change control time entry size if movie and bigger time string
-add config for phone mode default true/false
+## To Do
 
 
+- Investigate the bug where unrelated application windows are moved by certain voice
+  commands. It is not yet clear which commands cause it.
+- When moving from a tooltip quickly back to its word, the hover overlay sometimes
+  moves behind the subtitle window and is no longer visible.
 
-Fixed:
-if i inside the time in the control winodw wihtout changing anything and then press the skip button it should go back to the same value from before
-when local srt file added during runtime cant find it. Probably because dir list done during init.
-picks last episode in cache if decreasing at first epoisode (because of last anime name not found)
-update episode number only if episode found
-creates season folder without finding season?
-Wrong episode when turning off?
-When offset is set after changing to movie for example the total duration is wrong
-When new srt file is chosen the list of the srt files available should be updated.
-When changing to movie the highest slide possible is to maximum of episode from before
-                       the window subtitle size is incorrect
-Select srt after remote session maybe weird. You have to select the folder again.
-Correct the search function for srt in github
-srt button cant be doen twice in a row while still open
-change how everything is initialized when a new srt is loaded. Currently the subtitle window size is not recalculated.
-If no .srt found dont reset to default slider position and so on
-when movie (when not japanese characters) the width of subtitle window is wrong
-When phone mode button to show settigns window issue
-if the offset is set to big or negative and so on the slider is not adjusted to this
+## Bugs
+
+- `Remove remaining non-speaker modes` does not correctly delete the complete line
+  containing a match. This may already be implemented and needs verification.
+- Selecting at the beginning of a sentence can select the entire remainder of the
+  line.
+- After switching from remote to local and then back to remote, the source flag may
+  remain wrong and continue searching in `subs`.
+- The subtitle window can obstruct the main window, especially its minimize and
+  titlebar buttons.
+- After changing automatic ruby handling, verify that words such as `とうとう` are
+  still handled correctly.
+- Some windows, such as the anime search window, need to size themselves to their
+  required content.
+- Show a result/status message when OCR `Read Now` cannot set the detected time.
+
+## Do Not Implement For Now
+
+- When the Advanced Settings window is not fully visible, change its geometry again
+  to fit everything. The previous behavior was awkward; reconsider this later.
+- Change skip-button values from seconds to milliseconds. This would be too clumsy.
+- Resize the subtitle window width for every current subtitle. This may cause visible
+  flashing.
+
+## Added
+
+- Words such as `２つ` receive the combined ruby `ふたつ`.
+- Subtitle lines use this layout: `Ruby 1`, `Line 1`, `Line 2`, `Ruby 2`. A one-line
+  subtitle occupies `Line 2`; a two-line subtitle occupies `Line 1` and `Line 2`.
+  Each ruby line belongs to its corresponding subtitle line.
+- Added name recognition for suffixes such as `さん` and `くん`.
+- Investigated why `普通` appeared in the ignored category.
+- Trim whitespace when the user accidentally selects whitespace before or after a
+  word or kanji.
+- Added an option that prevents the control window from appearing when the pointer
+  is inside the subtitle window; it can still be shown with hotkeys.
+- Added counters for words added during the current session or day.
+- Added an option to remove the subtitle handle in phone mode.
+- The Annotation tab shows counts for unknown, learning, young, mature, due today,
+  and suspended words.
+- M1 and M2 shortcuts are treated as separate modes and cannot conflict.
+- Parenthetical sound descriptions such as `（ジャックの 雄たけびが 続く）` and
+  `（ヘリコプターの プロペラ 音が 続く）` are hidden by subtitle cleaning.
+- Investigated why `持ってるな` was annotated correctly in the popup but not in the
+  subtitle window when `持つ` was in the Word Database.
+- When `Show controls when subtitle is hovered` is disabled, the visibility hotkey
+  behaves as follows: if neither window is visible, show both; if only one is
+  visible, show the other; if both are visible, hide only the control window.
+- Checked whether Sound and Image copying is valid.
+- Improved add-card hotkeys after clicking outside the app and then returning to the
+  popup or subtitle window.
+- Newly added cards are automatically annotated after being inserted into the Word
+  Database. Reported examples included `少年`, `殺さず`, `監視`, and `観察` in
+  `その 少年を 殺さず / 監視 観察してほしい`, where initially only `観察` was
+  marked immediately.
+- Investigated why `我々` was not marked even though it existed in the Word Database.
+- Improved copying from the popup after copying one selection to another application
+  and returning to select the next word.
+- Investigated why `全て` and `一瞬` were not marked in
+  `いや / 全てが 一瞬のことだったからな` despite existing in the Word Database.
+- Improved the add hotkey so it remains usable after selecting popup text and
+  temporarily focusing an external application.
+- Unified annotation behavior for cases such as
+  `たった１人 同じ 思いを / 分かり 合える 人だったのに`, where popup and
+  subtitle annotation previously disagreed about `合える` or `分かり 合える`.
+- Added an optional Anki-style preview before adding a card. It shows the exact Front,
+  Back, sentence, audio, image, and tags so bad ruby or a wrong dictionary form can be
+  caught before insertion.
+- Added separate hover layers: normal ruby, Shift dictionary, Ctrl Anki/database
+  status, and Alt sentence translation.
+- Added fast-forward speed control in `0.1` increments and configurable hotkeys.
+- Added profiles for multiple users and settings, including import and export.
+- Made popup rubies selectable and copyable while keeping plain text, dictionary
+  text, and ruby text behavior distinct.
+- Added groundwork for automatically locating the OCR time box, potentially using
+  image recognition or machine learning.
+- Added OCR/video synchronization support so the detected video time can be used
+  while collecting Anki cards.
+- Added season/episode search to the settings search bar.
+- Added optional handling for HTML tags inside subtitle files.
+- The subtitle dragging window is visible only while phone mode is enabled.
+- Added optional automatic grammar-marker tags: `する-Verb`, `い-Adj`, and `な-Adj`.
+- Added a Word Database that can be imported/exported and used for subtitle
+  annotations. It supports Anki and WaniKani sources, configurable Anki decks/fields,
+  known-word coloring, mature thresholds, suspended-card handling, ruby visibility,
+  hover-only annotations, and configurable styles for unknown, learning, young,
+  graduated, mature, and uncollected words.
+- Added an option to pause the background video with Space when the pointer hovers
+  over the subtitle window.
+- Added an optional horizontal center snap for the subtitle window.
+- Added a search/filter box for Advanced Settings tabs.
+- Replaced many direct debug `print(...)` calls with module loggers after introducing
+  centralized logging.
+- Newly added Anki cards are automatically added to the Word Database.
+- Added optional ruby detection.
+- Added an additional movie-search function.
+- Added filtering for cached/saved remote searches.
+- The Advanced Settings Performance tab is available only when `DEBUGGING` is
+  enabled with Ctrl+Shift+D; pressing it again hides the tab.
+- The Performance tab reports slider timing, subtitle render timing, episode-switch
+  timing, renderer caches/timing, automatic-ruby statistics, OCR duration, and queue
+  sizes.
+- Logging supports a runtime debug toggle and rotating log files.
+- `ConfigManager` writes local/runtime changes to `config.local.json` over the
+  tracked defaults in `config.json`.
+- Custom Anki tags can be configured in Advanced Settings > Anki > Tags; no default
+  `subtitleplayer` tag is added.
+- Anki adds grammar marker tags from sentence context: `する-Verb`, `い-Adj`, and
+  `な-Adj`.
+- Ctrl+A selects all text in the popup.
+- Hovering over kanji supports an inline glossary and/or translation.
+- X1 button text can be hidden and shown again, matching the control-window button.
+- Spaces are inserted before kanji ruby segments in Anki where needed.
+- Kanji ruby splitting can be enabled when needed.
+- Duplicate English definitions are deduplicated case-insensitively, for example
+  `house` and `House`.
+- Audio padding is configurable in Advanced Settings.
+- X2/M3 mode has an Advanced Settings indicator/toggle.
+- OCR box changes take effect immediately at runtime.
+- OCR hiding affects only windows that are actually inside OCR boxes.
+- Adjusting the offset also shifts the runtime position.
+- Invalid text in the control-window time entry no longer unexpectedly resets the
+  value.
+- Advanced Settings no longer blocks the main settings window.
+- Multiple OCR boxes across multiple screens are supported.
+- A separate `Clear OCR area` action is no longer needed after region-selection
+  changes.
+- A warning/wait flow appears when Anki is not connected.
+- Spacebar and arrow-key listeners are available.
+- Settings can change defaults such as start time, offset, skip, phone mode, and
+  related playback behavior.
+- The last used offset, phone mode, window geometry, and session state are remembered.
+- Anki integration through AnkiConnect is available.
+- The episode entry has a dropdown.
+- Right-clicking the subtitle overlay opens the copy popup.
+- Startup/download splash information is available.
+- A button for searching for a new anime is available.
+- Anime name and season/episode information can be shown in the title/window context.
+- Remote seasonal subtitles can be downloaded and cached from a GitHub subtitle
+  mirror.
+- Kanji can be displayed with ruby above them.
+- The control window has a button to show the settings window.
+- The control window/time entry expands for durations longer than one hour and
+  movie-sized timestamps.
+- The default phone-mode state can be configured.
+
+## Fixed
+
+- Unhandled Tk callback and background-thread errors now show a message box with the
+  log path instead of only printing or failing silently.
+- The annotation matcher handles purpose forms such as `俺を 殺しに` from `殺す`
+  without re-enabling broad derived-noun matching such as `動き` from `動く`.
+- Exact annotation phrases can bridge subtitle spaces, so a database entry such as
+  `分かり合える` can win over a partial `分かる` match in `分かり 合える`.
+- Spaced verb tails no longer make an entire phrase known from the first verb alone.
+- Exact kana/non-kanji phrases such as `だから` are covered by phrase annotation
+  even when the tokenizer splits them.
+- Popup Ctrl+C and popup add hotkeys are more robust after focus changes or missed
+  key-release events.
+- Database-level checks confirm that entries for `普通`, `我々`, `全て`, `一瞬`,
+  `少年`, `殺さず`, `監視`, and `観察して` match the active annotation provider.
+- Improved synchronization between pause/play and the background video. Further
+  verification may still be needed if the app timer starts early or runs faster.
+- Fixed Advanced Settings entry focus so entries no longer require an extra click
+  after focusing another window.
+- Selecting a `する`-capable stem checks sentence context: selecting `勉強` in
+  `私は勉強した` becomes `勉強する` with `する-Verb`.
+- A `する`-capable noun used as a noun, such as `勉強は楽しい`, remains `勉強`
+  without the `する-Verb` tag.
+- Hovering over the titlebar/close area of Settings or Advanced Settings hides the
+  phone-mode subtitle handle.
+- Moving the subtitle window in phone mode also moves its small handle.
+- Removed or handled an extra unused window.
+- Numpad hotkeys no longer fire while typing inside entries.
+- Fixed ruby display for a Hitoribocchi subtitle near episode 7 at 04:57.
+- The default skip value is saved.
+- Advanced Settings no longer switches tabs unexpectedly.
+- `Apply Now` no longer resets changed offset/skip entries to defaults.
+- Pressing skip from an unchanged focused time entry keeps the previous value.
+- Newly added local SRT files can be found during runtime.
+- Decreasing from the first episode no longer selects the last cached episode.
+- The episode number changes only after an episode is found.
+- Season folders are not created unless a season is found.
+- Fixed incorrect episode state when disabling or changing the selected episode.
+- Slider duration updates correctly when offset or movie mode changes.
+- New SRT selection updates the available SRT list.
+- Switching to movie mode no longer retains the previous episode's maximum slider
+  value.
+- Subtitle window size is recalculated after changing files.
+- Selecting an SRT after a remote session is more reliable.
+- GitHub SRT search was corrected.
+- The SRT selection window cannot be opened twice while it is already open.
+- If no `.srt` is found, the app does not reset to the default slider position/state.
+- Movie and non-Japanese subtitle widths are handled better.
+- Fixed the phone-mode settings-button issue.
+- Large or negative offsets update the slider correctly.
+
+## Additional Suggestions
+
+- Add an `Undo last card` action that can safely remove the most recently added Anki
+  note and its local Word Database entry before continuing playback.
+- Add an episode vocabulary timeline showing where unknown, learning, and due words
+  occur. Clicking a marker would seek directly to that subtitle.
+- Add an adaptive pause mode that pauses only when a cue contains unknown or learning
+  words, with a configurable delay before continuing.
+- Add a three-cue Anki context option that includes the previous, current, and next
+  subtitle while keeping the current cue visually emphasized.
+- Add an offline dictionary cache manager with size information, last-used dates,
+  and an option to prefetch dictionary entries for the current episode.
+- Add per-anime presets for subtitle cleaning, Anki deck/tags, capture timing, voice
+  target, and display style in addition to the existing offset memory.
+- Add a subtitle-quality scan that reports overlapping cues, unusually long lines,
+  malformed timestamps, encoding problems, and likely missing dialogue.
+- Add a review-aware display mode that can dim mature words, emphasize due/learning
+  words, and optionally pause only on words due for review.
+- Add a session bookmark list for interesting subtitle moments, including timestamp,
+  selected words, note status, and an optional comment.
+- Add a lightweight shadowing mode that loops one cue, records the microphone, and
+  plays source audio and the recording back-to-back without requiring online speech
+  scoring.

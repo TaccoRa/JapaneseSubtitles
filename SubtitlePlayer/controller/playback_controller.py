@@ -1,0 +1,263 @@
+import bisect
+
+class PlaybackController:
+    def __init__(self, controller=None):
+        self.controller = controller
+
+    def set_controller(self, controller):
+        self.controller = controller
+
+    def _browser(self):
+        browser = getattr(self.controller, "browser_sync", None)
+        return browser if browser is not None and browser.following else None
+
+    def _playback_is_unpaused(self) -> bool:
+        browser = self._browser()
+        if (browser and browser._connected and browser.snapshot is not None
+                and browser.snapshot.identity == browser.identity):
+            # Seeking, buffering and stale observations freeze the clock, but
+            # do not change the player's play/pause state. Use its last known
+            # paused flag for the button and for explicit playback actions.
+            return not browser.snapshot.paused
+        return bool(self.controller.playing)
+
+    def source_time(self, value):
+        browser = self._browser()
+        return browser.source_time(value) if browser else value - self.controller.get_offset_value()
+
+    def video_time(self, value):
+        browser = self._browser()
+        return browser.video_time(value) if browser else value + self.controller.get_offset_value()
+
+    def _set_slider_value(self, value: float) -> bool:
+        slider = self.controller.settings.slider
+        if not slider.winfo_exists():
+            return False
+        try:
+            if abs(float(slider.get()) - float(value)) < 0.0005:
+                return True
+        except Exception:
+            pass
+        slider.set(value)
+        return True
+
+    def _publish_current_time(
+        self,
+        *,
+        update_display: bool = True,
+        update_slider: bool = True,
+    ) -> None:
+        if self.controller.slider_dragging:
+            return
+        if update_slider and not self._set_slider_value(float(self.controller.current_time or 0.0)):
+            return
+        if update_display:
+            self.controller.update_time_and_subtitle_displays()
+
+    def set_current_time(
+        self,
+        t: float,
+        *,
+        allow_end_toggle: bool = True,
+        update_display: bool = True,
+        update_slider: bool = True,
+    ):
+        if self.controller._shutting_down:
+            return
+        if t is None:
+            return
+
+        browser = self._browser()
+        if browser:
+            try:
+                browser.command("seek", time=float(t))
+            except (ConnectionError, ValueError) as exc:
+                browser._set_status(str(exc))
+            return
+
+        offset = self.controller.get_offset_value()
+        # print(offset, "test")##testing
+        t = max(0, min(t, self.controller.total_duration + offset))
+
+        if allow_end_toggle and t - offset >= self.controller.total_duration and self.controller.playing:
+            self.toggle_play()
+
+        self.controller.current_time = t
+        self._publish_current_time(
+            update_display=update_display,
+            update_slider=update_slider,
+        )
+
+    def toggle_play(self, event_time=None):
+        if self.controller._shutting_down:
+            return
+        self.set_playing(not self._playback_is_unpaused(), event_time=event_time)
+
+
+    def set_playing(self, playing, event_time=None):
+        overlay = getattr(self.controller, "overlay_controller", None)
+        if overlay is not None:
+            overlay.cancel_hover_resume()
+        browser = self._browser()
+        if not browser:
+            self.controller.playing = False
+            self._set_play_button_state()
+            return False
+        if self._playback_is_unpaused() == bool(playing):
+            return False
+        try:
+            browser.command("play" if playing else "pause")
+        except ConnectionError as exc:
+            browser.report_error(str(exc))
+            return False
+        return True
+
+
+    def _set_play_button_state(self) -> None:
+        try:
+            fast_speed = getattr(self.controller, "fast_forward_speed", None)
+            if fast_speed is None:
+                fast_speed = 1.0
+            self.controller.settings.set_fast_forward_state(
+                bool(getattr(self.controller, "fast_forward_enabled", True)),
+                float(fast_speed),
+            )
+        except Exception:
+            pass
+        button = self.controller.settings.play_pause_btn
+        state = (button, self._playback_is_unpaused())
+        if state != getattr(self, "_last_play_button_state", None):
+            text, color = ("Stop", "red") if state[1] else ("Play", "green")
+            button.config(text=text, bg=color if getattr(self.controller.settings, "playback_ready", True) else "#c8ccca", activebackground=color)
+            self._last_play_button_state = state
+
+    def toggle_fast_forward(self, event_time: float | None = None) -> None:
+        if self.controller._shutting_down:
+            return
+        self._set_play_button_state()
+
+    def change_fast_forward_speed(self, delta, *, persist=True):
+        browser = self._browser()
+        if browser and browser.snapshot:
+            speed = self.controller._coerce_fast_forward_speed(browser.snapshot.rate + float(delta))
+            try:
+                browser.command("rate", rate=speed)
+            except ConnectionError as exc:
+                browser.report_error(str(exc))
+            return speed
+        return 1.0
+
+
+    def seek_relative(self, delta, event_time=None):
+        browser = self._browser()
+        if browser and browser.snapshot:
+            try:
+                browser.seek_relative(float(delta))
+            except ConnectionError as exc:
+                browser.report_error(str(exc))
+        else:
+            self.set_current_time(float(self.controller.current_time or 0) + float(delta))
+        self.controller._schedule_hide_controls()
+
+
+    def go_forward(self, event_time=None):
+        if self.controller._skip_buttons_use_subtitle_segments():
+            self.jump_subtitle_segment("next", event_time=event_time, strict_previous=True)
+            return
+        self.seek_relative(float(self.controller.settings._last_skip_value), event_time=event_time)
+
+
+    def go_back(self, event_time=None):
+        if self.controller._skip_buttons_use_subtitle_segments():
+            self.jump_subtitle_segment("prev", event_time=event_time, strict_previous=True)
+            return
+        self.seek_relative(-float(self.controller.settings._last_skip_value), event_time=event_time)
+
+
+    def jump_subtitle_segment(self, direction: str, event_time: float | None = None, *, strict_previous=False) -> None:
+        browser = self._browser()
+        if browser:
+            if not browser.mapping:
+                browser._set_status("Finding timing…")
+                return
+            starts = browser.mapping.video_starts
+            current = float(browser._pending_seek[1] if browser._pending_seek else browser.snapshot.time_at()
+                            if browser.snapshot else self.controller.current_time)
+            idx = bisect.bisect_right(starts, current + (.05 if direction == "next" else -.05))
+            if direction == "prev":
+                idx -= 1
+                active = browser.mapping.cue_at(current)
+                if strict_previous and active is not None:
+                    idx = active-1
+            if 0 <= idx < len(starts):
+                self.set_current_time(starts[idx])
+            return
+        start_times = self.controller._get_display_start_times()
+        if not start_times:
+            return
+
+        sub_t = max(0.0, self.source_time(float(self.controller.current_time)))
+        epsilon = 0.05
+
+        if direction == "prev":
+            target_idx = bisect.bisect_right(start_times, sub_t - epsilon) - 1
+            if strict_previous:
+                current_idx = bisect.bisect_right(start_times, sub_t+epsilon)-1
+                ends = self.controller._get_display_end_times()
+                if 0 <= current_idx < len(ends) and sub_t < float(ends[current_idx]):
+                    target_idx = current_idx-1
+        elif direction == "next":
+            target_idx = bisect.bisect_right(start_times, sub_t + epsilon)
+        else:
+            return
+
+        if target_idx < 0 or target_idx >= len(start_times):
+            return
+
+        self.set_current_time(self.video_time(float(start_times[target_idx])))
+        self.controller._schedule_hide_controls()
+
+    def on_jump_sub_end(self, event=None, event_time: float | None = None):
+        browser = self._browser()
+        if browser:
+            if not browser.mapping:
+                return
+            starts = browser.mapping.video_starts
+            idx = browser.mapping.cue_at(float(self.controller.current_time))
+            if idx is None:
+                idx = bisect.bisect_right(starts, float(self.controller.current_time))
+            if idx < len(starts):
+                self.set_current_time(browser.mapping.video[idx][1] + float(self.controller.audio_padding) * .001)
+            return
+        start_times = self.controller._get_display_start_times()
+        if not start_times:
+            return
+
+        sub_t = max(0.0, self.source_time(float(self.controller.current_time)))
+        epsilon = 0.05
+        padding_sec = float(self.controller.audio_padding)*0.001
+
+        idx = bisect.bisect_right(start_times, sub_t + epsilon) - 1
+        try:
+            end_times = self.controller._get_display_end_times()
+        except Exception:
+            end_times = getattr(self.controller.sub_manager, "display_end_times", [])
+        if idx < 0 or idx >= len(start_times) or idx >= len(end_times):
+            return
+
+        end_time = float(end_times[idx])
+        if sub_t > end_time + epsilon:
+            next_idx = bisect.bisect_right(start_times, sub_t + epsilon)
+            if next_idx < len(start_times) and next_idx < len(end_times):
+                target_time = self.video_time(float(end_times[next_idx])) + padding_sec
+                self.set_current_time(target_time)
+                self.controller._schedule_hide_controls()
+                return
+            return
+
+        target_time = self.video_time(end_time) + padding_sec
+        if target_time < float(self.controller.current_time or 0.0) - epsilon:
+            return
+
+        self.set_current_time(target_time)
+        self.controller._schedule_hide_controls()
